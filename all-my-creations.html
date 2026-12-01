@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bKTMUjFy8dl7CNBRhNDoMj3x8E0zx1Deun0oQtaDd4k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-v6Zv3oNd2AaFExMBI8ZWNefxttwja+h6KA7ohxKLYDw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <meta name="robots" content="noai, noimageai">
@@ -2615,6 +2615,24 @@ main video {
   max-width: 840px;
   margin-inline: auto;
 }
+
+/* Privacy policy (pages/privacy.html): one readable column of short sections. */
+.privacy-sections {
+  display: grid;
+  gap: clamp(36px, 5vw, 56px);
+  max-width: 760px;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+
+.privacy .article-text h2 {
+  font-size: clamp(24px, 2.6vw, 34px);
+}
+
+.footer-privacy {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 </style>
     <script type="module">
 const english = {
@@ -2800,6 +2818,27 @@ const english = {
   articleCtaLabel: "WINDOWS / MACOS · BASIC IS FREE",
   articleCtaTitle: "Try Stickyverse.",
   articleCtaButton: "Download",
+  footerPrivacy: "Privacy",
+  privacyEyebrow: "PRIVACY",
+  privacyTitle: "Privacy policy",
+  privacyLead: "This page explains what data my apps (including Stickyverse) and this site use, why, and how to contact me. In short: your notes stay on your computer, there are no user accounts, no ads and no trackers, and I never sell any data.",
+  privacyUpdated: "UPDATED: DECEMBER 1, 2026",
+  privacyWhoTitle: "Who I am",
+  privacyWhoText: "JORDY ZERO is me, Willy Jordan Kiti, an independent creator based in Belgium. I am responsible for the data described here.",
+  privacyNotesTitle: "Your notes stay with you",
+  privacyNotesText: "Stickyverse saves your notes, images, files and settings only on your computer. They are never sent over the Internet. There is no account to create, no usage statistics and no advertising.",
+  privacyLicenseTitle: "The Pro license key",
+  privacyLicenseText: "When you activate Stickyverse Pro, the app sends your license key to Gumroad, the platform that sells Pro, to check that it is valid. This check is repeated about once a day. No other data is sent. Your purchases are handled by Gumroad, under its own privacy policy.",
+  privacyUpdatesTitle: "Updates",
+  privacyUpdatesText: "To find out whether a new version exists, the app contacts my update server (hosted by Cloudflare). The request only contains the system (Windows or macOS) and the app version; like any Internet connection, it goes through your IP address, which I do not keep. The Microsoft Store version gets its updates from Microsoft.",
+  privacyReportTitle: "Reporting a problem",
+  privacyReportText: "The \"Report a problem\" button prepares an e-mail in your mail app. Nothing is sent without your consent: you send it yourself. I use your e-mail and what it contains only to answer you, and I delete it when it is no longer needed.",
+  privacySiteTitle: "This site",
+  privacySiteText: "jordyzero.com uses no cookies and no analytics tools. Your browser only remembers your language, your theme and whether you have already seen the intro animation. The site is hosted by GitHub Pages, which may log IP addresses for security. The shop (shop.jordyzero.com) is run by Gumroad.",
+  privacyRightsTitle: "Your rights",
+  privacyRightsText: "I do not sell, rent or share any data. Under the GDPR, you can ask me at any time to access, correct or delete your data. You can also contact the Belgian Data Protection Authority.",
+  privacyContactTitle: "Contact",
+  privacyContactText: "For any question about your data:",
 };
 
 
@@ -3472,7 +3511,7 @@ commissionForm?.addEventListener("submit", event => {
         </nav>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year">2026</span> JORDY ZERO / WILLY JORDAN KITI. <span data-i18n="footerRights">Tous droits réservés. Toute reproduction ou utilisation sans accord écrit est interdite.</span></span>
+        <span>© <span id="year">2026</span> JORDY ZERO / WILLY JORDAN KITI. <span data-i18n="footerRights">Tous droits réservés. Toute reproduction ou utilisation sans accord écrit est interdite.</span> <a class="footer-privacy" href="https://jordyzero.com/privacy" data-i18n="footerPrivacy">Confidentialité</a></span>
         <a class="text-link back-top" href="#main"><span data-i18n="backTop">Retour en haut</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
         <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.5"/>
       </svg></a>
