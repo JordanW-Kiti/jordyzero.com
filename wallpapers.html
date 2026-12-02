@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gFUdo+CemSSzWSbEy8okc3aI9j1T+OQbFkE+KI8yoao='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-G8QK0cTmpM9NOoAOE2adfjCD/yKsn9DBwo7Yv4k8Gpc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <meta name="robots" content="noai, noimageai">
@@ -1498,8 +1498,8 @@ details p {
   font-size: 15px;
 }
 
-/* Wide screens: logo and controls get the same width, so the nav links sit in the middle of the screen.
-   The collection search hangs to the right of the links, outside that centering. */
+/* Wide screens, three groups: logo on the left, links in the middle of the screen, search + language + theme on the
+   right (main.js moves the search into .controls). Left and right groups share the free space equally. */
 @media (min-width: 1200px) {
   .header > .logo,
   .header > .controls {
@@ -1511,25 +1511,17 @@ details p {
   }
 
   .header > .nav {
-    position: relative;
     flex: 0 0 auto;
-  }
-
-  .nav > .collection-search {
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 16px);
-    width: 220px;
-    min-width: 0;
-    transform: translateY(-50%);
   }
 }
 
-@media (min-width: 1200px) and (max-width: 1399px) {
-  .nav > .collection-search {
-    width: 180px;
-  }
+.controls > .collection-search {
+  flex: 0 1 220px;
+  min-width: 0;
+  font-weight: 800;
+}
 
+@media (min-width: 1200px) and (max-width: 1399px) {
   .header {
     gap: 8px;
   }
@@ -3223,8 +3215,16 @@ document.addEventListener("keydown", (event) => {
     menuButton.focus();
   }
 });
+// Desktop: the collection search joins the language and theme buttons on the right. Mobile: it stays in the menu.
+function placeSearch() {
+  const search = document.getElementById("collection-search");
+  if (mobileNavigation.matches) navigation.append(search);
+  else document.getElementById("controls").prepend(search);
+}
+placeSearch();
 mobileNavigation.addEventListener("change", () => {
   setMenuOpen(false);
+  placeSearch();
 });
 root.classList.add("mobile-menu-ready");
 setMenuOpen(false);
