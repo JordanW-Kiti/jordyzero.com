@@ -1498,7 +1498,38 @@ details p {
   font-size: 15px;
 }
 
+/* Wide screens: logo and controls get the same width, so the nav links sit in the middle of the screen.
+   The collection search hangs to the right of the links, outside that centering. */
+@media (min-width: 1200px) {
+  .header > .logo,
+  .header > .controls {
+    flex: 1 1 0;
+  }
+
+  .header > .controls {
+    justify-content: flex-end;
+  }
+
+  .header > .nav {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .nav > .collection-search {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 16px);
+    width: 220px;
+    min-width: 0;
+    transform: translateY(-50%);
+  }
+}
+
 @media (min-width: 1200px) and (max-width: 1399px) {
+  .nav > .collection-search {
+    width: 180px;
+  }
+
   .header {
     gap: 8px;
   }
