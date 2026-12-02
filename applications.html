@@ -760,6 +760,11 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
+/* Over the hero film, the separator line cuts the picture: none. */
+.hero:has(.hero-video) .hero-layout {
+  border-top: 0;
+}
+
 .hero-copy {
   min-width: 0;
   padding-block: 12px;
