@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MEqzBiBN0HLI1kC9nvB0A7VGa94lNY4s/HYIL+80ZGE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+YVvMPzLnHc9oyko1VIWeJyaHyrHF14XPh/redssG+A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <meta name="robots" content="noai, noimageai">
@@ -2762,6 +2762,15 @@ main video {
   margin-top: clamp(40px, 6vw, 80px);
 }
 
+/* Wide screens: the sections in two columns. */
+@media (min-width: 900px) {
+  .privacy-sections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(48px, 6vw, 96px);
+    max-width: none;
+  }
+}
+
 .privacy .article-text h2 {
   font-size: clamp(24px, 2.6vw, 34px);
 }
@@ -2989,7 +2998,6 @@ const english = {
 
 const root = document.documentElement;
 const themeButton = document.getElementById("theme");
-const languageButton = document.getElementById("language");
 const menuButton = document.getElementById("menu-toggle");
 const navigation = document.getElementById("main-navigation");
 const mobileNavigation = matchMedia("(max-width: 720px)");
@@ -3352,11 +3360,6 @@ function setLanguage(next) {
     element.placeholder = text[element.dataset.placeholder];
   });
 
-  languageButton.textContent = next === "fr" ? "EN" : "FR";
-  languageButton.setAttribute(
-    "aria-label",
-    next === "fr" ? "Switch to English" : "Passer en français",
-  );
   if (description) description.content = text.description;
   if (socialDescription) socialDescription.content = text.socialDescription;
   filterProducts();
@@ -3369,11 +3372,6 @@ function updateThemeButton() {
     : systemTheme.matches;
   themeButton.setAttribute("aria-pressed", String(isDark));
 }
-
-languageButton.addEventListener("click", () => {
-  setLanguage(language === "fr" ? "en" : "fr");
-  savePreference("zero-language", language);
-});
 
 themeButton.addEventListener("click", () => {
   const isDark = explicitTheme
@@ -3422,14 +3420,11 @@ if (storedTheme === "light" || storedTheme === "dark") {
   root.dataset.theme = storedTheme;
 }
 
-const storedLanguage = readPreference("zero-language");
 const requestedLanguage = new URLSearchParams(location.search).get("lang");
+// No language button: French for French browsers, English for everyone else (?lang=fr|en still forces one).
 const initialLanguage = requestedLanguage === "en" || requestedLanguage === "fr"
   ? requestedLanguage
-  // The visitor's choice (FR/EN button, remembered) comes first; otherwise French for French browsers, English for everyone else.
-  : storedLanguage === "fr" || storedLanguage === "en"
-    ? storedLanguage
-    : /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
+  : /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
 
 runLoader();
 initCarousels();
@@ -3564,7 +3559,6 @@ commissionForm?.addEventListener("submit", event => {
         <button class="control menu-toggle" id="menu-toggle" type="button" aria-label="Menu de navigation" data-label="menu" aria-controls="main-navigation" aria-expanded="false">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path class="menu-open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="menu-close-icon" d="m6 6 12 12M6 18 18 6"/></svg>
         </button>
-        <button class="control" id="language" type="button" aria-label="Switch to English">EN</button>
         <button class="control" id="theme" type="button" aria-label="Changer le thème" data-label="theme" aria-pressed="false">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
         <g fill="none" stroke="currentColor" stroke-width="1.5">
