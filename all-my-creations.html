@@ -1,17 +1,25 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-page-lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+YVvMPzLnHc9oyko1VIWeJyaHyrHF14XPh/redssG+A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-buaExxAMCwhgWlUB1td1/BlJh9O212EGiLpHcgEMGUQ=' 'sha256-LDnXQlWF1Cf6gi2zMwMBQT5b5m0hs8+DAenB1KDomFc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <script>
+      (function () {
+        if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+        var french = /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "");
+        if (french !== (document.documentElement.lang === "fr")) location.replace("/en/all-my-creations" + location.hash);
+      })();
+    </script>
+
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark light">
     <meta name="robots" content="noai, noimageai">
     <meta name="copyright" content="© JORDY ZERO / WILLY JORDAN KITI">
     <meta name="description" content="JORDY ZERO : des outils, des wallpapers et des expériences numériques pour un bureau qui vous ressemble. Découvrez Stickyverse, BK3D et Golden Black Hol.">
-    <meta property="og:title" content="JORDY ZERO CREATIONS">
+    <meta property="og:title" content="Toutes mes créations | JORDY ZERO">
     <meta property="og:description" content="Stickyverse, BK3D et Golden Black Hol. Les créations numériques de Jordan Kiti.">
     <meta property="og:image" content="https://public-files.gumroad.com/4kd58m6icjn87jstgczyxhbuwusx">
-    <meta property="og:url" content="https://jordyzero.com/">
+    <meta property="og:url" content="https://jordyzero.com/all-my-creations">
     <meta property="og:type" content="website">
     <title>Toutes mes créations | JORDY ZERO</title>
     <style>
@@ -508,7 +516,10 @@ h3 {
   /* Really big: up to 380 px, limited by the screen height so the name still fits below. */
   width: clamp(170px, min(34vw, 42vh), 380px);
   height: clamp(170px, min(34vw, 42vh), 380px);
-  transform: translateY(var(--loader-drop, 80px));
+  /* Alone, the logo sits in the middle of the screen: it starts half of (gap + name height) lower, then rises so
+     the logo + name block is centred. Same values as .loader-stage gap and .loader-name font-size × line-height. */
+  --loader-drop: calc((clamp(8px, 2vw, 24px) + clamp(34px, 7vw, 104px) * 1.06) / 2);
+  transform: translateY(var(--loader-drop));
   animation: loader-logo-up 0.55s cubic-bezier(0.6, 0, 0.2, 1) 1.25s forwards;
 }
 
@@ -531,10 +542,11 @@ h3 {
   padding-inline: 0.06em 0.12em;
 }
 
-/* Same reveal as the hero headline (main.js animateHeroTyping): a straight left-to-right wipe, 35 ms per character. */
+/* Same reveal as the hero headline (main.js animateHeroTyping): a straight left-to-right wipe, 35 ms per character.
+   It starts once the logo has risen (1.25 s + 0.55 s). */
 .loader-word-typed {
   clip-path: inset(0 100% 0 0);
-  animation: loader-type 0.525s linear 1.05s forwards;
+  animation: loader-type 0.525s linear 1.8s forwards;
 }
 
 /* The band sits on the name only, like the box behind "LA CRÉATIVITÉ"; it sweeps from left to right
@@ -607,8 +619,8 @@ h3 {
 }
 
 @keyframes loader-logo-up {
-  from { transform: translateY(var(--loader-drop, 80px)) scale(1); }
-  to { transform: translateY(0) scale(0.92); }
+  from { transform: translateY(var(--loader-drop)); }
+  to { transform: translateY(0); }
 }
 
 @keyframes loader-type {
@@ -1458,16 +1470,6 @@ details p {
   font-size: 0.85em;
 }
 
-.footer-bottom .back-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.back-top svg {
-  transform: rotate(-45deg);
-}
-
 .footer-word {
   display: flex;
   align-items: center;
@@ -2142,7 +2144,7 @@ details p {
 .product-page-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  align-items: stretch;
+  align-items: start;
   gap: 40px 56px;
 }
 
@@ -2213,10 +2215,11 @@ details p {
   right: 12px;
 }
 
+/* Top right: the preview watermark sits at the bottom right of the films. */
 .product-carousel-count {
   position: absolute;
+  top: 12px;
   right: 12px;
-  bottom: 12px;
   z-index: 1;
   margin: 0;
   padding: 3px 8px;
@@ -2224,14 +2227,75 @@ details p {
   color: var(--ink);
 }
 
+/* The info column follows the page while the pictures scroll; the button sits right under the text. */
 .product-page-info {
+  position: sticky;
+  top: 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-.product-page-info .button {
-  margin-top: auto;
+/* Thumbnails under the frame, one per picture or film. */
+.product-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.product-thumb {
+  flex: 0 0 auto;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.product-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-thumb:hover,
+.product-thumb:focus-visible,
+.product-thumb[aria-current] {
+  border-color: var(--ink);
+  opacity: 1;
+}
+
+/* Phones: copy of the buy button fixed at the bottom while the real one is out of sight (main.js initBuyBar). */
+.buy-bar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .has-buy-bar .buy-bar {
+    position: fixed;
+    right: var(--gutter);
+    bottom: 12px;
+    left: var(--gutter);
+    z-index: 50;
+    display: flex;
+    width: auto;
+    padding: 18px 22px;
+    background: var(--bg);
+    font-size: 17px;
+  }
+
+  .has-buy-bar body {
+    padding-bottom: 84px;
+  }
+
+  .has-buy-bar .to-top {
+    bottom: 96px;
+  }
 }
 
 .product-page-info h1 {
@@ -2262,11 +2326,17 @@ details p {
   font-weight: 800;
 }
 
+.product-page-rating {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .product-page-text {
-  margin: 0 0 28px;
+  margin: 0 0 32px;
   color: var(--muted);
-  font-size: 19px;
-  line-height: 1.7;
+  font-size: clamp(20px, 1.7vw, 25px);
+  line-height: 1.5;
 }
 
 .product-page-info .button {
@@ -2274,6 +2344,11 @@ details p {
   width: 100%;
   padding: 22px 26px;
   font-size: 18px;
+}
+
+/* Price on the right of the buy button, the button gap away from the arrow. */
+.button-price {
+  margin-left: auto;
 }
 
 .product-page-details,
@@ -3023,7 +3098,8 @@ reducedMotion.addEventListener("change", syncHeroVideo);
 const loader = document.getElementById("loader");
 const LOADER_GRID_AT = 3050;
 const LOADER_SHORT_SKIP = 2400;
-const LOADER_VIDEO_WAIT = 5000;
+// No extra wait for the hero film after the intro: its poster shows until it plays.
+const LOADER_VIDEO_WAIT = 0;
 let heroDelay = 80;
 let introPlaying = false;
 function readStorage(storage, key) {
@@ -3143,6 +3219,10 @@ function initCarousels() {
     const slides = [...carousel.querySelectorAll(".product-slide")];
     if (slides.length < 2) continue;
     const label = carousel.querySelector("[data-carousel-index]");
+    // Thumbnails sit just under the frame (product-pages.mjs).
+    const thumbs = carousel.nextElementSibling?.matches("[data-carousel-thumbs]")
+      ? [...carousel.nextElementSibling.querySelectorAll("button")] : [];
+    thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => show(index)));
     let current = 0;
     const show = (next) => {
       const previous = slides[current];
@@ -3153,6 +3233,7 @@ function initCarousels() {
       slide.classList.add("is-active");
       if (slide.tagName === "VIDEO" && !reducedMotion.matches) slide.play().catch(() => {});
       if (label) label.textContent = String(current + 1);
+      thumbs.forEach((thumb, index) => thumb.toggleAttribute("aria-current", index === current));
     };
     carousel.querySelector("[data-carousel-previous]")?.addEventListener("click", () => show(current - 1));
     carousel.querySelector("[data-carousel-next]")?.addEventListener("click", () => show(current + 1));
@@ -3170,6 +3251,33 @@ function initCarousels() {
       if (Math.abs(distance) > 40) show(current + (distance < 0 ? 1 : -1));
     });
   }
+}
+
+// Phones, product page: a copy of the buy button stays at the bottom of the screen while the real one is out of sight.
+// Inside Gumroad's frame (as tall as the page) the real button always counts as visible, so the bar never shows.
+function initBuyBar() {
+  const buy = document.querySelector(".product-page-info .button");
+  if (!buy || !("IntersectionObserver" in window)) return;
+  const bar = buy.cloneNode(true);
+  bar.classList.add("buy-bar");
+  bar.setAttribute("aria-hidden", "true");
+  bar.tabIndex = -1;
+  document.body.append(bar);
+  new IntersectionObserver(([entry]) => {
+    root.classList.toggle("has-buy-bar", !entry.isIntersecting);
+  }).observe(buy);
+}
+
+// Product page on Gumroad: Gumroad fills the rating fields; the line shows only once there is at least one review.
+function initRating() {
+  const line = document.querySelector(".product-page-rating");
+  if (!line) return;
+  const check = () => {
+    const count = parseInt(line.querySelector('[data-gumroad-field="review-count"]').textContent.replace(/\D/g, ""), 10);
+    line.hidden = !(count > 0);
+  };
+  check();
+  new MutationObserver(check).observe(line, { subtree: true, childList: true, characterData: true });
 }
 
 function setMenuOpen(open) {
@@ -3421,14 +3529,20 @@ if (storedTheme === "light" || storedTheme === "dark") {
 }
 
 const requestedLanguage = new URLSearchParams(location.search).get("lang");
-// No language button: French for French browsers, English for everyone else (?lang=fr|en still forces one).
-const initialLanguage = requestedLanguage === "en" || requestedLanguage === "fr"
-  ? requestedLanguage
-  : /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
+// jordyzero.com has one address per language (/ and /en/, scripts/site.mjs): the page keeps its own language.
+// Gumroad pages: French for French browsers, English for everyone else (?lang=fr|en still forces one).
+const pageLanguage = root.dataset.pageLang;
+const initialLanguage = pageLanguage === "en" || pageLanguage === "fr"
+  ? pageLanguage
+  : requestedLanguage === "en" || requestedLanguage === "fr"
+    ? requestedLanguage
+    : /^fr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || "") ? "fr" : "en";
 
 runLoader();
 initCarousels();
 setLanguage(initialLanguage);
+initBuyBar();
+initRating();
 updateThemeButton();
 document.getElementById("year").textContent = String(new Date().getFullYear());
 document.getElementById("controls").hidden = false;
@@ -3508,6 +3622,10 @@ commissionForm?.addEventListener("submit", event => {
 });
 </script>
       <link rel="canonical" href="https://jordyzero.com/all-my-creations">
+    <link rel="alternate" hreflang="fr" href="https://jordyzero.com/all-my-creations">
+    <link rel="alternate" hreflang="en" href="https://jordyzero.com/en/all-my-creations">
+    <link rel="alternate" hreflang="x-default" href="https://jordyzero.com/all-my-creations">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -3678,9 +3796,6 @@ commissionForm?.addEventListener("submit", event => {
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> JORDY ZERO / WILLY JORDAN KITI. <span data-i18n="footerRights">Tous droits réservés. Toute reproduction ou utilisation sans accord écrit est interdite.</span> <a class="footer-privacy" href="https://jordyzero.com/privacy" data-i18n="footerPrivacy">Confidentialité</a></span>
-        <a class="text-link back-top" href="#main"><span data-i18n="backTop">Retour en haut</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      </svg></a>
       </div>
     </footer>
     <button class="control to-top" id="to-top" type="button" aria-label="Retour en haut" data-label="backTop">
