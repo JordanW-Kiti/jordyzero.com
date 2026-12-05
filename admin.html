@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ywtwoxeTTKwDaqwI1JgVs8cXmJg7m+HZyfWEwZl337E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Admin | JORDY ZERO</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root { --bg: #f4f2ec; --panel: #ffffff; --ink: #111111; --muted: #66645e; --line: #dcd8ce; --mark: #111111; --soft: #e9e5da; --bad: #b3261e; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --panel: #161616; --ink: #f2f0ea; --muted: #a19e95; --line: #2c2b28; --mark: #f2f0ea; --soft: #232220; --bad: #ff8a80; color-scheme: dark; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.5 Arial, Helvetica, sans-serif; }
+    .wrap { width: min(1100px, calc(100% - 32px)); margin-inline: auto; padding-block: 28px 60px; }
+    .mono { font-family: "Courier New", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+    h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
+    h2 { margin: 0 0 14px; font-size: 16px; letter-spacing: -.01em; }
+    button, input { font: inherit; }
+    .button { min-height: 40px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 0; color: var(--bg); background: var(--ink); cursor: pointer; }
+    .button.ghost { color: var(--ink); background: transparent; }
+    .login { display: grid; gap: 12px; max-width: 360px; margin: 60px auto; }
+    .login input { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+    .error { min-height: 20px; margin: 0; color: var(--bad); font-size: 13px; }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .tile, .card { padding: 16px; border: 1px solid var(--line); background: var(--panel); }
+    .tile b { display: block; margin-top: 6px; font-size: 30px; line-height: 1.1; letter-spacing: -.03em; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+    .card.wide { grid-column: 1 / -1; }
+    .bars { display: grid; gap: 8px; }
+    .bar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 13px; }
+    .bar-track { height: 14px; background: var(--soft); }
+    .bar-fill { height: 100%; min-width: 2px; background: var(--mark); border-radius: 0 4px 4px 0; }
+    .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+    .days { position: relative; }
+    .days svg { display: block; width: 100%; height: 180px; overflow: visible; }
+    .days rect { fill: var(--mark); }
+    .days rect:hover, .days rect:focus { fill: var(--muted); outline: none; }
+    .days .grid-line { stroke: var(--line); stroke-width: 1; }
+    .days text { fill: var(--muted); font: 11px Arial, sans-serif; }
+    .tooltip { position: absolute; z-index: 2; padding: 6px 9px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); font-size: 12px; pointer-events: none; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 400; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a { padding: 8px 12px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13px; }
+    .links a:hover { border-color: var(--ink); }
+    .empty { color: var(--muted); font-size: 13px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div><span class="mono">JORDY ZERO · privé</span><h1>Tableau de bord</h1></div>
+      <div id="actions" hidden><button class="button ghost" id="refresh" type="button">Actualiser</button> <button class="button ghost" id="logout" type="button">Se déconnecter</button></div>
+    </header>
+
+    <form class="login" id="login">
+      <label class="mono" for="code">Code d'accès</label>
+      <input id="code" type="password" autocomplete="current-password" required minlength="8">
+      <button class="button" type="submit">Ouvrir</button>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+
+    <main id="dashboard" hidden>
+      <section class="tiles" aria-label="Chiffres clés">
+        <div class="tile"><span class="mono">Réponses · 12 mois</span><b id="total">0</b></div>
+        <div class="tile"><span class="mono">7 derniers jours</span><b id="week">0</b></div>
+        <div class="tile"><span class="mono">Source n°1</span><b id="top">-</b></div>
+        <div class="tile"><span class="mono">Français / anglais</span><b id="langs">-</b></div>
+      </section>
+      <div class="grid">
+        <section class="card" aria-labelledby="sources-title">
+          <h2 id="sources-title">D'où viennent les visiteurs</h2>
+          <p class="mono">Plusieurs réponses possibles par personne</p>
+          <div class="bars" id="sources"></div>
+        </section>
+        <section class="card" aria-labelledby="days-title">
+          <h2 id="days-title">Réponses par jour · 30 jours</h2>
+          <div class="days" id="days"></div>
+        </section>
+        <section class="card wide" aria-labelledby="others-title">
+          <h2 id="others-title">Réponses « Autre »</h2>
+          <div id="others"></div>
+        </section>
+        <section class="card wide" aria-labelledby="links-title">
+          <h2 id="links-title">Outils</h2>
+          <div class="links">
+            <a href="https://gumroad.com/dashboard/sales" target="_blank" rel="noopener">Ventes Gumroad</a>
+            <a href="https://gumroad.com/products" target="_blank" rel="noopener">Produits Gumroad</a>
+            <a href="https://search.google.com/search-console?resource_id=sc-domain:jordyzero.com" target="_blank" rel="noopener">Search Console</a>
+            <a href="https://partner.microsoft.com/dashboard/apps-and-games/overview" target="_blank" rel="noopener">Microsoft Partner Center</a>
+            <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a>
+            <a href="https://github.com/JordanW-Kiti" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const STATS = "https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/source/stats";
+      const LABELS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", google: "Google", friend: "Un ami", gumroad: "Gumroad", other: "Autre" };
+      const $ = id => document.getElementById(id);
+      const keep = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } },
+        set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
+      const element = (tag, props = {}, children = []) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
+      const svgNode = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
+      const isoDay = date => date.toISOString().slice(0, 10);
+
+      function showError(message) { $("error").textContent = message; }
+      async function load(code) {
+        showError("");
+        let response;
+        try { response = await fetch(STATS, { headers: { Authorization: "Bearer " + code }, cache: "no-store" }); }
+        catch { showError("Le serveur ne répond pas. Réessayez plus tard."); return; }
+        if (response.status === 401) { keep.set(null); showError("Code incorrect."); return; }
+        if (response.status === 429) { showError("Trop d'essais. Attendez une minute."); return; }
+        if (response.status === 503) { showError("Le serveur n'est pas encore configuré (base D1 ou code d'accès)."); return; }
+        if (!response.ok) { showError("Erreur du serveur (" + response.status + ")."); return; }
+        keep.set(code);
+        render(await response.json());
+        $("login").hidden = true;
+        $("dashboard").hidden = false;
+        $("actions").hidden = false;
+      }
+
+      function render(data) {
+        const today = new Date();
+        const weekStart = isoDay(new Date(today.getTime() - 6 * 86400000));
+        const week = Object.entries(data.byDay).filter(([day]) => day >= weekStart).reduce((sum, [, count]) => sum + count, 0);
+        const sources = Object.entries(data.bySource).sort((a, b) => b[1] - a[1]);
+        const langTotal = data.byLang.fr + data.byLang.en;
+        $("total").textContent = data.total;
+        $("week").textContent = week;
+        $("top").textContent = data.total ? LABELS[sources[0][0]] : "-";
+        $("langs").textContent = langTotal ? Math.round(data.byLang.fr * 100 / langTotal) + " % / " + Math.round(data.byLang.en * 100 / langTotal) + " %" : "-";
+
+        const max = Math.max(1, ...sources.map(([, count]) => count));
+        $("sources").replaceChildren(...sources.map(([key, count]) => {
+          const share = data.total ? Math.round(count * 100 / data.total) : 0;
+          const row = element("div", { className: "bar", title: LABELS[key] + " : " + count + " réponse(s), " + share + " % des personnes" }, [
+            element("span", { textContent: LABELS[key] }),
+            element("span", { className: "bar-track" }, [element("span", { className: "bar-fill" })]),
+            element("span", { className: "bar-value", textContent: count }),
+          ]);
+          row.querySelector(".bar-fill").style.display = "block";
+          row.querySelector(".bar-fill").style.width = (count * 100 / max) + "%";
+          return row;
+        }));
+
+        const days = [];
+        for (let offset = 29; offset >= 0; offset--) { const day = isoDay(new Date(today.getTime() - offset * 86400000)); days.push([day, data.byDay[day] || 0]); }
+        const width = 600, height = 160, peak = Math.max(1, ...days.map(([, count]) => count)), step = width / days.length;
+        const svg = svgNode("svg", { viewBox: "0 0 " + width + " " + (height + 20), role: "img", "aria-label": "Réponses par jour sur 30 jours" });
+        svg.append(svgNode("line", { class: "grid-line", x1: 0, x2: width, y1: height, y2: height }));
+        const tip = element("div", { className: "tooltip", hidden: true });
+        days.forEach(([day, count], index) => {
+          const barHeight = count ? Math.max(3, count * (height - 10) / peak) : 0;
+          const bar = svgNode("rect", { x: index * step + 2, y: height - barHeight, width: step - 4, height: barHeight, rx: 2, tabindex: 0 });
+          const label = day.slice(8, 10) + "/" + day.slice(5, 7) + " : " + count + " réponse(s)";
+          bar.append(svgNode("title", {}));
+          bar.firstChild.textContent = label;
+          const show = () => { tip.textContent = label; tip.hidden = false; tip.style.left = Math.min(index * step, width - 120) / width * 100 + "%"; tip.style.top = "0"; };
+          bar.addEventListener("mouseenter", show); bar.addEventListener("focus", show);
+          bar.addEventListener("mouseleave", () => { tip.hidden = true; }); bar.addEventListener("blur", () => { tip.hidden = true; });
+          svg.append(bar);
+          if ((days.length - 1 - index) % 7 === 0) {
+            const text = svgNode("text", { x: index * step + step / 2, y: height + 15, "text-anchor": "middle" });
+            text.textContent = day.slice(8, 10) + "/" + day.slice(5, 7);
+            svg.append(text);
+          }
+        });
+        $("days").replaceChildren(svg, tip);
+
+        $("others").replaceChildren(data.others.length
+          ? element("table", {}, [
+              element("thead", {}, [element("tr", {}, [element("th", { textContent: "Date" }), element("th", { textContent: "Texte" })])]),
+              element("tbody", {}, data.others.map(item => element("tr", {}, [element("td", { textContent: item.day }), element("td", { textContent: item.text })]))),
+            ])
+          : element("p", { className: "empty", textContent: "Aucune réponse « Autre » avec un texte pour le moment." }));
+      }
+
+      $("login").addEventListener("submit", event => { event.preventDefault(); load($("code").value.trim()); });
+      $("refresh").addEventListener("click", () => { const code = keep.get(); if (code) load(code); });
+      $("logout").addEventListener("click", () => { keep.set(null); location.reload(); });
+      const saved = keep.get();
+      if (saved) load(saved);
+    })();
+  </script>
+</body>
+</html>
