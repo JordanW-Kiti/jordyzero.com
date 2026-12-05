@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ywtwoxeTTKwDaqwI1JgVs8cXmJg7m+HZyfWEwZl337E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZwQnJMxmTEqqHQYBpKx9EoeB0USNsZ39qSXuchLVvtE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -11,188 +11,440 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
   <style>
-    :root { --bg: #f4f2ec; --panel: #ffffff; --ink: #111111; --muted: #66645e; --line: #dcd8ce; --mark: #111111; --soft: #e9e5da; --bad: #b3261e; color-scheme: light; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --panel: #161616; --ink: #f2f0ea; --muted: #a19e95; --line: #2c2b28; --mark: #f2f0ea; --soft: #232220; --bad: #ff8a80; color-scheme: dark; } }
+    :root { --bg: #f4f2ec; --panel: #ffffff; --ink: #111111; --muted: #6a675f; --line: #dcd8ce; --soft: #ebe7dc; --mark: #111111; --ok: #1d7a3e; --bad: #b3261e; color-scheme: light; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --panel: #151515; --ink: #f2f0ea; --muted: #9d9a91; --line: #2b2a27; --soft: #222120; --mark: #f2f0ea; --ok: #7bd88f; --bad: #ff8a80; color-scheme: dark; } }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--bg); font: 15px/1.5 Arial, Helvetica, sans-serif; }
-    .wrap { width: min(1100px, calc(100% - 32px)); margin-inline: auto; padding-block: 28px 60px; }
-    .mono { font-family: "Courier New", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
-    h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
-    h2 { margin: 0 0 14px; font-size: 16px; letter-spacing: -.01em; }
-    button, input { font: inherit; }
-    .button { min-height: 40px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 0; color: var(--bg); background: var(--ink); cursor: pointer; }
+    body { margin: 0; color: var(--ink); background: var(--bg); font: 14px/1.5 Arial, Helvetica, sans-serif; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    a { color: inherit; }
+    .mono { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    [hidden] { display: none !important; }
+
+    .login { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    .login form { display: grid; gap: 12px; width: min(380px, 100%); padding: 28px; border: 1px solid var(--line); background: var(--panel); }
+    .login h1 { margin: 0 0 6px; font-size: 26px; font-weight: 900; letter-spacing: -.04em; }
+    .field { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--line); background: var(--bg); }
+    textarea.field { min-height: 70px; resize: vertical; }
+    .field:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: 0; color: var(--bg); background: var(--ink); cursor: pointer; text-decoration: none; font-weight: 700; }
     .button.ghost { color: var(--ink); background: transparent; }
-    .login { display: grid; gap: 12px; max-width: 360px; margin: 60px auto; }
-    .login input { min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
-    .error { min-height: 20px; margin: 0; color: var(--bad); font-size: 13px; }
-    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
-    .tile, .card { padding: 16px; border: 1px solid var(--line); background: var(--panel); }
-    .tile b { display: block; margin-top: 6px; font-size: 30px; line-height: 1.1; letter-spacing: -.03em; }
-    .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
-    .card.wide { grid-column: 1 / -1; }
+    .button:disabled { opacity: .4; cursor: default; }
+    .error { min-height: 18px; margin: 0; color: var(--bad); font-size: 13px; }
+
+    .app { display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 100vh; }
+    .side { position: sticky; top: 0; display: flex; flex-direction: column; gap: 4px; height: 100vh; padding: 20px 14px; border-right: 1px solid var(--line); background: var(--panel); }
+    .brand { display: flex; align-items: center; gap: 8px; margin: 0 8px 22px; font-size: 16px; font-weight: 900; letter-spacing: -.03em; }
+    .brand span { padding: 1px 6px; color: var(--panel); background: var(--ink); font-size: 11px; letter-spacing: 0; }
+    .nav { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; color: var(--muted); background: transparent; text-align: left; text-decoration: none; cursor: pointer; }
+    .nav:hover { color: var(--ink); background: var(--soft); }
+    .nav[aria-current="page"] { color: var(--bg); background: var(--ink); }
+    .nav svg { width: 16px; height: 16px; flex: none; }
+    .side-foot { margin-top: auto; display: grid; gap: 4px; }
+    .main { min-width: 0; padding: 0 32px 60px; }
+    .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 14px; border-bottom: 2px solid var(--ink); background: var(--bg); }
+    .topbar h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
+    .save-zone { display: flex; align-items: center; gap: 12px; }
+    .status { font-size: 12px; color: var(--muted); }
+    .status.ok { color: var(--ok); } .status.bad { color: var(--bad); }
+
+    .grid { display: grid; gap: 12px; margin-top: 20px; }
+    .cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .span-all { grid-column: 1 / -1; }
+    .card { padding: 18px; border: 1px solid var(--line); background: var(--panel); min-width: 0; }
+    .card h3 { margin: 0 0 4px; font-size: 15px; }
+    .card > .mono { display: block; margin-bottom: 14px; }
+    .tile b { display: block; margin-top: 6px; font-size: 28px; line-height: 1.1; letter-spacing: -.03em; }
+    .pill { display: inline-block; padding: 2px 8px; border: 1px solid var(--line); font-size: 11px; }
+    .pill.on { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+
     .bars { display: grid; gap: 8px; }
-    .bar { display: grid; grid-template-columns: 90px minmax(0, 1fr) 44px; align-items: center; gap: 10px; font-size: 13px; }
+    .bar { display: grid; grid-template-columns: 110px minmax(0, 1fr) 70px; align-items: center; gap: 10px; font-size: 13px; }
     .bar-track { height: 14px; background: var(--soft); }
-    .bar-fill { height: 100%; min-width: 2px; background: var(--mark); border-radius: 0 4px 4px 0; }
+    .bar-fill { display: block; height: 100%; min-width: 2px; background: var(--mark); border-radius: 0 4px 4px 0; }
     .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
     .days { position: relative; }
-    .days svg { display: block; width: 100%; height: 180px; overflow: visible; }
-    .days rect { fill: var(--mark); }
-    .days rect:hover, .days rect:focus { fill: var(--muted); outline: none; }
-    .days .grid-line { stroke: var(--line); stroke-width: 1; }
-    .days text { fill: var(--muted); font: 11px Arial, sans-serif; }
-    .tooltip { position: absolute; z-index: 2; padding: 6px 9px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); font-size: 12px; pointer-events: none; white-space: nowrap; }
+    .days svg { display: block; width: 100%; height: 190px; overflow: visible; }
+    .days rect { fill: var(--mark); } .days rect:hover, .days rect:focus { fill: var(--muted); outline: none; }
+    .days line { stroke: var(--line); } .days text { fill: var(--muted); font: 11px Arial, sans-serif; }
+    .tooltip { position: absolute; top: 0; z-index: 2; padding: 6px 9px; border: 1px solid var(--line); background: var(--panel); font-size: 12px; pointer-events: none; white-space: nowrap; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
     th { color: var(--muted); font-weight: 400; }
-    .links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .links a { padding: 8px 12px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13px; }
-    .links a:hover { border-color: var(--ink); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .thumb { width: 44px; height: 33px; object-fit: cover; border: 1px solid var(--line); }
     .empty { color: var(--muted); font-size: 13px; }
-    [hidden] { display: none !important; }
-    @media (max-width: 760px) { .tiles { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: 1fr; } }
+
+    .form { display: grid; gap: 14px; }
+    .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+    .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .switch input { width: 40px; height: 22px; accent-color: var(--ink); }
+    .choice { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice label { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+    .choice label:has(input:checked) { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+    .choice input { accent-color: var(--ink); }
+    .hint { margin: 0; color: var(--muted); font-size: 12px; }
+    .text-item { display: grid; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .text-item:last-child { border-bottom: 0; }
+
+    .previews { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+    .preview { padding: 0; overflow: hidden; }
+    .preview-frame { position: relative; height: 230px; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--soft); }
+    .preview-frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 1035px; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
+    .preview-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
+    .links { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .links a { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; }
+    .links a:hover { border-color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: minmax(0, 1fr); }
+      .side { position: static; flex-direction: row; flex-wrap: nowrap; height: auto; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { margin: 0 12px 0 4px; white-space: nowrap; } .side-foot { margin: 0; display: flex; } .nav { white-space: nowrap; }
+      .main { padding: 0 16px 50px; }
+      .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2, .row { grid-template-columns: minmax(0, 1fr); }
+      .topbar { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div><span class="mono">JORDY ZERO · privé</span><h1>Tableau de bord</h1></div>
-      <div id="actions" hidden><button class="button ghost" id="refresh" type="button">Actualiser</button> <button class="button ghost" id="logout" type="button">Se déconnecter</button></div>
-    </header>
-
-    <form class="login" id="login">
-      <label class="mono" for="code">Code d'accès</label>
-      <input id="code" type="password" autocomplete="current-password" required minlength="8">
+  <section class="login" id="login-screen">
+    <form id="login">
+      <span class="mono">JORDY ZERO · privé</span>
+      <h1>Tableau de bord</h1>
+      <label class="label" for="code">Code d'accès<input class="field" id="code" type="password" autocomplete="current-password" required minlength="8"></label>
       <button class="button" type="submit">Ouvrir</button>
-      <p class="error" id="error" role="alert"></p>
+      <p class="error" id="login-error" role="alert"></p>
     </form>
+  </section>
 
-    <main id="dashboard" hidden>
-      <section class="tiles" aria-label="Chiffres clés">
-        <div class="tile"><span class="mono">Réponses · 12 mois</span><b id="total">0</b></div>
-        <div class="tile"><span class="mono">7 derniers jours</span><b id="week">0</b></div>
-        <div class="tile"><span class="mono">Source n°1</span><b id="top">-</b></div>
-        <div class="tile"><span class="mono">Français / anglais</span><b id="langs">-</b></div>
-      </section>
-      <div class="grid">
-        <section class="card" aria-labelledby="sources-title">
-          <h2 id="sources-title">D'où viennent les visiteurs</h2>
-          <p class="mono">Plusieurs réponses possibles par personne</p>
-          <div class="bars" id="sources"></div>
-        </section>
-        <section class="card" aria-labelledby="days-title">
-          <h2 id="days-title">Réponses par jour · 30 jours</h2>
-          <div class="days" id="days"></div>
-        </section>
-        <section class="card wide" aria-labelledby="others-title">
-          <h2 id="others-title">Réponses « Autre »</h2>
-          <div id="others"></div>
-        </section>
-        <section class="card wide" aria-labelledby="links-title">
-          <h2 id="links-title">Outils</h2>
-          <div class="links">
-            <a href="https://gumroad.com/dashboard/sales" target="_blank" rel="noopener">Ventes Gumroad</a>
-            <a href="https://gumroad.com/products" target="_blank" rel="noopener">Produits Gumroad</a>
-            <a href="https://search.google.com/search-console?resource_id=sc-domain:jordyzero.com" target="_blank" rel="noopener">Search Console</a>
-            <a href="https://partner.microsoft.com/dashboard/apps-and-games/overview" target="_blank" rel="noopener">Microsoft Partner Center</a>
-            <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare</a>
-            <a href="https://github.com/JordanW-Kiti" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </section>
+  <div class="app" id="app" hidden>
+    <aside class="side" aria-label="Menu">
+      <div class="brand">JORDY ZERO <span>ADMIN</span></div>
+      <a class="nav" href="#overview" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Vue d'ensemble</a>
+      <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
+      <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
+      <a class="nav" href="#settings" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
+      <a class="nav" href="#texts" data-view="texts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
+      <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
+      <a class="nav" href="#tools" data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
+      <div class="side-foot"><button class="nav" id="logout" type="button">Se déconnecter</button></div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h2 id="view-title">Vue d'ensemble</h2>
+        <div class="save-zone">
+          <span class="status" id="status" role="status"></span>
+          <button class="button ghost" id="refresh" type="button">Actualiser</button>
+          <button class="button" id="save" type="button" disabled>Enregistrer</button>
+        </div>
       </div>
+
+      <section data-panel="overview">
+        <div class="grid cols-4">
+          <div class="card tile"><span class="mono">Réponses · 12 mois</span><b id="t-total">0</b></div>
+          <div class="card tile"><span class="mono">7 derniers jours</span><b id="t-week">0</b></div>
+          <div class="card tile"><span class="mono">Source n°1</span><b id="t-top">-</b></div>
+          <div class="card tile"><span class="mono">Ventes Gumroad</span><b id="t-sales">-</b></div>
+        </div>
+        <div class="grid cols-2">
+          <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Top sources</span><div class="bars" id="o-sources"></div></div>
+          <div class="card"><h3>Réglages en ligne</h3><span class="mono">Ce que voient les visiteurs maintenant</span><table><tbody id="o-settings"></tbody></table></div>
+        </div>
+      </section>
+
+      <section data-panel="sources" hidden>
+        <div class="grid cols-2">
+          <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Plusieurs réponses possibles par personne</span><div class="bars" id="sources"></div></div>
+          <div class="card"><h3>Réponses par jour</h3><span class="mono">30 derniers jours</span><div class="days" id="days"></div></div>
+          <div class="card span-all"><h3>Réponses « Autre »</h3><span class="mono">Les 50 dernières</span><div id="others"></div></div>
+        </div>
+      </section>
+
+      <section data-panel="sales" hidden>
+        <div class="grid">
+          <div class="card"><h3>Produits qui marchent le mieux</h3><span class="mono">Total depuis la mise en vente · source Gumroad</span><div id="sales"></div></div>
+        </div>
+      </section>
+
+      <section data-panel="settings" hidden>
+        <form class="grid cols-2" id="settings-form" autocomplete="off">
+          <div class="card form">
+            <div class="switch"><div><h3>Bandeau d'annonce</h3><p class="hint">Message en haut du shop et de la page Stickyverse.</p></div><input type="checkbox" name="banner.enabled" aria-label="Afficher le bandeau"></div>
+            <div class="row"><label class="label">Texte français<input class="field" name="banner.text.fr" maxlength="160"></label><label class="label">Texte anglais<input class="field" name="banner.text.en" maxlength="160"></label></div>
+            <label class="label">Lien (facultatif, jordyzero.com ou Gumroad)<input class="field" name="banner.link" type="url" placeholder="https://jordyzero.com/stickyverse"></label>
+          </div>
+          <div class="card form">
+            <div class="switch"><div><h3>Mode maintenance</h3><p class="hint">Cache les pages derrière un message, sans rien supprimer.</p></div><input type="checkbox" name="maintenance.enabled" aria-label="Activer la maintenance"></div>
+            <div class="row"><label class="label">Message français<textarea class="field" name="maintenance.text.fr" maxlength="300" placeholder="Le site est en travaux. Revenez bientôt."></textarea></label><label class="label">Message anglais<textarea class="field" name="maintenance.text.en" maxlength="300" placeholder="The site is being updated. Please come back soon."></textarea></label></div>
+          </div>
+          <div class="card form">
+            <div class="switch"><div><h3>Pop-up « Comment avez-vous découvert… »</h3><p class="hint">Sur jordyzero.com/stickyverse.</p></div><input type="checkbox" name="popup.enabled" aria-label="Activer la pop-up"></div>
+            <label class="label">Apparaît après (secondes)<input class="field" name="popup.delay" type="number" min="1" max="60"></label>
+          </div>
+          <div class="card form">
+            <h3>Bouton Windows de la page Stickyverse</h3>
+            <div class="choice"><label><input type="radio" name="windowsButton.mode" value="soon">« Bientôt disponible »</label><label><input type="radio" name="windowsButton.mode" value="store">Lien Microsoft Store</label></div>
+            <label class="label">Adresse Microsoft Store<input class="field" name="windowsButton.url" type="url"></label>
+          </div>
+          <div class="card form span-all">
+            <h3>Création à la une (hero du shop)</h3>
+            <div class="choice"><label><input type="radio" name="hero.mode" value="default">Celle du site (Stickyverse)</label><label><input type="radio" name="hero.mode" value="custom">Une autre création</label><label><input type="radio" name="hero.mode" value="hidden">Aucune (hero sans annonce)</label></div>
+            <div class="form" id="hero-custom">
+              <label class="label">Choisir dans tes produits Gumroad<select class="field" id="hero-product"><option value="">-</option></select></label>
+              <div class="row"><label class="label">Titre français<input class="field" name="hero.title.fr" maxlength="80"></label><label class="label">Titre anglais<input class="field" name="hero.title.en" maxlength="80"></label></div>
+              <div class="row"><label class="label">Légende française<input class="field" name="hero.caption.fr" maxlength="60" placeholder="Application de bureau"></label><label class="label">Légende anglaise<input class="field" name="hero.caption.en" maxlength="60" placeholder="Desktop app"></label></div>
+              <div class="row"><label class="label">Étiquette (en haut à droite)<input class="field" name="hero.tag" maxlength="40" placeholder="Windows / macOS"></label><label class="label">Lien<input class="field" name="hero.link" type="url"></label></div>
+              <label class="label">Image (adresse Gumroad public-files ou jordyzero.com)<input class="field" name="hero.image" type="url"></label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section data-panel="texts" hidden>
+        <div class="grid">
+          <div class="card"><h3>Textes du shop</h3><p class="hint">Laisse vide pour garder le texte d'origine (affiché en gris). Les changements apparaissent sur jordyzero.com et les pages Gumroad du shop.</p><div id="texts"></div></div>
+        </div>
+      </section>
+
+      <section data-panel="previews" hidden>
+        <div class="grid previews" id="previews"></div>
+      </section>
+
+      <section data-panel="tools" hidden>
+        <div class="grid links">
+          <a href="https://gumroad.com/dashboard/sales" target="_blank" rel="noopener"><b>Ventes Gumroad</b><span class="hint">Chiffres détaillés et clients</span></a>
+          <a href="https://gumroad.com/products" target="_blank" rel="noopener"><b>Produits Gumroad</b><span class="hint">Prix, fichiers, descriptions</span></a>
+          <a href="https://search.google.com/search-console?resource_id=sc-domain:jordyzero.com" target="_blank" rel="noopener"><b>Search Console</b><span class="hint">Présence dans Google</span></a>
+          <a href="https://partner.microsoft.com/dashboard/apps-and-games/overview" target="_blank" rel="noopener"><b>Partner Center</b><span class="hint">Microsoft Store</span></a>
+          <a href="https://dash.cloudflare.com/" target="_blank" rel="noopener"><b>Cloudflare</b><span class="hint">Domaine, e-mails, serveur</span></a>
+          <a href="https://github.com/JordanW-Kiti" target="_blank" rel="noopener"><b>GitHub</b><span class="hint">Code et versions</span></a>
+        </div>
+      </section>
     </main>
   </div>
+
   <script>
     (() => {
-      const STATS = "https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/source/stats";
-      const LABELS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", google: "Google", friend: "Un ami", gumroad: "Gumroad", other: "Autre" };
+      // Never inside another site's frame (no clickjacking): the page empties itself.
+      if (window.top !== window.self) { document.body.replaceChildren(); return; }
+      const API = "https://stickyverse-updates.willyjordan-kiti.workers.dev";
+      const TEXT_DEFAULTS = {"heroIndex":{"fr":"ÉDITION / 001","en":"EDITION / 001"},"headline1":{"fr":"LA CRÉATIVITÉ","en":"CREATIVITY"},"headline2":{"fr":"N’A PAS DE LIMITE.","en":"HAS NO LIMITS."},"discipline1":{"fr":"DESIGN GRAPHIQUE","en":"GRAPHIC DESIGN"},"discipline2":{"fr":"MOTION DESIGN","en":"MOTION DESIGN"},"heroText":{"fr":"Des outils pour vos idées. Des images qui bougent. Je crée des applications et des wallpapers pour donner une autre dimension à votre bureau.","en":"Tools for your ideas. Images in motion. I create apps and wallpapers that bring another dimension to your desktop."},"explore":{"fr":"Explorer les créations","en":"Explore the collection"},"meetZero":{"fr":"À propos de JORDY ZERO","en":"About JORDY ZERO"},"studioLabel":{"fr":"02 / À propos","en":"02 / About"},"studioName":{"fr":"WILLY JORDAN KITI","en":"WILLY JORDAN KITI"},"studioRole":{"fr":"Designer graphique.","en":"Graphic designer."},"studioText":{"fr":"Passionné par le branding, le motion design et l’illustration, je donne vie aux idées à travers des identités visuelles, des animations et des expériences numériques. Curieux et attentif aux détails, j’aime explorer de nouveaux outils et faire dialoguer l’image, le mouvement et l’interactivité. Des logos aux wallpapers, jusqu’aux applications comme Stickyverse, chaque projet est une nouvelle façon de créer sans se limiter.","en":"Passionate about branding, motion design and illustration, I bring ideas to life through visual identities, animation and digital experiences. Curious and detail-driven, I enjoy exploring new tools and connecting imagery, movement and interaction. From logos to wallpapers and apps like Stickyverse, every project is another way to create without limits."},"portfolio":{"fr":"Voir mon portfolio","en":"See my portfolio"}};
+      const TEXT_LABELS = { heroIndex: "Hero · petite ligne du haut", headline1: "Hero · titre, ligne 1", headline2: "Hero · titre, ligne 2", discipline1: "Hero · étiquette 1", discipline2: "Hero · étiquette 2", heroText: "Hero · paragraphe", explore: "Hero · bouton principal", meetZero: "Hero · lien secondaire", studioLabel: "À propos · petite ligne", studioName: "À propos · nom", studioRole: "À propos · métier", studioText: "À propos · paragraphe", portfolio: "À propos · lien portfolio" };
+      const SOURCE_LABELS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", google: "Google", friend: "Un ami", gumroad: "Gumroad", other: "Autre" };
+      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", previews: "Aperçus", tools: "Outils" };
+      const PREVIEWS = [
+        ["Accueil du shop", "https://jordyzero.com/?intro=none&lang=fr", "https://jordyzero.com/"],
+        ["Stickyverse", "https://jordyzero.com/stickyverse?lang=fr", "https://jordyzero.com/stickyverse"],
+        ["Toutes mes créations", "https://jordyzero.com/all-my-creations?intro=none&lang=fr", "https://jordyzero.com/all-my-creations"],
+        ["Portfolio", "https://portfolio.jordyzero.com/fr/?intro=none", "https://portfolio.jordyzero.com/"],
+      ];
       const $ = id => document.getElementById(id);
-      const keep = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } },
-        set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
-      const element = (tag, props = {}, children = []) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
-      const svgNode = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
+      const el = (tag, props = {}, children = []) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
+      const svg = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
       const isoDay = date => date.toISOString().slice(0, 10);
+      const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
+      let code = "", config = null, products = [], dirty = false;
 
-      function showError(message) { $("error").textContent = message; }
-      async function load(code) {
-        showError("");
-        let response;
-        try { response = await fetch(STATS, { headers: { Authorization: "Bearer " + code }, cache: "no-store" }); }
-        catch { showError("Le serveur ne répond pas. Réessayez plus tard."); return; }
-        if (response.status === 401) { keep.set(null); showError("Code incorrect."); return; }
-        if (response.status === 429) { showError("Trop d'essais. Attendez une minute."); return; }
-        if (response.status === 503) { showError("Le serveur n'est pas encore configuré (base D1 ou code d'accès)."); return; }
-        if (!response.ok) { showError("Erreur du serveur (" + response.status + ")."); return; }
-        keep.set(code);
-        render(await response.json());
-        $("login").hidden = true;
-        $("dashboard").hidden = false;
-        $("actions").hidden = false;
+      const status = (text, kind = "") => { $("status").textContent = text; $("status").className = "status " + kind; };
+      const api = (path, options = {}) => fetch(API + path, { ...options, cache: "no-store", headers: { ...(options.headers || {}), Authorization: "Bearer " + code } });
+
+      function showView(name) {
+        if (!VIEWS[name]) name = "overview";
+        document.querySelectorAll("[data-panel]").forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
+        document.querySelectorAll(".nav[data-view]").forEach(link => { if (link.dataset.view === name) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current"); });
+        $("view-title").textContent = VIEWS[name];
+        if (name === "previews") renderPreviews();
       }
 
-      function render(data) {
-        const today = new Date();
-        const weekStart = isoDay(new Date(today.getTime() - 6 * 86400000));
-        const week = Object.entries(data.byDay).filter(([day]) => day >= weekStart).reduce((sum, [, count]) => sum + count, 0);
+      async function login(value) {
+        code = value;
+        $("login-error").textContent = "";
+        let response;
+        try { response = await api("/v1/source/stats"); } catch { $("login-error").textContent = "Le serveur ne répond pas."; return; }
+        if (response.status === 401) { store.set(null); $("login-error").textContent = "Code incorrect."; return; }
+        if (response.status === 429) { $("login-error").textContent = "Trop d'essais. Attendez une minute."; return; }
+        if (!response.ok) { $("login-error").textContent = "Erreur du serveur (" + response.status + ")."; return; }
+        store.set(code);
+        $("login-screen").hidden = true;
+        $("app").hidden = false;
+        renderStats(await response.json());
+        await Promise.all([loadConfig(), loadProducts()]);
+        showView(location.hash.slice(1));
+      }
+
+      async function loadConfig() {
+        const response = await fetch(API + "/v1/site/config", { cache: "no-store" });
+        config = await response.json();
+        fillSettings();
+        renderTexts();
+        renderOverviewSettings();
+      }
+
+      async function loadProducts() {
+        const response = await api("/v1/site/products");
+        if (response.status === 503) {
+          products = [];
+          $("sales").replaceChildren(el("p", { className: "empty", textContent: "Gumroad n'est pas encore relié : ajoute le secret GUMROAD_ACCESS_TOKEN au serveur (voir le README du serveur)." }));
+          return;
+        }
+        if (!response.ok) { $("sales").replaceChildren(el("p", { className: "empty", textContent: "Gumroad ne répond pas pour le moment." })); return; }
+        products = (await response.json()).products;
+        renderSales();
+        $("hero-product").replaceChildren(el("option", { value: "", textContent: "-" }), ...products.filter(p => p.published).map((product, index) => el("option", { value: String(index), textContent: product.name })));
+      }
+
+      function renderStats(data) {
+        const weekStart = isoDay(new Date(Date.now() - 6 * 86400000));
+        const weekCount = Object.entries(data.byDay).filter(([day]) => day >= weekStart).reduce((sum, [, n]) => sum + n, 0);
         const sources = Object.entries(data.bySource).sort((a, b) => b[1] - a[1]);
-        const langTotal = data.byLang.fr + data.byLang.en;
-        $("total").textContent = data.total;
-        $("week").textContent = week;
-        $("top").textContent = data.total ? LABELS[sources[0][0]] : "-";
-        $("langs").textContent = langTotal ? Math.round(data.byLang.fr * 100 / langTotal) + " % / " + Math.round(data.byLang.en * 100 / langTotal) + " %" : "-";
-
-        const max = Math.max(1, ...sources.map(([, count]) => count));
-        $("sources").replaceChildren(...sources.map(([key, count]) => {
-          const share = data.total ? Math.round(count * 100 / data.total) : 0;
-          const row = element("div", { className: "bar", title: LABELS[key] + " : " + count + " réponse(s), " + share + " % des personnes" }, [
-            element("span", { textContent: LABELS[key] }),
-            element("span", { className: "bar-track" }, [element("span", { className: "bar-fill" })]),
-            element("span", { className: "bar-value", textContent: count }),
-          ]);
-          row.querySelector(".bar-fill").style.display = "block";
-          row.querySelector(".bar-fill").style.width = (count * 100 / max) + "%";
-          return row;
-        }));
-
+        $("t-total").textContent = data.total;
+        $("t-week").textContent = weekCount;
+        $("t-top").textContent = data.total ? SOURCE_LABELS[sources[0][0]] : "-";
+        const bars = list => { const max = Math.max(1, ...list.map(([, n]) => n)); return list.map(([key, n]) => {
+          const fill = el("span", { className: "bar-fill" }); fill.style.width = (n * 100 / max) + "%";
+          return el("div", { className: "bar", title: SOURCE_LABELS[key] + " : " + n + (data.total ? " (" + Math.round(n * 100 / data.total) + " %)" : "") }, [el("span", { textContent: SOURCE_LABELS[key] }), el("span", { className: "bar-track" }, [fill]), el("span", { className: "bar-value", textContent: n })]); }); };
+        $("sources").replaceChildren(...bars(sources));
+        $("o-sources").replaceChildren(...bars(sources.slice(0, 4)));
         const days = [];
-        for (let offset = 29; offset >= 0; offset--) { const day = isoDay(new Date(today.getTime() - offset * 86400000)); days.push([day, data.byDay[day] || 0]); }
-        const width = 600, height = 160, peak = Math.max(1, ...days.map(([, count]) => count)), step = width / days.length;
-        const svg = svgNode("svg", { viewBox: "0 0 " + width + " " + (height + 20), role: "img", "aria-label": "Réponses par jour sur 30 jours" });
-        svg.append(svgNode("line", { class: "grid-line", x1: 0, x2: width, y1: height, y2: height }));
-        const tip = element("div", { className: "tooltip", hidden: true });
-        days.forEach(([day, count], index) => {
-          const barHeight = count ? Math.max(3, count * (height - 10) / peak) : 0;
-          const bar = svgNode("rect", { x: index * step + 2, y: height - barHeight, width: step - 4, height: barHeight, rx: 2, tabindex: 0 });
-          const label = day.slice(8, 10) + "/" + day.slice(5, 7) + " : " + count + " réponse(s)";
-          bar.append(svgNode("title", {}));
-          bar.firstChild.textContent = label;
-          const show = () => { tip.textContent = label; tip.hidden = false; tip.style.left = Math.min(index * step, width - 120) / width * 100 + "%"; tip.style.top = "0"; };
+        for (let offset = 29; offset >= 0; offset--) { const day = isoDay(new Date(Date.now() - offset * 86400000)); days.push([day, data.byDay[day] || 0]); }
+        const width = 600, height = 160, peak = Math.max(1, ...days.map(([, n]) => n)), step = width / days.length;
+        const chart = svg("svg", { viewBox: "0 0 " + width + " " + (height + 20), role: "img", "aria-label": "Réponses par jour sur 30 jours" });
+        chart.append(svg("line", { x1: 0, x2: width, y1: height, y2: height }));
+        const tip = el("div", { className: "tooltip", hidden: true });
+        days.forEach(([day, n], index) => {
+          const h = n ? Math.max(3, n * (height - 10) / peak) : 0;
+          const label = day.slice(8, 10) + "/" + day.slice(5, 7) + " : " + n + " réponse(s)";
+          const bar = svg("rect", { x: index * step + 2, y: height - h, width: step - 4, height: h, rx: 2, tabindex: 0 });
+          const title = svg("title", {}); title.textContent = label; bar.append(title);
+          const show = () => { tip.textContent = label; tip.hidden = false; tip.style.left = Math.min(index * step, width - 130) / width * 100 + "%"; };
           bar.addEventListener("mouseenter", show); bar.addEventListener("focus", show);
           bar.addEventListener("mouseleave", () => { tip.hidden = true; }); bar.addEventListener("blur", () => { tip.hidden = true; });
-          svg.append(bar);
-          if ((days.length - 1 - index) % 7 === 0) {
-            const text = svgNode("text", { x: index * step + step / 2, y: height + 15, "text-anchor": "middle" });
-            text.textContent = day.slice(8, 10) + "/" + day.slice(5, 7);
-            svg.append(text);
-          }
+          chart.append(bar);
+          if ((days.length - 1 - index) % 7 === 0) { const t = svg("text", { x: index * step + step / 2, y: height + 15, "text-anchor": "middle" }); t.textContent = day.slice(8, 10) + "/" + day.slice(5, 7); chart.append(t); }
         });
-        $("days").replaceChildren(svg, tip);
-
+        $("days").replaceChildren(chart, tip);
         $("others").replaceChildren(data.others.length
-          ? element("table", {}, [
-              element("thead", {}, [element("tr", {}, [element("th", { textContent: "Date" }), element("th", { textContent: "Texte" })])]),
-              element("tbody", {}, data.others.map(item => element("tr", {}, [element("td", { textContent: item.day }), element("td", { textContent: item.text })]))),
-            ])
-          : element("p", { className: "empty", textContent: "Aucune réponse « Autre » avec un texte pour le moment." }));
+          ? el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { textContent: "Date" }), el("th", { textContent: "Texte" })])]), el("tbody", {}, data.others.map(item => el("tr", {}, [el("td", { textContent: item.day }), el("td", { textContent: item.text })])))])
+          : el("p", { className: "empty", textContent: "Aucune réponse « Autre » avec un texte pour le moment." }));
       }
 
-      $("login").addEventListener("submit", event => { event.preventDefault(); load($("code").value.trim()); });
-      $("refresh").addEventListener("click", () => { const code = keep.get(); if (code) load(code); });
-      $("logout").addEventListener("click", () => { keep.set(null); location.reload(); });
-      const saved = keep.get();
-      if (saved) load(saved);
+      function renderSales() {
+        $("t-sales").textContent = products.reduce((sum, p) => sum + p.sales, 0);
+        if (!products.length) { $("sales").replaceChildren(el("p", { className: "empty", textContent: "Aucun produit." })); return; }
+        const money = cents => (cents / 100).toLocaleString("fr-BE", { style: "currency", currency: "USD" });
+        $("sales").replaceChildren(el("table", {}, [
+          el("thead", {}, [el("tr", {}, [el("th", { textContent: "" }), el("th", { textContent: "Produit" }), el("th", { textContent: "Prix" }), el("th", { className: "num", textContent: "Ventes" }), el("th", { className: "num", textContent: "Revenus" }), el("th", { textContent: "État" })])]),
+          el("tbody", {}, products.map(p => el("tr", {}, [
+            el("td", {}, p.thumbnail ? [el("img", { className: "thumb", src: p.thumbnail, alt: "", width: 44, height: 33, loading: "lazy" })] : []),
+            el("td", {}, [p.url ? el("a", { href: p.url, target: "_blank", rel: "noopener", textContent: p.name }) : p.name]),
+            el("td", { textContent: p.price }), el("td", { className: "num", textContent: p.sales }), el("td", { className: "num", textContent: money(p.revenueCents) }),
+            el("td", {}, [el("span", { className: "pill" + (p.published ? " on" : ""), textContent: p.published ? "En ligne" : "Masqué" })]),
+          ]))),
+        ]));
+      }
+
+      function renderOverviewSettings() {
+        const rows = [
+          ["Bandeau d'annonce", config.banner.enabled ? "Affiché" : "Caché", config.banner.enabled],
+          ["Mode maintenance", config.maintenance.enabled ? "Activé" : "Désactivé", config.maintenance.enabled],
+          ["Pop-up Stickyverse", config.popup.enabled ? "Après " + config.popup.delay + " s" : "Désactivée", config.popup.enabled],
+          ["Bouton Windows", config.windowsButton.mode === "store" ? "Microsoft Store" : "Bientôt disponible", config.windowsButton.mode === "store"],
+          ["Création à la une", { default: "Stickyverse", custom: config.hero.title.fr || "Personnalisée", hidden: "Aucune" }[config.hero.mode], config.hero.mode !== "hidden"],
+          ["Textes modifiés", Object.keys(config.texts).length + " / " + Object.keys(TEXT_LABELS).length, Object.keys(config.texts).length > 0],
+        ];
+        $("o-settings").replaceChildren(...rows.map(([name, value, on]) => el("tr", {}, [el("td", { textContent: name }), el("td", { className: "num" }, [el("span", { className: "pill" + (on ? " on" : ""), textContent: value })])])));
+      }
+
+      const form = () => $("settings-form");
+      const getPath = (object, path) => path.split(".").reduce((value, key) => (value == null ? value : value[key]), object);
+      function setPath(object, path, value) { const keys = path.split("."); const last = keys.pop(); let target = object; for (const key of keys) target = target[key] = target[key] || {}; target[last] = value; }
+      function fillSettings() {
+        for (const input of form().elements) {
+          if (!input.name) continue;
+          const value = getPath(config, input.name);
+          if (input.type === "checkbox") input.checked = Boolean(value);
+          else if (input.type === "radio") input.checked = input.value === value;
+          else input.value = value ?? "";
+        }
+        $("hero-custom").hidden = config.hero.mode !== "custom";
+      }
+      function readSettings() {
+        const next = structuredClone(config);
+        for (const input of form().elements) {
+          if (!input.name) continue;
+          if (input.type === "checkbox") setPath(next, input.name, input.checked);
+          else if (input.type === "radio") { if (input.checked) setPath(next, input.name, input.value); }
+          else setPath(next, input.name, input.type === "number" ? Number(input.value) : input.value.trim());
+        }
+        next.texts = {};
+        document.querySelectorAll("[data-text-key]").forEach(input => {
+          const key = input.dataset.textKey, lang = input.dataset.lang, value = input.value.trim();
+          if (value) { next.texts[key] = next.texts[key] || { fr: "", en: "" }; next.texts[key][lang] = value; }
+        });
+        return next;
+      }
+      function renderTexts() {
+        $("texts").replaceChildren(...Object.entries(TEXT_LABELS).map(([key, label]) => {
+          const long = (TEXT_DEFAULTS[key]?.fr || "").length > 70;
+          const input = lang => { const field = el(long ? "textarea" : "input", { className: "field", value: config.texts[key]?.[lang] || "", placeholder: TEXT_DEFAULTS[key]?.[lang] || "", maxLength: 600 }); field.dataset.textKey = key; field.dataset.lang = lang; return el("label", { className: "label", textContent: lang === "fr" ? "Français" : "Anglais" }, [field]); };
+          return el("div", { className: "text-item" }, [el("b", { textContent: label }), el("div", { className: "row" }, [input("fr"), input("en")])]);
+        }));
+      }
+      function renderPreviews() {
+        if ($("previews").childElementCount) return;
+        $("previews").replaceChildren(...PREVIEWS.map(([name, url, open]) => el("div", { className: "card preview" }, [
+          el("div", { className: "preview-frame" }, [el("iframe", { src: url, title: "Aperçu : " + name, loading: "lazy", tabIndex: -1 })]),
+          el("div", { className: "preview-foot" }, [el("b", { textContent: name }), el("a", { className: "button ghost", href: open, target: "_blank", rel: "noopener", textContent: "Ouvrir" })]),
+        ])));
+      }
+
+      const markDirty = () => { dirty = true; $("save").disabled = false; status("Modifications non enregistrées"); $("hero-custom").hidden = form().querySelector('[name="hero.mode"]:checked')?.value !== "custom"; };
+      document.addEventListener("input", event => { if (event.target.closest("#settings-form, #texts")) markDirty(); });
+      document.addEventListener("change", event => { if (event.target.closest("#settings-form, #texts")) markDirty(); });
+      $("hero-product").addEventListener("change", event => {
+        const product = products.filter(p => p.published)[Number(event.target.value)];
+        if (!product) return;
+        const set = (name, value) => { form().elements[name].value = value; };
+        set("hero.title.fr", product.name); set("hero.title.en", product.name); set("hero.link", product.url.replace("zerocustom.gumroad.com", "shop.jordyzero.com"));
+        if (/^https:\/\/public-files\.gumroad\.com\//.test(product.thumbnail)) set("hero.image", product.thumbnail);
+        form().querySelector('[name="hero.mode"][value="custom"]').checked = true;
+        markDirty();
+      });
+      $("save").addEventListener("click", async () => {
+        $("save").disabled = true;
+        status("Enregistrement…");
+        try {
+          const response = await api("/v1/site/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readSettings()) });
+          if (!response.ok) throw new Error(String(response.status));
+          config = await response.json();
+          dirty = false;
+          fillSettings(); renderTexts(); renderOverviewSettings();
+          $("previews").replaceChildren();
+          status("Enregistré. Visible sur le site d'ici 30 secondes environ.", "ok");
+        } catch (error) {
+          $("save").disabled = false;
+          status(error.message === "401" ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement. Réessaie.", "bad");
+        }
+      });
+      $("refresh").addEventListener("click", async () => {
+        if (dirty && !confirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?")) return;
+        const response = await api("/v1/source/stats");
+        if (response.ok) renderStats(await response.json());
+        await Promise.all([loadConfig(), loadProducts()]);
+        $("previews").replaceChildren();
+        if (location.hash === "#previews") renderPreviews();
+        dirty = false; $("save").disabled = true; status("À jour.", "ok");
+      });
+      $("logout").addEventListener("click", () => { store.set(null); location.hash = ""; location.reload(); });
+      window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
+      window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
+      $("login").addEventListener("submit", event => { event.preventDefault(); login($("code").value.trim()); });
+      const saved = store.get();
+      if (saved) login(saved);
     })();
   </script>
 </body>

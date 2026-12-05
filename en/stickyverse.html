@@ -2,7 +2,7 @@
 <html lang="en" data-page-lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yVQo/B6Gw5MH7i4hUrXah7nREsrpQGbyzj5Zc8nFKA0=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-DQN9a5IbIxQnfJX5e3ES9MX8mOsxRshX5fW6oG4SlCg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yVQo/B6Gw5MH7i4hUrXah7nREsrpQGbyzj5Zc8nFKA0=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-jLxOLxu5UWsiPMHNV3Ds8eT5wt3Dx4H/xMI5tkTnmNY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -859,6 +859,10 @@
   @keyframes sv-ask-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @media (max-width: 620px) { .sv-ask { right: 12px; bottom: 12px; width: calc(100% - 24px); } }
   @media (prefers-reduced-motion: reduce) { .sv-ask { animation: none; } }
+  .sv-site-banner { display: block; margin: 0; padding: 10px 16px; color: #30290e; background: #f8dc59; font: 13px/1.4 "Stickyverse Space", "Trebuchet MS", sans-serif; text-align: center; text-decoration: none; }
+  a.sv-site-banner:hover { text-decoration: underline; }
+  .sv-site-maintenance { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; color: #24302b; background: #fffdf6; font: clamp(22px, 4vw, 40px)/1.2 "Stickyverse Space", "Trebuchet MS", sans-serif; text-align: center; }
+  @media (prefers-color-scheme: dark) { .sv-site-maintenance { color: #f3f0e8; background: #202a35; } }
 </style>
 <script>
   (() => {
@@ -906,7 +910,40 @@
         send.textContent = "Send";
       }
     });
-    if (read() !== "1") setTimeout(() => { ask.hidden = false; }, 3000);
+    // Live settings from the dashboard: popup on/off and delay, Windows button, banner, maintenance screen.
+    const LANG = "en";
+    const showAsk = seconds => { if (read() !== "1") setTimeout(() => { ask.hidden = false; }, seconds * 1000); };
+    fetch("https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/site/config")
+      .then(response => (response.ok ? response.json() : null)).catch(() => null)
+      .then(config => {
+        if (!config) { showAsk(3); return; }
+        const pick = value => (value && (value[LANG] || value.fr || value.en)) || "";
+        if (config.popup.enabled) showAsk(config.popup.delay);
+        const soon = landing.querySelector(".sv-button-soon");
+        if (soon && config.windowsButton.mode === "store") {
+          const link = document.createElement("a");
+          link.className = "sv-button sv-button-secondary";
+          link.href = config.windowsButton.url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "Download for Windows";
+          soon.replaceWith(link);
+        }
+        if (config.banner.enabled && pick(config.banner.text)) {
+          const banner = document.createElement(config.banner.link ? "a" : "p");
+          banner.className = "sv-site-banner";
+          banner.textContent = pick(config.banner.text);
+          if (config.banner.link) banner.href = config.banner.link;
+          document.body.prepend(banner);
+        }
+        if (config.maintenance.enabled) {
+          const screen = document.createElement("div");
+          screen.className = "sv-site-maintenance";
+          screen.setAttribute("role", "status");
+          screen.textContent = pick(config.maintenance.text) || "The site is being updated. Please come back soon.";
+          document.body.append(screen);
+        }
+      });
     ask.querySelector(".sv-ask-close").addEventListener("click", close);
     ask.querySelector(".sv-ask-later").addEventListener("click", close);
     document.addEventListener("keydown", event => { if (event.key === "Escape" && !ask.hidden) close(); });

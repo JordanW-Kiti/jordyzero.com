@@ -2,7 +2,7 @@
 <html lang="fr" data-page-lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K7RtoZlCdbz1A5wxDv0Ai3wmBY6GyNk9XPBTqRZ6r1I=' 'sha256-VTnJ0O/j3zVClUWBGjOwA4cigla55NuUem0arNQqN9M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K7RtoZlCdbz1A5wxDv0Ai3wmBY6GyNk9XPBTqRZ6r1I=' 'sha256-4wI5dhHd+BR69dV/xoO/jcqpvvrIKZftypAvpdkKS44='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -2837,6 +2837,46 @@ main video {
   margin-top: clamp(40px, 6vw, 80px);
 }
 
+/* Live settings from the dashboard (main.js applySiteConfig): announcement banner, maintenance screen, hero without card. */
+.site-banner {
+  display: block;
+  margin: 0;
+  padding: 10px var(--gutter);
+  color: var(--bg);
+  background: var(--ink);
+  font: 800 12px/1.4 Arial, Helvetica, sans-serif;
+  letter-spacing: .04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+a.site-banner:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-maintenance {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--bg);
+  font: 900 clamp(24px, 4vw, 48px)/1.1 Arial, Helvetica, sans-serif;
+  letter-spacing: -.04em;
+  text-align: center;
+}
+
+.is-maintenance body {
+  overflow: hidden;
+}
+
+.hero-layout.is-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* Wide screens: the sections in two columns. */
 @media (min-width: 900px) {
   .privacy-sections {
@@ -3116,7 +3156,8 @@ function runLoader() {
   const seenBefore = forced === null ? readStorage(localStorage, "zero-intro") === "1" : forced === "short";
   writeStorage(sessionStorage, "zero-intro", "1");
   writeStorage(localStorage, "zero-intro", "1");
-  if (seenThisVisit || reducedMotion.matches) {
+  // ?intro=none skips the intro (dashboard thumbnails).
+  if (seenThisVisit || reducedMotion.matches || forced === "none") {
     loader.classList.add("is-skipped");
     return;
   }
@@ -3543,6 +3584,57 @@ initCarousels();
 setLanguage(initialLanguage);
 initBuyBar();
 initRating();
+applySiteConfig();
+
+// Live settings from the private dashboard (jordyzero.com/admin), served by the update server. The page works without
+// them and never waits for them; every value is written as plain text.
+async function applySiteConfig() {
+  let config;
+  try {
+    const response = await fetch("https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/site/config");
+    if (!response.ok) return;
+    config = await response.json();
+  } catch {
+    return;
+  }
+  const pick = value => (value && (value[language] || value.fr || value.en)) || "";
+  for (const [key, value] of Object.entries(config.texts || {})) {
+    if (value[language]) document.querySelectorAll(`[data-i18n="${key}"]`).forEach(element => { element.textContent = value[language]; });
+  }
+  if (config.banner?.enabled && pick(config.banner.text)) {
+    const banner = document.createElement(config.banner.link ? "a" : "p");
+    banner.className = "site-banner";
+    banner.textContent = pick(config.banner.text);
+    if (config.banner.link) banner.href = config.banner.link;
+    document.body.prepend(banner);
+  }
+  if (config.maintenance?.enabled) {
+    const screen = document.createElement("div");
+    screen.className = "site-maintenance";
+    screen.setAttribute("role", "status");
+    screen.textContent = pick(config.maintenance.text) || (language === "fr" ? "Le site est en travaux. Revenez bientôt." : "The site is being updated. Please come back soon.");
+    document.body.append(screen);
+    root.classList.add("is-maintenance");
+  }
+  const feature = document.querySelector(".hero .feature");
+  if (feature && config.hero?.mode === "hidden") {
+    feature.remove();
+    document.querySelector(".hero-layout")?.classList.add("is-solo");
+  }
+  if (feature && config.hero?.mode === "custom") {
+    const title = pick(config.hero.title);
+    if (config.hero.link) feature.href = config.hero.link;
+    const image = feature.querySelector(".feature-image img");
+    if (image && config.hero.image) { image.src = config.hero.image; image.alt = title; }
+    if (title) {
+      feature.querySelector('[data-i18n="featureText"]').textContent = title;
+      feature.querySelector(".feature-caption span").textContent = `01 / ${title}`;
+      feature.setAttribute("aria-label", title);
+    }
+    if (pick(config.hero.caption)) feature.querySelector('[data-i18n="featureCaption"]').textContent = pick(config.hero.caption);
+    if (config.hero.tag) feature.querySelector(".feature-top span:last-child").textContent = config.hero.tag;
+  }
+}
 updateThemeButton();
 document.getElementById("year").textContent = String(new Date().getFullYear());
 document.getElementById("controls").hidden = false;
