@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Eaed63Ay46J87ZqAPs+rJvN6TUR5slqRQP9Q+Iv9kVk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Vi1owpKshI9Vc07AtSVhPqPIujVP8vxUK61LltSkG5A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -76,6 +76,7 @@
     @keyframes hello-in { to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .hello-title .w > span, .hello-bar, .news { animation: none; transform: none; opacity: 1; } }
     .brand { text-decoration: none; color: inherit; }
+    .mbar { display: none; }
     .doc-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
     .doc-add .card { display: grid; gap: 10px; align-content: start; }
     .main { min-width: 0; padding: 0 32px 60px; }
@@ -229,15 +230,17 @@
 
     @media (max-width: 900px) {
       .app { grid-template-columns: minmax(0, 1fr); }
-      .side { position: static; flex-direction: row; flex-wrap: nowrap; height: auto; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
-      .brand { margin: 0 12px 0 4px; white-space: nowrap; } .side-foot { margin: 0; display: flex; } .nav { white-space: nowrap; }
-      .side { overflow-y: visible; } .group { margin: 0; white-space: nowrap; } .group-body { display: flex; gap: 4px; }
+      .side { position: fixed; inset: 0 auto 0 0; z-index: 30; width: min(320px, 86vw); height: 100dvh; padding: 18px 14px calc(18px + env(safe-area-inset-bottom, 0px)); border-right: 1px solid var(--line); transform: translateX(-105%); transition: transform .25s ease; }
+      .side.open { transform: none; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .55); }
+      .mbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+      .mbar .brand { margin: 0; }
       .main { padding: 0 16px 50px; }
+      .topbar { position: static; padding-top: 14px; }
+      .nav, .group { min-height: 44px; }
       .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2, .row { grid-template-columns: minmax(0, 1fr); }
       .topbar { flex-wrap: wrap; }
       .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
       .ed-bar { position: static; } .pv { padding: 24px 14px 36px; } .ed-row { grid-auto-flow: row; }
-      .subnav { margin: 0; padding: 0; border: 0; } .subnav.open { display: flex; }
       .lib-form { grid-template-columns: minmax(0, 1fr); } .lib-new { min-height: 90px; }
     }
   </style>
@@ -254,7 +257,7 @@
   </section>
 
   <div class="app" id="app" hidden>
-    <aside class="side" aria-label="Menu">
+    <aside class="side" id="side" aria-label="Menu">
       <a class="brand" href="#home">JORDY ZERO <span>ADMIN</span></a>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-shop">Boutique<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-shop" hidden>
@@ -273,6 +276,7 @@
     </aside>
 
     <main class="main">
+      <div class="mbar"><a class="brand" href="#home">JORDY ZERO <span>ADMIN</span></a><button class="button ghost" id="menu-toggle" type="button" aria-expanded="false" aria-controls="side">Menu</button></div>
       <div class="topbar">
         <h2 id="view-title">Vue d'ensemble</h2>
         <div class="save-zone">
@@ -993,6 +997,8 @@
           const chevron = svg("svg", { class: "chev", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "aria-hidden": "true" });
           chevron.append(svg("path", { d: "m9 6 6 6-6 6" }));
           parent.append(chevron);
+          // Like the other groups: the project name only folds or unfolds its pages.
+          parent.addEventListener("click", event => { event.preventDefault(); parent.classList.toggle("open"); parent.nextElementSibling.classList.toggle("open"); });
           const open = current.name === "project" && current.sub === project.id;
           parent.classList.toggle("open", open);
           const pages = project.pages.map(page => { const link = el("a", { className: "nav sub", href: "#project/" + project.id + "/" + page.id, textContent: page.title }); link.dataset.page = project.id + "/" + page.id; return link; });
@@ -1250,6 +1256,12 @@
           return link;
         })));
       }
+      // Phone menu: a drawer that closes after each choice, on Escape, or on a tap beside it.
+      const setMenu = open => { $("side").classList.toggle("open", open); $("menu-toggle").setAttribute("aria-expanded", String(open)); };
+      $("menu-toggle").addEventListener("click", () => setMenu(!$("side").classList.contains("open")));
+      $("side").addEventListener("click", event => { if (event.target.closest("a[href]") && !event.defaultPrevented) setMenu(false); });
+      document.addEventListener("click", event => { if ($("side").classList.contains("open") && !event.target.closest("#side, #menu-toggle")) setMenu(false); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
       window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
       window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
       $("login").addEventListener("submit", event => { event.preventDefault(); login($("code").value.trim()); });
