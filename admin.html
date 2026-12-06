@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i114hJMa3nH4qnlCDcS7G4jMJFtWHPZ1REaG05C2LI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M/uf8n/qUMdt72JGIKLkuPVsC7dPwMEyKUbxLyLKyzQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -42,6 +42,20 @@
     .nav[aria-current="page"] { color: var(--bg); background: var(--ink); }
     .nav svg { width: 16px; height: 16px; flex: none; }
     .side-foot { margin-top: auto; display: grid; gap: 4px; }
+    .side { overflow-y: auto; }
+    .group { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 4px; padding: 6px 10px; border: 0; color: var(--muted); background: transparent; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+    .group:first-of-type { margin-top: 0; }
+    .group:hover { color: var(--ink); }
+    .group svg { width: 12px; height: 12px; transition: transform .2s ease; }
+    .group[aria-expanded="true"] svg { transform: rotate(90deg); }
+    .group-body { display: grid; gap: 4px; }
+    .nav.add { color: var(--muted); font-size: 13px; }
+    .doc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+    .doc-bar .spacer { flex: 1; }
+    .doc-file { position: relative; }
+    .doc-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .doc { display: block; width: 100%; height: max(520px, calc(100vh - 190px)); margin-top: 12px; border: 1px solid var(--line); background: #fff; }
+    .doc-empty { display: grid; place-items: center; gap: 12px; min-height: 260px; margin-top: 12px; padding: 24px; border: 1px dashed var(--muted); color: var(--muted); text-align: center; }
     .main { min-width: 0; padding: 0 32px 60px; }
     .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 14px; border-bottom: 2px solid var(--ink); background: var(--bg); }
     .topbar h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
@@ -195,6 +209,7 @@
       .app { grid-template-columns: minmax(0, 1fr); }
       .side { position: static; flex-direction: row; flex-wrap: nowrap; height: auto; overflow-x: auto; padding: 10px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
       .brand { margin: 0 12px 0 4px; white-space: nowrap; } .side-foot { margin: 0; display: flex; } .nav { white-space: nowrap; }
+      .side { overflow-y: visible; } .group { margin: 0; white-space: nowrap; } .group-body { display: flex; gap: 4px; }
       .main { padding: 0 16px 50px; }
       .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2, .row { grid-template-columns: minmax(0, 1fr); }
       .topbar { flex-wrap: wrap; }
@@ -219,6 +234,8 @@
   <div class="app" id="app" hidden>
     <aside class="side" aria-label="Menu">
       <div class="brand">JORDY ZERO <span>ADMIN</span></div>
+      <button class="group" type="button" aria-expanded="true" aria-controls="group-shop">Boutique<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-shop">
       <a class="nav" href="#overview" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Vue d'ensemble</a>
       <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
       <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
@@ -227,6 +244,9 @@
       <a class="nav" href="#portfolio" data-view="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Portfolio</a>
       <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
       <a class="nav" href="#tools" data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
+      </div>
+      <button class="group" type="button" aria-expanded="true" aria-controls="group-projects">Projets<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-projects"></div>
       <div class="side-foot"><button class="nav" id="logout" type="button">Se déconnecter</button></div>
     </aside>
 
@@ -336,6 +356,19 @@
         <article class="pv" id="ed-page"></article>
       </section>
 
+      <section data-panel="project" hidden>
+        <div class="doc-bar">
+          <span class="mono" id="doc-project"></span>
+          <span class="spacer"></span>
+          <label class="button ghost doc-file"><input type="file" id="doc-import" accept=".html,.htm,text/html"><span>Importer une page (.html)</span></label>
+          <button class="button ghost" type="button" id="doc-print">Imprimer</button>
+          <button class="button ghost" type="button" id="doc-delete">Supprimer la page</button>
+          <button class="button ghost" type="button" id="doc-rename">Renommer le projet</button>
+        </div>
+        <iframe class="doc" id="doc-frame" title="Page du projet" sandbox="allow-same-origin allow-modals"></iframe>
+        <div class="doc-empty" id="doc-empty"><p>Pas encore de page dans ce projet.<br>Importe un fichier .html (une étude, un plan, une note).</p></div>
+      </section>
+
       <section data-panel="previews" hidden>
         <div class="grid previews" id="previews"></div>
       </section>
@@ -368,7 +401,7 @@
         texts: { hero: "Accueil · Hero", about: "Accueil · À propos" },
         portfolio: { added: "Ajoutées ici", built: "Créations du site" },
       };
-      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", previews: "Aperçus", tools: "Outils" };
+      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils" };
       const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":{"fr":"Stickyverse","nl":"Stickyverse","en":"Stickyverse"},"category":{"fr":"Application / UI","nl":"App / UI","en":"App / UI"},"description":{"fr":"Stickyverse transforme ton bureau Windows ou macOS en un mur de Post-it. Notes, tâches, rappels et projets restent sous les yeux pendant que tu travailles. J'en ai fait le design, l'interface et le développement.","nl":"Stickyverse verandert je Windows- of macOS-bureaublad in een muur vol sticky notes. Notities, taken, herinneringen en projecten blijven in zicht terwijl je werkt. Het design, de interface en de ontwikkeling heb ik zelf gedaan.","en":"Stickyverse turns your Windows or macOS desktop into a wall of sticky notes. Notes, tasks, reminders and projects stay in sight while you work. I did the design, the interface and the development."},"cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/stickyverse/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/stickyverse/video-01.webp"},{"type":"row","urls":[],"text":"Télécharger Stickyver e gratuitement · Me  autre  création"}]},{"slug":"starry-tako","title":{"fr":"Starry Tako","nl":"Starry Tako","en":"Starry Tako"},"category":{"fr":"Packaging / mascotte / web","nl":"Packaging / mascotte / web","en":"Packaging / mascot / web"},"description":{"fr":"Starry Tako est mon concept d'emballage de biscuits coloré pour OOGBITES. J'ai créé la mascotte, le packaging et le site web, pour des enfants fascinés par l'espace et la technologie.","nl":"Starry Tako is mijn kleurrijke verpakkingsconcept voor koekjes van OOGBITES. Ik ontwierp de mascotte, de verpakking en de website voor kinderen die gefascineerd zijn door de ruimte en technologie.","en":"Starry Tako is my colourful cookie packaging concept for OOGBITES, where I designed the mascot, packaging and the website for kids who are fascinated by space and technology."},"cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/07.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/08.webp"},{"type":"video"}]},{"slug":"imers","title":{"fr":"IMERS","nl":"IMERS","en":"IMERS"},"category":{"fr":"Branding / motion / web","nl":"Branding / motion / web","en":"Branding / motion / web"},"description":{"fr":"IMERS est un projet de branding fictif pour le musée MSK de Gand, qui fait découvrir l'art classique aux jeunes créatifs de façon contemporaine. Le but : une marque créative et immersive, inspirée des peintures médiévales du musée, qui prend vie dans des affiches, des animations et un site web.","nl":"IMERS is een fictief brandingproject voor het MSK Gent dat jonge creatievelingen op een eigentijdse manier kennis laat maken met klassieke kunst. Het doel: een creatief, meeslepend merk, geïnspireerd op de middeleeuwse schilderijen van het museum, dat tot leven komt in affiches, animaties en webdesign.","en":"IMERS is a fictional branding project for MSK Ghent museum that introduces young creatives to classical art in a contemporary way. The goal is to create a creative, immersive brand inspired by the museum's medieval paintings, brought to life through posters, animations and web design."},"cover":"https://portfolio.jordyzero.com/media/imers/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/06.webp"},{"type":"video"},{"type":"video"}]},{"slug":"para-ti","title":{"fr":"Para Ti","nl":"Para Ti","en":"Para Ti"},"category":{"fr":"Identité visuelle","nl":"Visuele identiteit","en":"Visual identity"},"description":{"fr":"Para Ti est une petite épicerie de quartier automatisée où l'on achète des produits frais et locaux. Pour donner un coup d'éclat à la marque, j'ai créé une toute nouvelle identité visuelle : logo, palette de couleurs, carte de visite, typographie et visuels pour les réseaux sociaux, en gardant l'ambiance chaleureuse et conviviale de leurs magasins.","nl":"Para Ti is een kleine geautomatiseerde buurtwinkel waar je verse, lokale producten koopt. Om het merk een glow-up te geven, ontwierp ik een volledig nieuwe visuele identiteit: logo, kleurenpalet, visitekaartje, typografie en socialemedia-visuals, die de warme buurtsfeer rond hun winkels blijft uitstralen.","en":"Para Ti is a small automated neighbourhood store where you can buy fresh, local food. To give their brand a glow up, I created a completely new visual identity, from logo, colour palette, business card and typography to social media assets, that still reflects the warm community atmosphere around their shops."},"cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/07.webp"},{"type":"video"}]},{"slug":"portfolio-2026","title":{"fr":"Portfolio 2026","nl":"Portfolio 2026","en":"Portfolio 2026"},"category":{"fr":"Portfolio / motion","nl":"Portfolio / motion","en":"Portfolio / motion"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp","modules":[{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/01.webp"},{"type":"video"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/02.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/04.webp"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/07.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/08.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/09.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/10.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/11.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/12.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/13.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/14.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"}]},{"slug":"alisa-liu-edit","title":{"fr":"Alisa Liu edit","nl":"Alisa Liu edit","en":"Alisa Liu edit"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/video-01.webp"}]},{"slug":"new-jeans","title":{"fr":"New Jeans","nl":"New Jeans","en":"New Jeans"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/new-jeans/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/new-jeans/video-01.webp"}]},{"slug":"animations","title":{"fr":"Animations","nl":"Animaties","en":"Animations"},"category":{"fr":"Motion design","nl":"Motion design","en":"Motion design"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/animations/cover.webp","modules":[{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-02.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-03.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-04.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-05.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-06.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-07.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-08.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-09.webp","https://portfolio.jordyzero.com/media/animations/video-10.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-11.webp","https://portfolio.jordyzero.com/media/animations/video-12.webp"],"text":""}]},{"slug":"photography","title":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"category":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/photography/cover.webp","modules":[{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/01.webp","https://portfolio.jordyzero.com/media/photography/02.webp","https://portfolio.jordyzero.com/media/photography/03.webp","https://portfolio.jordyzero.com/media/photography/04.webp","https://portfolio.jordyzero.com/media/photography/05.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/06.webp","https://portfolio.jordyzero.com/media/photography/07.webp","https://portfolio.jordyzero.com/media/photography/08.webp","https://portfolio.jordyzero.com/media/photography/09.webp","https://portfolio.jordyzero.com/media/photography/10.webp","https://portfolio.jordyzero.com/media/photography/11.webp","https://portfolio.jordyzero.com/media/photography/12.webp","https://portfolio.jordyzero.com/media/photography/13.webp","https://portfolio.jordyzero.com/media/photography/14.webp","https://portfolio.jordyzero.com/media/photography/15.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/16.webp","https://portfolio.jordyzero.com/media/photography/17.webp","https://portfolio.jordyzero.com/media/photography/18.webp","https://portfolio.jordyzero.com/media/photography/19.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/20.webp","https://portfolio.jordyzero.com/media/photography/21.webp"]},{"type":"row","urls":["https://portfolio.jordyzero.com/media/photography/22.webp","https://portfolio.jordyzero.com/media/photography/23.webp"],"text":""}]},{"slug":"illustrations","title":{"fr":"Illustrations","nl":"Illustraties","en":"Illustrations"},"category":{"fr":"Illustration","nl":"Illustratie","en":"Illustration"},"description":{"fr":"Voici une sélection de mes illustrations préférées, réalisées sur Procreate pendant mon temps libre. J’aime donner un nom à chaque personnage, qu’il soit inspiré d’une photo ou sorti tout droit de mon imagination.","nl":"Hier vind je een selectie van mijn favoriete illustraties, gemaakt in Procreate in mijn vrije tijd. Ik geef elk personage graag een naam, of het nu geïnspireerd is op een foto of helemaal uit mijn verbeelding komt.","en":"Here you can find a selection of my favourite illustrations created in Procreate in my free time. I love giving each character a name, whether they are inspired by a photo or come entirely from my imagination."},"cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/04.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/illustrations/05.webp","https://portfolio.jordyzero.com/media/illustrations/06.webp"],"text":""},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/07.webp"}]},{"slug":"natuurcentrum","title":{"fr":"Natuurcentrum","nl":"Natuurcentrum","en":"Natuurcentrum"},"category":{"fr":"Affiche / identité","nl":"Affiche / identiteit","en":"Poster / identity"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp","modules":[{"type":"row","urls":["https://portfolio.jordyzero.com/media/natuurcentrum/01.webp","https://portfolio.jordyzero.com/media/natuurcentrum/02.webp"],"text":""}]},{"slug":"rewicleaning","title":{"fr":"Rewicleaning","nl":"Rewicleaning","en":"Rewicleaning"},"category":{"fr":"Réseaux sociaux / illustration","nl":"Sociale media / illustratie","en":"Social media / illustration"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/02.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/03.webp","https://portfolio.jordyzero.com/media/rewicleaning/04.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/05.webp","https://portfolio.jordyzero.com/media/rewicleaning/06.webp"],"text":""},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/rewicleaning/video-01.webp"}]}];
       const LOGO_SVG = "\n        \u003cpath d=\"M55.15,96.87c1.51-11.66,5.04-22.22,10.34-31.81l-7,.03-3.31,10.41-1.71-5.17,5.2-15.77-9.86,2.51,1.93.21-4.37,13.28c5.32,5.95,7.18,15.98,8.78,26.32Z\"/>\n        \u003cpolygon points=\"65.93 63.74 58.9 63.74 59.79 61.15 57.95 61.15 59.95 55 68.82 54.98 65.93 63.74\"/>\n        \u003cpath d=\"M96.32,55c-11.34.92-21.35,3.11-28.06,8.5l-1.9,3.26,4.33-13.12h-8.41l3.15-9.39c8.78,6.69,19.33,9.75,30.89,10.75Z\"/>\n        \u003cpath d=\"M54.85,13.13c-1.51,11.66-5.04,22.22-10.34,31.81l7-.03,3.31-10.41,1.71,5.17-5.2,15.77,9.86-2.51-1.93-.21,4.37-13.28c-5.32-5.95-7.18-15.98-8.78-26.32Z\"/>\n        \u003cpolygon points=\"44.07 46.26 51.1 46.26 50.21 48.85 52.05 48.85 50.05 55 41.18 55.02 44.07 46.26\"/>\n        \u003cpath d=\"M13.68,55c11.34-.92,21.35-3.11,28.06-8.5l1.9-3.26-4.33,13.12h8.41l-3.15,9.39c-8.78-6.69-19.33-9.75-30.89-10.75Z\"/>\n      ";
       const IDLE_LIMIT = 30 * 60 * 1000;
@@ -397,7 +430,7 @@
       function showView(hash) {
         let [name, sub = ""] = hash.split("/");
         if (!VIEWS[name]) name = "overview";
-        if (name !== "creation" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
+        if (name !== "creation" && name !== "project" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
         if (current.name === "creation" && name !== "creation" && draft?.changed) {
           if (!confirm("Quitter sans enregistrer les changements de la création ?")) { history.replaceState(null, "", "#creation/" + draft.key); return; }
           draft = null;
@@ -413,6 +446,7 @@
         applySub();
         $("save").hidden = $("refresh").hidden = name === "creation";
         if (name === "creation") { if (draft?.key === sub) renderDraft(); else openDraft(sub || "new"); }
+        if (name === "project") renderProject(sub, hash.split("/")[2] || "");
         if (name === "previews") renderPreviews();
       }
 
@@ -428,7 +462,7 @@
         $("login-screen").hidden = true;
         $("app").hidden = false;
         renderStats(await response.json());
-        await Promise.all([loadConfig(), loadProducts(), loadPortfolio()]);
+        await Promise.all([loadConfig(), loadProducts(), loadPortfolio(), loadProjects()]);
         setupPins();
         showView(location.hash.slice(1));
       }
@@ -871,6 +905,98 @@
         })]); group.dataset.sub = sub; return group; }));
         applySub();
       }
+      // Projects: private notes and studies (whole HTML pages) kept on the server with the code, never in this public file.
+      // A page shows in a frame without scripts; "allow-same-origin" only lets this dashboard print it.
+      let projects = [];
+      const slugify = (text, fallback) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || fallback;
+      async function loadProjects() {
+        const response = await api("/v1/projects").catch(() => null);
+        projects = response?.ok ? (await response.json()).projects : [];
+        if (!projects.length) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
+        renderProjectsNav();
+      }
+      async function saveProjects(next, message) {
+        const response = await api("/v1/projects", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ projects: next }) });
+        if (!response.ok) { status(response.status === 401 ? "Code expiré : reconnecte-toi." : response.status === 413 ? "Page trop lourde." : "Échec de l'enregistrement du projet.", "bad"); return false; }
+        projects = (await response.json()).projects;
+        renderProjectsNav();
+        status(message, "ok");
+        return true;
+      }
+      function renderProjectsNav() {
+        const links = projects.flatMap(project => {
+          const parent = el("a", { className: "nav", href: "#project/" + project.id, textContent: project.name });
+          parent.dataset.project = project.id;
+          const chevron = svg("svg", { class: "chev", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "aria-hidden": "true" });
+          chevron.append(svg("path", { d: "m9 6 6 6-6 6" }));
+          parent.append(chevron);
+          const open = current.name === "project" && current.sub === project.id;
+          parent.classList.toggle("open", open);
+          const pages = project.pages.map(page => { const link = el("a", { className: "nav sub", href: "#project/" + project.id + "/" + page.id, textContent: page.title }); link.dataset.page = project.id + "/" + page.id; return link; });
+          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, pages)];
+        });
+        const add = el("button", { className: "nav add", type: "button", textContent: "+ Nouveau projet" });
+        add.addEventListener("click", async () => {
+          const name = (prompt("Nom du projet ?") || "").trim();
+          if (!name) return;
+          let id = slugify(name, "projet");
+          while (projects.some(project => project.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
+          if (await saveProjects([...projects, { id, name, pages: [] }], "Projet créé.")) location.hash = "#project/" + id;
+        });
+        $("group-projects").replaceChildren(...links, add);
+        if (current.name === "project") renderProject(current.sub, location.hash.split("/")[2] || "");
+      }
+      function renderProject(projectId, pageId) {
+        const project = projects.find(entry => entry.id === projectId) || projects[0];
+        if (!project) return;
+        const page = project.pages.find(entry => entry.id === pageId) || project.pages[0];
+        $("view-title").textContent = page ? page.title : project.name;
+        $("doc-project").textContent = "Projets · " + project.name;
+        $("doc-frame").hidden = !page;
+        $("doc-empty").hidden = Boolean(page);
+        $("doc-print").hidden = $("doc-delete").hidden = !page;
+        if (page && $("doc-frame").dataset.page !== project.id + "/" + page.id) { $("doc-frame").srcdoc = page.html; $("doc-frame").dataset.page = project.id + "/" + page.id; }
+        document.querySelectorAll("#group-projects .nav").forEach(link => {
+          if (link.dataset.project) link.classList.toggle("open", link.dataset.project === project.id);
+          if (link.dataset.page && page && link.dataset.page === project.id + "/" + page.id) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+        });
+        document.querySelectorAll("#group-projects .subnav").forEach(box => box.classList.toggle("open", box.previousElementSibling.dataset.project === project.id));
+      }
+      const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
+      $("doc-import").addEventListener("change", async () => {
+        const file = $("doc-import").files[0];
+        $("doc-import").value = "";
+        const project = currentProject();
+        if (!file || !project) return;
+        const html = await file.text();
+        if (html.length > 400000) { status("Page trop lourde (400 Ko au plus).", "bad"); return; }
+        const title = (new DOMParser().parseFromString(html, "text/html").title || file.name.replace(/\.html?$/i, "")).trim().slice(0, 120);
+        let id = slugify(title, "page");
+        while (project.pages.some(page => page.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
+        const next = projects.map(entry => (entry.id === project.id ? { ...entry, pages: [...entry.pages, { id, title, html }] } : entry));
+        if (await saveProjects(next, "Page ajoutée au projet.")) location.hash = "#project/" + project.id + "/" + id;
+      });
+      $("doc-print").addEventListener("click", () => { try { $("doc-frame").contentWindow.print(); } catch { status("Impression impossible ici : ouvre le fichier et imprime-le.", "bad"); } });
+      $("doc-delete").addEventListener("click", async () => {
+        const project = currentProject();
+        const pageId = $("doc-frame").dataset.page?.split("/")[1];
+        const page = project?.pages.find(entry => entry.id === pageId);
+        if (!page || !confirm("Supprimer la page « " + page.title + " » ?")) return;
+        $("doc-frame").dataset.page = "";
+        if (await saveProjects(projects.map(entry => (entry.id === project.id ? { ...entry, pages: entry.pages.filter(item => item.id !== page.id) } : entry)), "Page supprimée.")) location.hash = "#project/" + project.id;
+      });
+      $("doc-rename").addEventListener("click", async () => {
+        const project = currentProject();
+        const name = (prompt("Nouveau nom du projet ?", project?.name || "") || "").trim();
+        if (!project || !name) return;
+        if (await saveProjects(projects.map(entry => (entry.id === project.id ? { ...entry, name } : entry)), "Projet renommé.")) renderProject(project.id, "");
+      });
+      document.querySelectorAll(".group").forEach(button => button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        button.setAttribute("aria-expanded", String(open));
+        $(button.getAttribute("aria-controls")).hidden = !open;
+      }));
+
       function renderPreviews() {
         if ($("previews").childElementCount) return;
         $("previews").replaceChildren(...PREVIEWS.map(([name, url, open]) => el("div", { className: "card preview" }, [
@@ -985,7 +1111,7 @@
         if (dirty && !confirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?")) return;
         const response = await api("/v1/source/stats");
         if (response.ok) renderStats(await response.json());
-        await Promise.all([loadConfig(), loadProducts(), loadPortfolio()]);
+        await Promise.all([loadConfig(), loadProducts(), loadPortfolio(), loadProjects()]);
         renderPinned();
         $("previews").replaceChildren();
         if (location.hash === "#previews") renderPreviews();
