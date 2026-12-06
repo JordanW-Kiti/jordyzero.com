@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-guECwfcgGBpnlzMhGJik5qB/h2WCDTWsU2HsY1DWVhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lczir1g2qDctVL2CrUOMZZ2ciCIuiM9h4n6L+ybVS/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -105,6 +105,68 @@
     .size { position: absolute; top: 10px; right: 44px; min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); font-size: 11px; font-weight: 700; cursor: pointer; }
     .size:hover { color: var(--bg); background: var(--ink); border-color: var(--ink); }
     #pinned .card h3 { margin-right: 76px; }
+    .pf-intro { margin-top: 20px; }
+    .pf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px 14px; margin-top: 14px; }
+    .pf-tile { position: relative; display: grid; gap: 8px; align-content: start; min-width: 0; }
+    .pf-visual { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border: 1px solid var(--line); background: var(--soft); }
+    .pf-visual img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .pf-tile:hover .pf-visual img { transform: scale(1.04); }
+    .pf-tile.off .pf-visual img { opacity: .35; filter: grayscale(1); }
+    .pf-visual .pill { position: absolute; top: 8px; left: 8px; z-index: 1; color: #111; background: #fff; border-color: #fff; }
+    .pf-actions { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: rgb(0 0 0 / .6); opacity: 0; transition: opacity .2s ease; }
+    .pf-tile:hover .pf-actions, .pf-tile:focus-within .pf-actions { opacity: 1; }
+    .pf-actions .button { width: 120px; min-height: 32px; padding: 4px 10px; color: #111; background: #fff; border-color: #fff; font-size: 12px; }
+    .pf-actions .button.ghost { color: #fff; background: transparent; }
+    .pf-actions .button:hover { color: #fff; background: #111; border-color: #111; }
+    .pf-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+    .pf-meta b, .pf-tag { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pf-tag { flex: none; max-width: 55%; padding: 1px 5px; color: var(--bg); background: var(--ink); font-size: 9px; font-weight: 700; text-transform: uppercase; }
+    .pf-tile p { display: -webkit-box; margin: 0; overflow: hidden; color: var(--muted); font-size: 12px; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .pf-new { display: grid; place-content: center; justify-items: center; gap: 4px; aspect-ratio: 5 / 4; border: 1px dashed var(--muted); color: var(--muted); background: transparent; cursor: pointer; }
+    .pf-new b { font-size: 64px; font-weight: 300; line-height: 1; }
+    .pf-new:hover, .pf-new:focus-visible { color: var(--ink); border-color: var(--ink); background: var(--soft); }
+    @media (hover: none) { .pf-actions { flex-direction: row; flex-wrap: wrap; align-content: flex-end; padding: 8px; background: linear-gradient(transparent 40%, rgb(0 0 0 / .65)); opacity: 1; } .pf-actions .button { width: auto; } }
+    .pf-dialog { width: min(860px, calc(100% - 24px)); max-height: calc(100vh - 32px); padding: 22px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+    .pf-dialog::backdrop { background: rgb(0 0 0 / .65); }
+    .pf-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .pf-dialog h3 { margin: 0; font-size: 18px; }
+    .pf-dialog h4 { margin: 0 0 4px; font-size: 14px; }
+    .pf-blocks { display: grid; gap: 10px; }
+    .pf-block { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); background: var(--bg); }
+    .pf-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pf-tools { display: flex; gap: 4px; }
+    .pf-mini { min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 12px; }
+    .pf-mini:hover, .pf-mini:focus-visible { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+    .pf-media { display: grid; grid-auto-columns: minmax(0, 200px); grid-auto-flow: column; gap: 8px; }
+    .pf-slot { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--soft); }
+    .pf-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pf-slot .pf-mini { position: absolute; top: 4px; right: 4px; }
+    .pf-slot .pill { position: absolute; bottom: 4px; left: 4px; color: #111; background: #fff; border-color: #fff; }
+    .pf-pick { position: relative; display: grid; place-content: center; aspect-ratio: 4 / 3; padding: 6px; border: 1px dashed var(--muted); color: var(--muted); cursor: pointer; font-size: 12px; text-align: center; }
+    .pf-pick:hover, .pf-pick:focus-within { color: var(--ink); border-color: var(--ink); }
+    .pf-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .pf-adds { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav .chev { width: 12px; height: 12px; margin-left: auto; transition: transform .2s ease; }
+    .nav.open { color: var(--ink); }
+    .nav.open .chev { transform: rotate(90deg); }
+    .subnav { display: none; gap: 2px; margin: 0 0 6px 18px; padding-left: 8px; border-left: 1px solid var(--line); }
+    .subnav.open { display: grid; }
+    .nav.sub { padding: 6px 10px; font-size: 13px; }
+    .focused #settings-form { grid-template-columns: minmax(0, 1fr); }
+    .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 6px; }
+    .lib-item { display: grid; align-content: space-between; gap: 10px; min-height: 150px; padding: 14px; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+    .lib-item.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .lib-item img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
+    .lib-item b { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+    .lib-item p { margin: 4px 0 0; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .lib-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lib-actions .button { min-height: 32px; padding: 4px 10px; font-size: 12px; }
+    .lib-new { display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 150px; border: 1px dashed var(--muted); color: var(--muted); background: transparent; cursor: pointer; }
+    .lib-new b { font-size: 48px; font-weight: 300; line-height: 1; }
+    .lib-new:hover, .lib-new:focus-visible { color: var(--ink); border-color: var(--ink); background: var(--soft); }
+    .lib-form { grid-column: 1 / -1; background: var(--bg); }
+    .lib-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lib-form > h3, .lib-form > .lib-actions, .lib-form > label:has(select), .lib-form > label:has(textarea) { grid-column: 1 / -1; }
     .links { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .links a { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; }
     .links a:hover { border-color: var(--ink); }
@@ -116,6 +178,10 @@
       .main { padding: 0 16px 50px; }
       .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2, .row { grid-template-columns: minmax(0, 1fr); }
       .topbar { flex-wrap: wrap; }
+      .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+      .pf-dialog { padding: 16px; }
+      .subnav { margin: 0; padding: 0; border: 0; } .subnav.open { display: flex; }
+      .lib-form { grid-template-columns: minmax(0, 1fr); } .lib-new { min-height: 90px; }
     }
   </style>
 </head>
@@ -155,7 +221,14 @@
       </div>
 
       <section data-panel="overview">
-        <div id="pinned-zone" hidden><p class="mono" style="margin: 20px 0 0">Épinglés</p><div class="grid cols-4" id="pinned"></div></div>
+        <div class="grid cols-4" id="pinned"></div>
+        <div class="card" style="margin-top: 12px">
+          <h3>Ajouter un bloc</h3>
+          <p class="hint">Les blocs non épinglés de la vue d'ensemble, des Sources et des Ventes. Un clic l'ajoute ; l'épingle d'un bloc le retire, S / M / L change sa taille.</p>
+          <div class="choice" id="pin-library" style="margin-top: 12px"></div>
+          <p style="margin: 14px 0 0"><button class="button ghost" id="pin-reset" type="button">Remettre par défaut</button></p>
+        </div>
+        <div id="overview-source" hidden>
         <div class="grid cols-4">
           <div class="card tile"><span class="mono">Réponses · 12 mois</span><b id="t-total">0</b></div>
           <div class="card tile"><span class="mono">7 derniers jours</span><b id="t-week">0</b></div>
@@ -166,21 +239,22 @@
           <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Top sources</span><div class="bars" id="o-sources"></div></div>
           <div class="card"><h3>Réglages en ligne</h3><span class="mono">Ce que voient les visiteurs maintenant</span><table><tbody id="o-settings"></tbody></table></div>
         </div>
+        </div>
       </section>
 
       <section data-panel="sources" hidden>
-        <div class="grid cols-4">
+        <div class="grid cols-4" data-sub="visits">
           <div class="card tile"><span class="mono">Visites · 12 mois</span><b id="v-visits">0</b></div>
           <div class="card tile"><span class="mono">Pages vues · 12 mois</span><b id="v-views">0</b></div>
           <div class="card tile"><span class="mono">Visites sur mobile</span><b id="v-mobile">-</b></div>
           <div class="card tile"><span class="mono">Origine n°1</span><b id="v-top">-</b></div>
         </div>
-        <div class="grid cols-2">
+        <div class="grid cols-2" data-sub="visits">
           <div class="card"><h3>Visites par jour</h3><span class="mono">30 derniers jours · compteur anonyme</span><div class="days" id="v-days"></div></div>
           <div class="card"><h3>D'où arrivent les visiteurs</h3><span class="mono">Site d'origine · 12 mois</span><div class="bars" id="v-sources"></div></div>
           <div class="card span-all"><h3>Pages les plus vues</h3><span class="mono">12 mois</span><div class="bars" id="v-pages"></div></div>
         </div>
-        <div class="grid cols-2">
+        <div class="grid cols-2" data-sub="answers">
           <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Plusieurs réponses possibles par personne</span><div class="bars" id="sources"></div></div>
           <div class="card"><h3>Réponses par jour</h3><span class="mono">30 derniers jours</span><div class="days" id="days"></div></div>
           <div class="card span-all"><h3>Réponses « Autre »</h3><span class="mono">Les 50 dernières</span><div id="others"></div></div>
@@ -195,34 +269,26 @@
 
       <section data-panel="settings" hidden>
         <form class="grid cols-2" id="settings-form" autocomplete="off">
-          <div class="card form">
-            <div class="switch"><div><h3>Bandeau d'annonce</h3><p class="hint">Message en haut du shop et de la page Stickyverse.</p></div><input type="checkbox" name="banner.enabled" aria-label="Afficher le bandeau"></div>
-            <div class="row"><label class="label">Texte français<input class="field" name="banner.text.fr" maxlength="160"></label><label class="label">Texte anglais<input class="field" name="banner.text.en" maxlength="160"></label></div>
-            <label class="label">Lien (facultatif, jordyzero.com ou Gumroad)<input class="field" name="banner.link" type="url" placeholder="https://jordyzero.com/stickyverse"></label>
+          <div class="card form span-all" data-sub="banner">
+            <div><h3>Bandeau d'annonce</h3><p class="hint">Message en haut du shop et de la page Stickyverse. Un seul est affiché ; les autres restent ici pour plus tard.</p></div>
+            <div class="lib" id="lib-banner"></div>
           </div>
-          <div class="card form">
-            <div class="switch"><div><h3>Mode maintenance</h3><p class="hint">Cache les pages derrière un message, sans rien supprimer.</p></div><input type="checkbox" name="maintenance.enabled" aria-label="Activer la maintenance"></div>
-            <div class="row"><label class="label">Message français<textarea class="field" name="maintenance.text.fr" maxlength="300" placeholder="Le site est en travaux. Revenez bientôt."></textarea></label><label class="label">Message anglais<textarea class="field" name="maintenance.text.en" maxlength="300" placeholder="The site is being updated. Please come back soon."></textarea></label></div>
+          <div class="card form span-all" data-sub="maintenance">
+            <div><h3>Mode maintenance</h3><p class="hint">Cache les pages derrière un message, sans rien supprimer. « Afficher sur le site » active la maintenance avec ce message.</p></div>
+            <div class="lib" id="lib-maintenance"></div>
           </div>
-          <div class="card form">
+          <div class="card form" data-sub="popup">
             <div class="switch"><div><h3>Pop-up « Comment avez-vous découvert… »</h3><p class="hint">Sur jordyzero.com/stickyverse.</p></div><input type="checkbox" name="popup.enabled" aria-label="Activer la pop-up"></div>
             <label class="label">Apparaît après (secondes)<input class="field" name="popup.delay" type="number" min="1" max="60"></label>
           </div>
-          <div class="card form">
+          <div class="card form" data-sub="windows">
             <h3>Bouton Windows de la page Stickyverse</h3>
             <div class="choice"><label><input type="radio" name="windowsButton.mode" value="soon">« Bientôt disponible »</label><label><input type="radio" name="windowsButton.mode" value="store">Lien Microsoft Store</label></div>
             <label class="label">Adresse Microsoft Store<input class="field" name="windowsButton.url" type="url"></label>
           </div>
-          <div class="card form span-all">
-            <h3>Création à la une (hero du shop)</h3>
-            <div class="choice"><label><input type="radio" name="hero.mode" value="default">Celle du site (Stickyverse)</label><label><input type="radio" name="hero.mode" value="custom">Une autre création</label><label><input type="radio" name="hero.mode" value="hidden">Aucune (hero sans annonce)</label></div>
-            <div class="form" id="hero-custom">
-              <label class="label">Choisir dans tes produits Gumroad<select class="field" id="hero-product"><option value="">-</option></select></label>
-              <div class="row"><label class="label">Titre français<input class="field" name="hero.title.fr" maxlength="80"></label><label class="label">Titre anglais<input class="field" name="hero.title.en" maxlength="80"></label></div>
-              <div class="row"><label class="label">Légende française<input class="field" name="hero.caption.fr" maxlength="60" placeholder="Application de bureau"></label><label class="label">Légende anglaise<input class="field" name="hero.caption.en" maxlength="60" placeholder="Desktop app"></label></div>
-              <div class="row"><label class="label">Étiquette (en haut à droite)<input class="field" name="hero.tag" maxlength="40" placeholder="Windows / macOS"></label><label class="label">Lien<input class="field" name="hero.link" type="url"></label></div>
-              <label class="label">Image (adresse Gumroad public-files ou jordyzero.com)<input class="field" name="hero.image" type="url"></label>
-            </div>
+          <div class="card form span-all" data-sub="hero">
+            <div><h3>Création à la une (hero du shop)</h3><p class="hint">Celle du site, aucune, ou une création que tu as créée ici.</p></div>
+            <div class="lib" id="lib-hero"></div>
           </div>
         </form>
       </section>
@@ -234,25 +300,30 @@
       </section>
 
       <section data-panel="portfolio" hidden>
-        <div class="grid cols-2">
-          <div class="card span-all">
-            <h3>Créations du portfolio</h3>
-            <p class="hint">Masquer : la création quitte la grille, sa page affiche « plus visible ». Supprimer : pareil, et elle ne revient pas à la prochaine publication. Les changements sont en ligne d'ici 30 secondes.</p>
-            <table><tbody id="pf-list"></tbody></table>
-          </div>
-          <form class="card form span-all" id="pf-form" autocomplete="off">
-            <h3>Ajouter une création</h3>
-            <p class="hint">Images seulement (JPG, PNG ou WebP). Elles sont réduites à 1600 px, nettoyées (données cachées retirées) et marquées du logo dans ton navigateur avant l'envoi. La première image sert de couverture.</p>
-            <div class="row"><label class="label">Titre français<input class="field" name="title.fr" maxlength="80" required></label><label class="label">Titre anglais<input class="field" name="title.en" maxlength="80"></label></div>
+        <p class="hint pf-intro">Survole une création : Modifier, Masquer (elle quitte la grille, sa page affiche « plus visible ») ou Supprimer. Les changements sont en ligne d'ici 30 secondes.</p>
+        <div class="pf-grid" id="pf-grid"></div>
+        <dialog class="pf-dialog" id="pf-dialog" aria-labelledby="pf-dialog-title">
+          <form class="form" id="pf-form" autocomplete="off">
+            <div class="pf-dialog-head"><h3 id="pf-dialog-title">Nouvelle création</h3><button class="button ghost" type="button" id="pf-close">Fermer</button></div>
+            <div class="row"><label class="label">Titre français<input class="field" name="title.fr" maxlength="80"></label><label class="label">Titre anglais<input class="field" name="title.en" maxlength="80"></label></div>
             <div class="row"><label class="label">Titre néerlandais<input class="field" name="title.nl" maxlength="80"></label><label class="label">Catégorie française<input class="field" name="category.fr" maxlength="40" placeholder="Illustration"></label></div>
             <div class="row"><label class="label">Catégorie anglaise<input class="field" name="category.en" maxlength="40"></label><label class="label">Catégorie néerlandaise<input class="field" name="category.nl" maxlength="40"></label></div>
             <label class="label">Description française<textarea class="field" name="description.fr" maxlength="600"></textarea></label>
             <div class="row"><label class="label">Description anglaise<textarea class="field" name="description.en" maxlength="600"></textarea></label><label class="label">Description néerlandaise<textarea class="field" name="description.nl" maxlength="600"></textarea></label></div>
-            <label class="label">Images (30 au maximum)<input class="field" id="pf-files" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
-            <label class="switch"><span>Ajouter le logo JORDY ZERO sur les images</span><input type="checkbox" id="pf-watermark" checked></label>
-            <div class="save-zone"><button class="button" type="submit" id="pf-submit">Publier la création</button><span class="status" id="pf-status" role="status"></span></div>
+            <p class="hint" id="pf-built-hint">Création du site : tu modifies ses textes. Un champ vide garde le texte d'origine. Ses images restent celles du site.</p>
+            <div class="form" id="pf-builder">
+              <div><h4>Contenu de la page</h4><p class="hint">Empile des blocs dans l'ordre voulu. La première image sert de couverture. Les images (JPG, PNG ou WebP) sont réduites à 1600 px, nettoyées et marquées du logo dans ton navigateur avant l'envoi.</p></div>
+              <div class="pf-blocks" id="pf-blocks"></div>
+              <div class="pf-adds">
+                <button class="button ghost" type="button" data-add="image">+ Image</button>
+                <button class="button ghost" type="button" data-add="row">+ Images côte à côte</button>
+                <button class="button ghost" type="button" data-add="text">+ Texte</button>
+              </div>
+              <label class="switch"><span>Ajouter le logo JORDY ZERO sur les nouvelles images</span><input type="checkbox" id="pf-watermark" checked></label>
+            </div>
+            <div class="save-zone"><button class="button" type="submit" id="pf-submit">Publier</button><span class="status" id="pf-status" role="status"></span></div>
           </form>
-        </div>
+        </dialog>
       </section>
 
       <section data-panel="previews" hidden>
@@ -277,11 +348,18 @@
       // Never inside another site's frame (no clickjacking): the page empties itself.
       if (window.top !== window.self) { document.body.replaceChildren(); return; }
       const API = "https://stickyverse-updates.willyjordan-kiti.workers.dev";
-      const TEXT_DEFAULTS = {"heroIndex":{"fr":"ÉDITION / 001","en":"EDITION / 001"},"headline1":{"fr":"LA CRÉATIVITÉ","en":"CREATIVITY"},"headline2":{"fr":"N’A PAS DE LIMITE.","en":"HAS NO LIMITS."},"discipline1":{"fr":"DESIGN GRAPHIQUE","en":"GRAPHIC DESIGN"},"discipline2":{"fr":"MOTION DESIGN","en":"MOTION DESIGN"},"heroText":{"fr":"Des outils pour vos idées. Des images qui bougent. Je crée des applications et des wallpapers pour donner une autre dimension à votre bureau.","en":"Tools for your ideas. Images in motion. I create apps and wallpapers that bring another dimension to your desktop."},"explore":{"fr":"Explorer les créations","en":"Explore the collection"},"meetZero":{"fr":"À propos de JORDY ZERO","en":"About JORDY ZERO"},"studioLabel":{"fr":"02 / À propos","en":"02 / About"},"studioName":{"fr":"WILLY JORDAN KITI","en":"WILLY JORDAN KITI"},"studioRole":{"fr":"Designer graphique.","en":"Graphic designer."},"studioText":{"fr":"Passionné par le branding, le motion design et l’illustration, je donne vie aux idées à travers des identités visuelles, des animations et des expériences numériques. Curieux et attentif aux détails, j’aime explorer de nouveaux outils et faire dialoguer l’image, le mouvement et l’interactivité. Des logos aux wallpapers, jusqu’aux applications comme Stickyverse, chaque projet est une nouvelle façon de créer sans se limiter.","en":"Passionate about branding, motion design and illustration, I bring ideas to life through visual identities, animation and digital experiences. Curious and detail-driven, I enjoy exploring new tools and connecting imagery, movement and interaction. From logos to wallpapers and apps like Stickyverse, every project is another way to create without limits."},"portfolio":{"fr":"Voir mon portfolio","en":"See my portfolio"}};
-      const TEXT_LABELS = { heroIndex: "Hero · petite ligne du haut", headline1: "Hero · titre, ligne 1", headline2: "Hero · titre, ligne 2", discipline1: "Hero · étiquette 1", discipline2: "Hero · étiquette 2", heroText: "Hero · paragraphe", explore: "Hero · bouton principal", meetZero: "Hero · lien secondaire", studioLabel: "À propos · petite ligne", studioName: "À propos · nom", studioRole: "À propos · métier", studioText: "À propos · paragraphe", portfolio: "À propos · lien portfolio" };
+      const TEXT_DEFAULTS = {"heroIndex":{"fr":"ÉDITION / 001","en":"EDITION / 001"},"headline1":{"fr":"LA CRÉATIVITÉ","en":"CREATIVITY"},"headline2":{"fr":"N’A PAS DE LIMITE.","en":"HAS NO LIMITS."},"discipline1":{"fr":"DESIGN GRAPHIQUE","en":"GRAPHIC DESIGN"},"discipline2":{"fr":"MOTION DESIGN","en":"MOTION DESIGN"},"discipline3":{"fr":"","en":""},"discipline4":{"fr":"","en":""},"heroText":{"fr":"Des outils pour vos idées. Des images qui bougent. Je crée des applications et des wallpapers pour donner une autre dimension à votre bureau.","en":"Tools for your ideas. Images in motion. I create apps and wallpapers that bring another dimension to your desktop."},"explore":{"fr":"Explorer les créations","en":"Explore the collection"},"meetZero":{"fr":"À propos de JORDY ZERO","en":"About JORDY ZERO"},"studioLabel":{"fr":"02 / À propos","en":"02 / About"},"studioName":{"fr":"WILLY JORDAN KITI","en":"WILLY JORDAN KITI"},"studioRole":{"fr":"Designer graphique.","en":"Graphic designer."},"studioText":{"fr":"Passionné par le branding, le motion design et l’illustration, je donne vie aux idées à travers des identités visuelles, des animations et des expériences numériques. Curieux et attentif aux détails, j’aime explorer de nouveaux outils et faire dialoguer l’image, le mouvement et l’interactivité. Des logos aux wallpapers, jusqu’aux applications comme Stickyverse, chaque projet est une nouvelle façon de créer sans se limiter.","en":"Passionate about branding, motion design and illustration, I bring ideas to life through visual identities, animation and digital experiences. Curious and detail-driven, I enjoy exploring new tools and connecting imagery, movement and interaction. From logos to wallpapers and apps like Stickyverse, every project is another way to create without limits."},"portfolio":{"fr":"Voir mon portfolio","en":"See my portfolio"}};
+      const TEXT_LABELS = { heroIndex: "Hero · petite ligne du haut", headline1: "Hero · titre, ligne 1", headline2: "Hero · titre, ligne 2", discipline1: "Hero · étiquette 1", discipline2: "Hero · étiquette 2", discipline3: "Hero · étiquette 3 (vide = cachée)", discipline4: "Hero · étiquette 4 (vide = cachée)", heroText: "Hero · paragraphe", explore: "Hero · bouton principal", meetZero: "Hero · lien secondaire", studioLabel: "À propos · petite ligne", studioName: "À propos · nom", studioRole: "À propos · métier", studioText: "À propos · paragraphe", portfolio: "À propos · lien portfolio" };
       const SOURCE_LABELS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", google: "Google", friend: "Un ami", gumroad: "Gumroad", other: "Autre" };
+      // Sub-pages: #view/sub shows only the blocks marked data-sub="sub" of that view.
+      const SUBS = {
+        sources: { visits: "Visites", answers: "Réponses de la pop-up" },
+        settings: { banner: "Bandeau d'annonce", maintenance: "Mode maintenance", popup: "Pop-up Stickyverse", windows: "Bouton Windows", hero: "Création à la une" },
+        texts: { hero: "Accueil · Hero", about: "Accueil · À propos" },
+        portfolio: { added: "Ajoutées ici", built: "Créations du site" },
+      };
       const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", previews: "Aperçus", tools: "Outils" };
-      const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":"stickyverse","cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp"},{"slug":"starry-tako","title":"starry-tako","cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp"},{"slug":"imers","title":"imers","cover":"https://portfolio.jordyzero.com/media/imers/cover.webp"},{"slug":"para-ti","title":"para-ti","cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp"},{"slug":"portfolio-2026","title":"portfolio-2026","cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp"},{"slug":"alisa-liu-edit","title":"alisa-liu-edit","cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp"},{"slug":"new-jeans","title":"new-jeans","cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp"},{"slug":"animations","title":"Animations","cover":"https://portfolio.jordyzero.com/media/animations/cover.webp"},{"slug":"photography","title":"Photographie","cover":"https://portfolio.jordyzero.com/media/photography/cover.webp"},{"slug":"illustrations","title":"Illustrations","cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp"},{"slug":"natuurcentrum","title":"natuurcentrum","cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp"},{"slug":"rewicleaning","title":"rewicleaning","cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp"}];
+      const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":{"fr":"Stickyverse","nl":"Stickyverse","en":"Stickyverse"},"category":{"fr":"Application / UI","nl":"App / UI","en":"App / UI"},"description":{"fr":"Stickyverse transforme ton bureau Windows ou macOS en un mur de Post-it. Notes, tâches, rappels et projets restent sous les yeux pendant que tu travailles. J'en ai fait le design, l'interface et le développement.","nl":"Stickyverse verandert je Windows- of macOS-bureaublad in een muur vol sticky notes. Notities, taken, herinneringen en projecten blijven in zicht terwijl je werkt. Het design, de interface en de ontwikkeling heb ik zelf gedaan.","en":"Stickyverse turns your Windows or macOS desktop into a wall of sticky notes. Notes, tasks, reminders and projects stay in sight while you work. I did the design, the interface and the development."},"cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp"},{"slug":"starry-tako","title":{"fr":"Starry Tako","nl":"Starry Tako","en":"Starry Tako"},"category":{"fr":"Packaging / mascotte / web","nl":"Packaging / mascotte / web","en":"Packaging / mascot / web"},"description":{"fr":"Starry Tako est mon concept d'emballage de biscuits coloré pour OOGBITES. J'ai créé la mascotte, le packaging et le site web, pour des enfants fascinés par l'espace et la technologie.","nl":"Starry Tako is mijn kleurrijke verpakkingsconcept voor koekjes van OOGBITES. Ik ontwierp de mascotte, de verpakking en de website voor kinderen die gefascineerd zijn door de ruimte en technologie.","en":"Starry Tako is my colourful cookie packaging concept for OOGBITES, where I designed the mascot, packaging and the website for kids who are fascinated by space and technology."},"cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp"},{"slug":"imers","title":{"fr":"IMERS","nl":"IMERS","en":"IMERS"},"category":{"fr":"Branding / motion / web","nl":"Branding / motion / web","en":"Branding / motion / web"},"description":{"fr":"IMERS est un projet de branding fictif pour le musée MSK de Gand, qui fait découvrir l'art classique aux jeunes créatifs de façon contemporaine. Le but : une marque créative et immersive, inspirée des peintures médiévales du musée, qui prend vie dans des affiches, des animations et un site web.","nl":"IMERS is een fictief brandingproject voor het MSK Gent dat jonge creatievelingen op een eigentijdse manier kennis laat maken met klassieke kunst. Het doel: een creatief, meeslepend merk, geïnspireerd op de middeleeuwse schilderijen van het museum, dat tot leven komt in affiches, animaties en webdesign.","en":"IMERS is a fictional branding project for MSK Ghent museum that introduces young creatives to classical art in a contemporary way. The goal is to create a creative, immersive brand inspired by the museum's medieval paintings, brought to life through posters, animations and web design."},"cover":"https://portfolio.jordyzero.com/media/imers/cover.webp"},{"slug":"para-ti","title":{"fr":"Para Ti","nl":"Para Ti","en":"Para Ti"},"category":{"fr":"Identité visuelle","nl":"Visuele identiteit","en":"Visual identity"},"description":{"fr":"Para Ti est une petite épicerie de quartier automatisée où l'on achète des produits frais et locaux. Pour donner un coup d'éclat à la marque, j'ai créé une toute nouvelle identité visuelle : logo, palette de couleurs, carte de visite, typographie et visuels pour les réseaux sociaux, en gardant l'ambiance chaleureuse et conviviale de leurs magasins.","nl":"Para Ti is een kleine geautomatiseerde buurtwinkel waar je verse, lokale producten koopt. Om het merk een glow-up te geven, ontwierp ik een volledig nieuwe visuele identiteit: logo, kleurenpalet, visitekaartje, typografie en socialemedia-visuals, die de warme buurtsfeer rond hun winkels blijft uitstralen.","en":"Para Ti is a small automated neighbourhood store where you can buy fresh, local food. To give their brand a glow up, I created a completely new visual identity, from logo, colour palette, business card and typography to social media assets, that still reflects the warm community atmosphere around their shops."},"cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp"},{"slug":"portfolio-2026","title":{"fr":"Portfolio 2026","nl":"Portfolio 2026","en":"Portfolio 2026"},"category":{"fr":"Portfolio / motion","nl":"Portfolio / motion","en":"Portfolio / motion"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp"},{"slug":"alisa-liu-edit","title":{"fr":"Alisa Liu edit","nl":"Alisa Liu edit","en":"Alisa Liu edit"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp"},{"slug":"new-jeans","title":{"fr":"New Jeans","nl":"New Jeans","en":"New Jeans"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp"},{"slug":"animations","title":{"fr":"Animations","nl":"Animaties","en":"Animations"},"category":{"fr":"Motion design","nl":"Motion design","en":"Motion design"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/animations/cover.webp"},{"slug":"photography","title":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"category":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/photography/cover.webp"},{"slug":"illustrations","title":{"fr":"Illustrations","nl":"Illustraties","en":"Illustrations"},"category":{"fr":"Illustration","nl":"Illustratie","en":"Illustration"},"description":{"fr":"Voici une sélection de mes illustrations préférées, réalisées sur Procreate pendant mon temps libre. J’aime donner un nom à chaque personnage, qu’il soit inspiré d’une photo ou sorti tout droit de mon imagination.","nl":"Hier vind je een selectie van mijn favoriete illustraties, gemaakt in Procreate in mijn vrije tijd. Ik geef elk personage graag een naam, of het nu geïnspireerd is op een foto of helemaal uit mijn verbeelding komt.","en":"Here you can find a selection of my favourite illustrations created in Procreate in my free time. I love giving each character a name, whether they are inspired by a photo or come entirely from my imagination."},"cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp"},{"slug":"natuurcentrum","title":{"fr":"Natuurcentrum","nl":"Natuurcentrum","en":"Natuurcentrum"},"category":{"fr":"Affiche / identité","nl":"Affiche / identiteit","en":"Poster / identity"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp"},{"slug":"rewicleaning","title":{"fr":"Rewicleaning","nl":"Rewicleaning","en":"Rewicleaning"},"category":{"fr":"Réseaux sociaux / illustration","nl":"Sociale media / illustratie","en":"Social media / illustration"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp"}];
       const LOGO_SVG = "\n        \u003cpath d=\"M55.15,96.87c1.51-11.66,5.04-22.22,10.34-31.81l-7,.03-3.31,10.41-1.71-5.17,5.2-15.77-9.86,2.51,1.93.21-4.37,13.28c5.32,5.95,7.18,15.98,8.78,26.32Z\"/>\n        \u003cpolygon points=\"65.93 63.74 58.9 63.74 59.79 61.15 57.95 61.15 59.95 55 68.82 54.98 65.93 63.74\"/>\n        \u003cpath d=\"M96.32,55c-11.34.92-21.35,3.11-28.06,8.5l-1.9,3.26,4.33-13.12h-8.41l3.15-9.39c8.78,6.69,19.33,9.75,30.89,10.75Z\"/>\n        \u003cpath d=\"M54.85,13.13c-1.51,11.66-5.04,22.22-10.34,31.81l7-.03,3.31-10.41,1.71,5.17-5.2,15.77,9.86-2.51-1.93-.21,4.37-13.28c-5.32-5.95-7.18-15.98-8.78-26.32Z\"/>\n        \u003cpolygon points=\"44.07 46.26 51.1 46.26 50.21 48.85 52.05 48.85 50.05 55 41.18 55.02 44.07 46.26\"/>\n        \u003cpath d=\"M13.68,55c11.34-.92,21.35-3.11,28.06-8.5l1.9-3.26-4.33,13.12h8.41l-3.15,9.39c-8.78-6.69-19.33-9.75-30.89-10.75Z\"/>\n      ";
       const IDLE_LIMIT = 30 * 60 * 1000;
       const PREVIEWS = [
@@ -300,11 +378,24 @@
       const status = (text, kind = "") => { $("status").textContent = text; $("status").className = "status " + kind; };
       const api = (path, options = {}) => fetch(API + path, { ...options, cache: "no-store", headers: { ...(options.headers || {}), Authorization: "Bearer " + code } });
 
-      function showView(name) {
+      let current = { name: "overview", sub: "" };
+      function applySub() {
+        const panel = document.querySelector('[data-panel="' + current.name + '"]');
+        panel.classList.toggle("focused", Boolean(current.sub));
+        panel.querySelectorAll("[data-sub]").forEach(node => { node.hidden = Boolean(current.sub) && node.dataset.sub !== current.sub; });
+      }
+      function showView(hash) {
+        let [name, sub = ""] = hash.split("/");
         if (!VIEWS[name]) name = "overview";
+        if (!SUBS[name]?.[sub]) sub = "";
+        current = { name, sub };
         document.querySelectorAll("[data-panel]").forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
-        document.querySelectorAll(".nav[data-view]").forEach(link => { if (link.dataset.view === name) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current"); });
-        $("view-title").textContent = VIEWS[name];
+        document.querySelectorAll(".nav[data-view]").forEach(link => {
+          if (link.dataset.view === name && (link.dataset.sub || "") === sub) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
+          if (!link.dataset.sub && SUBS[link.dataset.view]) { link.classList.toggle("open", link.dataset.view === name); link.nextElementSibling.classList.toggle("open", link.dataset.view === name); }
+        });
+        $("view-title").textContent = sub ? SUBS[name][sub] : VIEWS[name];
+        applySub();
         if (name === "previews") renderPreviews();
       }
 
@@ -340,31 +431,110 @@
         return true;
       }
       const toggle = (list, slug, on) => (on ? [...new Set([...list, slug])] : list.filter(item => item !== slug));
+      const LANGS = ["fr", "nl", "en"], FIELDS = ["title", "category", "description"];
+      const three = value => ({ fr: value?.fr || "", nl: value?.nl || "", en: value?.en || "" });
+      const french = value => value?.fr || value?.en || value?.nl || "";
+      const dropMedia = async urls => { for (const url of urls) await api("/v1/media/" + url.split("/").pop(), { method: "DELETE" }).catch(() => null); };
+      // The French texts shown for a built creation: the dashboard edit when there is one, else the built text.
+      const builtText = (project, key) => portfolio.edits?.[project.slug]?.[key]?.fr || french(project[key]);
       function renderPortfolio() {
-        const row = (thumb, title, state, actions) => el("tr", {}, [
-          el("td", {}, thumb ? [el("img", { className: "thumb", src: thumb, alt: "", width: 44, height: 33, loading: "lazy" })] : []),
-          el("td", { textContent: title }), el("td", {}, [el("span", { className: "pill" + (state === "En ligne" ? " on" : ""), textContent: state })]),
-          el("td", { className: "num" }, actions),
+        const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+        const tile = ({ cover, title, category, description, state, actions }) => el("article", { className: "pf-tile" + (state ? " off" : "") }, [
+          el("div", { className: "pf-visual" }, [
+            ...(cover ? [el("img", { src: cover, alt: "", loading: "lazy", decoding: "async" })] : []),
+            ...(state ? [el("span", { className: "pill", textContent: state })] : []),
+            el("div", { className: "pf-actions", role: "group", ariaLabel: title }, actions),
+          ]),
+          el("div", { className: "pf-meta" }, [el("b", { textContent: title }), ...(category ? [el("span", { className: "pf-tag", textContent: category })] : [])]),
+          ...(description ? [el("p", { textContent: description })] : []),
         ]);
-        const button = (label, action) => { const b = el("button", { className: "button ghost", type: "button", textContent: label }); b.addEventListener("click", action); return b; };
-        const added = portfolio.added.slice().reverse().map(item => row(item.images[0], (item.title.fr || item.title.en) + " (ajoutée)", item.hidden ? "Masquée" : "En ligne", [
-          button(item.hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, added: portfolio.added.map(entry => (entry.id === item.id ? { ...entry, hidden: !entry.hidden } : entry)) }, "Portfolio mis à jour.")),
-          button("Supprimer", async () => {
-            if (!confirm("Supprimer définitivement « " + (item.title.fr || item.title.en) + " » et ses images ?")) return;
-            if (await savePortfolio({ ...portfolio, added: portfolio.added.filter(entry => entry.id !== item.id) }, "Création supprimée.")) {
-              for (const url of item.images) await api("/v1/media/" + url.split("/").pop(), { method: "DELETE" }).catch(() => null);
-            }
-          }),
-        ]));
+        const added = portfolio.added.slice().reverse().map(item => tile({
+          cover: item.images[0], title: french(item.title), category: french(item.category), description: french(item.description), state: item.hidden ? "Masquée" : "", actions: [
+            button("Modifier", () => openEditor({ item })),
+            button(item.hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, added: portfolio.added.map(entry => (entry.id === item.id ? { ...entry, hidden: !entry.hidden } : entry)) }, "Portfolio mis à jour."), true),
+            button("Supprimer", async () => {
+              if (!confirm("Supprimer définitivement « " + french(item.title) + " » et ses images ?")) return;
+              if (await savePortfolio({ ...portfolio, added: portfolio.added.filter(entry => entry.id !== item.id) }, "Création supprimée.")) await dropMedia(item.images);
+            }, true),
+          ] }));
         const built = PORTFOLIO_PROJECTS.map(project => {
           const deleted = portfolio.deleted.includes(project.slug), hidden = portfolio.hidden.includes(project.slug);
-          return row(project.cover, project.title, deleted ? "Supprimée" : hidden ? "Masquée" : "En ligne", deleted
+          const title = builtText(project, "title");
+          return tile({ cover: project.cover, title, category: builtText(project, "category"), description: builtText(project, "description"), state: deleted ? "Supprimée" : hidden ? "Masquée" : "", actions: deleted
             ? [button("Restaurer", () => savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, false) }, "Création restaurée."))]
-            : [button(hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, hidden: toggle(portfolio.hidden, project.slug, !hidden) }, "Portfolio mis à jour.")),
-               button("Supprimer", () => confirm("Retirer « " + project.title + " » du portfolio ? (restaurable ici)") && savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, true), hidden: toggle(portfolio.hidden, project.slug, false) }, "Création retirée."))]);
+            : [button("Modifier", () => openEditor({ project })),
+               button(hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, hidden: toggle(portfolio.hidden, project.slug, !hidden) }, "Portfolio mis à jour."), true),
+               button("Supprimer", () => confirm("Retirer « " + title + " » du portfolio ? (restaurable ici)") && savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, true), hidden: toggle(portfolio.hidden, project.slug, false) }, "Création retirée."), true)] });
         });
-        $("pf-list").replaceChildren(...added, ...built);
+        const add = el("button", { className: "pf-new", type: "button" }, [el("b", { textContent: "+", ariaHidden: "true" }), el("span", { textContent: "Nouvelle création" })]);
+        add.addEventListener("click", () => openEditor({}));
+        const first = el("div", { className: "pf-tile" }, [add]);
+        first.dataset.sub = "added";
+        added.forEach(node => { node.dataset.sub = "added"; });
+        built.forEach(node => { node.dataset.sub = "built"; });
+        $("pf-grid").replaceChildren(first, ...added, ...built);
+        applySub();
       }
+
+      // Editor: texts in three languages; for added creations also the page layout, as blocks. An image slot is
+      // { url } once online, or { file, preview } until the save sends it.
+      let editing = {}, blocks = [];
+      const BLOCK_NAMES = { image: "Image pleine largeur", row: "Images côte à côte (3 au maximum)", text: "Texte" };
+      function openEditor({ item, project }) {
+        editing = { item, project };
+        const form = $("pf-form");
+        form.reset();
+        for (const key of FIELDS) for (const lang of LANGS) {
+          form.elements[key + "." + lang].value = project ? (portfolio.edits?.[project.slug]?.[key]?.[lang] || project[key][lang]) : (item?.[key]?.[lang] || "");
+        }
+        $("pf-dialog-title").textContent = item || project ? "Modifier « " + (item ? french(item.title) : builtText(project, "title")) + " »" : "Nouvelle création";
+        $("pf-builder").hidden = Boolean(project);
+        $("pf-built-hint").hidden = !project;
+        $("pf-submit").textContent = item || project ? "Enregistrer" : "Publier";
+        $("pf-status").textContent = "";
+        blocks = !item ? [{ type: "image", media: [] }]
+          : (item.blocks?.length ? item.blocks : item.images.map(url => ({ type: "image", url })))
+            .map(block => (block.type === "text" ? { type: "text", text: three(block.text) } : { type: block.type, media: (block.urls || [block.url]).map(url => ({ url })) }));
+        renderBlocks();
+        $("pf-dialog").showModal();
+      }
+      function renderBlocks() {
+        const mini = (label, title, action) => { const b = el("button", { className: "pf-mini", type: "button", textContent: label, title, ariaLabel: title }); b.addEventListener("click", action); return b; };
+        let coverDone = false;
+        $("pf-blocks").replaceChildren(...blocks.map((block, index) => {
+          const move = step => () => { const target = index + step; if (target < 0 || target >= blocks.length) return; [blocks[index], blocks[target]] = [blocks[target], blocks[index]]; renderBlocks(); };
+          const head = el("div", { className: "pf-block-head" }, [el("span", { className: "mono", textContent: BLOCK_NAMES[block.type] }), el("div", { className: "pf-tools" }, [
+            mini("↑", "Monter le bloc", move(-1)), mini("↓", "Descendre le bloc", move(1)), mini("Retirer", "Retirer le bloc", () => { blocks.splice(index, 1); renderBlocks(); }),
+          ])]);
+          if (block.type === "text") {
+            const area = lang => {
+              const field = el("textarea", { className: "field", maxLength: 1200, value: block.text[lang] });
+              field.addEventListener("input", () => { block.text[lang] = field.value; });
+              return el("label", { className: "label", textContent: { fr: "Français", en: "Anglais", nl: "Néerlandais" }[lang] }, [field]);
+            };
+            return el("div", { className: "pf-block" }, [head, area("fr"), el("div", { className: "row" }, [area("en"), area("nl")])]);
+          }
+          const max = block.type === "row" ? 3 : 1;
+          const slots = block.media.map((slot, slotIndex) => {
+            const cover = !coverDone;
+            coverDone = true;
+            return el("div", { className: "pf-slot" }, [el("img", { src: slot.preview || slot.url, alt: "" }), ...(cover ? [el("span", { className: "pill", textContent: "Couverture" })] : []),
+              mini("×", "Retirer l'image", () => { block.media.splice(slotIndex, 1); renderBlocks(); })]);
+          });
+          if (block.media.length < max) {
+            const input = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: max > 1 });
+            input.addEventListener("change", () => { for (const file of [...input.files].slice(0, max - block.media.length)) block.media.push({ file, preview: URL.createObjectURL(file) }); renderBlocks(); });
+            slots.push(el("label", { className: "pf-pick" }, [input, el("span", { textContent: block.media.length ? "+ Ajouter une image" : "+ Choisir une image" })]));
+          }
+          return el("div", { className: "pf-block" }, [head, el("div", { className: "pf-media" }, slots)]);
+        }));
+      }
+      document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
+        blocks.push(b.dataset.add === "text" ? { type: "text", text: three() } : { type: b.dataset.add, media: [] });
+        renderBlocks();
+      }));
+      $("pf-close").addEventListener("click", () => $("pf-dialog").close());
+      $("pf-dialog").addEventListener("close", () => { for (const block of blocks) for (const slot of block.media || []) if (slot.preview) URL.revokeObjectURL(slot.preview); });
       // Same rules as the portfolio build: 1600 px wide at most, logo 8% of the short side (44 to 128 px), 40% margin,
       // half transparent, black on light corners and white on dark ones. Re-encoding through a canvas drops EXIF data.
       async function prepareImage(file, watermark) {
@@ -390,26 +560,43 @@
       }
       $("pf-form").addEventListener("submit", async event => {
         event.preventDefault();
-        const files = [...$("pf-files").files].slice(0, 30);
         const data = new FormData($("pf-form"));
         const pick = name => String(data.get(name) || "").trim();
-        if (!pick("title.fr") || !files.length) { $("pf-status").textContent = "Titre français et au moins une image requis."; return; }
+        const { item, project } = editing;
+        if (project) {
+          // Only what differs from the built text is kept, so later changes to the built text still show.
+          const edit = Object.fromEntries(FIELDS.map(key => [key, Object.fromEntries(LANGS.map(lang => [lang, pick(key + "." + lang) === project[key][lang] ? "" : pick(key + "." + lang)]))]));
+          if (await savePortfolio({ ...portfolio, edits: { ...(portfolio.edits || {}), [project.slug]: edit } }, "Textes enregistrés.")) $("pf-dialog").close();
+          return;
+        }
+        const texts = Object.fromEntries(FIELDS.map(key => [key, Object.fromEntries(LANGS.map(lang => [lang, pick(key + "." + lang)]))]));
+        if (!texts.title.fr || !blocks.some(block => block.media?.length)) { $("pf-status").textContent = "Titre français et au moins une image requis."; return; }
         $("pf-submit").disabled = true;
-        const images = [];
+        const sent = new Map();
         try {
-          for (const [index, file] of files.entries()) {
-            $("pf-status").textContent = "Image " + (index + 1) + " / " + files.length + "…";
-            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": "image/webp" }, body: await prepareImage(file, $("pf-watermark").checked) });
+          const waiting = blocks.flatMap(block => block.media || []).filter(slot => slot.file);
+          for (const [index, slot] of waiting.entries()) {
+            $("pf-status").textContent = "Image " + (index + 1) + " / " + waiting.length + "…";
+            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": "image/webp" }, body: await prepareImage(slot.file, $("pf-watermark").checked) });
             if (!response.ok) throw new Error(response.status === 413 ? "Image trop lourde après réduction." : "Envoi refusé (" + response.status + ").");
-            images.push((await response.json()).url);
+            sent.set(slot, (await response.json()).url);
           }
-          const slug = pick("title.fr").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
-          const three = name => ({ fr: pick(name + ".fr"), nl: pick(name + ".nl"), en: pick(name + ".en") });
-          const item = { id: slug + "-" + Math.random().toString(36).slice(2, 7), hidden: false, date: new Date().toISOString().slice(0, 10), title: three("title"), category: three("category"), description: three("description"), images };
-          if (await savePortfolio({ ...portfolio, added: [...portfolio.added, item] }, "Création publiée.")) { $("pf-form").reset(); $("pf-status").textContent = "Publiée. Visible dans le portfolio d'ici 30 secondes."; }
+          const urlOf = slot => sent.get(slot) || slot.url;
+          const content = blocks.map(block => {
+            if (block.type === "text") return LANGS.some(lang => block.text[lang].trim()) ? { type: "text", text: { ...block.text } } : null;
+            if (!block.media.length) return null;
+            return block.type === "image" ? { type: "image", url: urlOf(block.media[0]) } : { type: "row", urls: block.media.map(urlOf) };
+          }).filter(Boolean);
+          const images = [...new Set(content.flatMap(block => block.urls || (block.url ? [block.url] : [])))];
+          const slug = texts.title.fr.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
+          const next = { id: item?.id || slug + "-" + Math.random().toString(36).slice(2, 7), hidden: item?.hidden || false, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images, blocks: content };
+          const saved = await savePortfolio({ ...portfolio, added: item ? portfolio.added.map(entry => (entry.id === item.id ? next : entry)) : [...portfolio.added, next] }, item ? "Création mise à jour." : "Création publiée.");
+          if (!saved) throw new Error("Échec de l'enregistrement.");
+          if (item) await dropMedia(item.images.filter(url => !images.includes(url)));
+          $("pf-dialog").close();
         } catch (error) {
           $("pf-status").textContent = error.message || "Échec de l'envoi.";
-          for (const url of images) await api("/v1/media/" + url.split("/").pop(), { method: "DELETE" }).catch(() => null);
+          await dropMedia([...sent.values()]);
         }
         $("pf-submit").disabled = false;
       });
@@ -417,14 +604,18 @@
       // Pins: every card of Sources and Sales gets a pin button; pinned cards are copied into the overview (a snapshot,
       // refreshed after each load). The choice is kept in this browser only.
       const PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>';
-      const pins = { read: () => { try { return JSON.parse(localStorage.getItem("jz-admin-pins") || "[]"); } catch { return []; } },
+      const DEFAULT_PINS = ["overview-0", "overview-1", "overview-2", "overview-3", "overview-4", "overview-5"];
+      const DEFAULT_SIZES = { "overview-0": "s", "overview-1": "s", "overview-2": "s", "overview-3": "s", "overview-4": "m", "overview-5": "m" };
+      const pins = { read: () => { try { const saved = localStorage.getItem("jz-admin-pins"); return saved ? JSON.parse(saved) : DEFAULT_PINS.slice(); } catch { return DEFAULT_PINS.slice(); } },
         write: list => { try { localStorage.setItem("jz-admin-pins", JSON.stringify(list)); } catch { return; } } };
-      const pinSizes = { read: () => { try { return JSON.parse(localStorage.getItem("jz-admin-pin-sizes") || "{}"); } catch { return {}; } },
+      const pinSizes = { read: () => { try { return { ...DEFAULT_SIZES, ...JSON.parse(localStorage.getItem("jz-admin-pin-sizes") || "{}") }; } catch { return { ...DEFAULT_SIZES }; } },
         write: sizes => { try { localStorage.setItem("jz-admin-pin-sizes", JSON.stringify(sizes)); } catch { return; } } };
       function setupPins() {
-        document.querySelectorAll('[data-panel="sources"] .card, [data-panel="sales"] .card').forEach((card, index) => {
+        const pinnable = '#overview-source .card, [data-panel="sources"] .card, [data-panel="sales"] .card';
+        document.querySelectorAll(pinnable).forEach(card => {
           if (card.dataset.pin) return;
-          card.dataset.pin = card.closest("[data-panel]").dataset.panel + "-" + index;
+          const panel = card.closest("[data-panel]");
+          card.dataset.pin = panel.dataset.panel + "-" + [...panel.querySelectorAll(panel.dataset.panel === "overview" ? "#overview-source .card" : ".card")].indexOf(card);
           const button = el("button", { className: "pin", type: "button", title: "Épingler à la vue d'ensemble" });
           button.innerHTML = PIN_ICON;
           button.addEventListener("click", () => togglePin(card.dataset.pin));
@@ -444,7 +635,14 @@
           button.setAttribute("aria-pressed", String(on));
           button.title = on ? "Désépingler" : "Épingler à la vue d'ensemble";
         });
-        const copies = list.map(id => document.querySelector('[data-panel]:not([data-panel="overview"]) .card[data-pin="' + id + '"]')).filter(Boolean).map(card => {
+        const source = id => document.querySelector('#overview-source .card[data-pin="' + id + '"], [data-panel="sources"] .card[data-pin="' + id + '"], [data-panel="sales"] .card[data-pin="' + id + '"]');
+        const label = card => (card.querySelector("h3") || card.querySelector(".mono"))?.textContent.trim() || card.dataset.pin;
+        const where = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes" };
+        $("pin-library").replaceChildren(...[...document.querySelectorAll("#overview-source .card[data-pin], [data-panel=\"sources\"] .card[data-pin], [data-panel=\"sales\"] .card[data-pin]")]
+          .filter(card => !list.includes(card.dataset.pin))
+          .map(card => { const add = el("button", { className: "button ghost", type: "button", textContent: "+ " + label(card) + " · " + where[card.dataset.pin.split("-")[0]] }); add.addEventListener("click", () => togglePin(card.dataset.pin)); return add; }));
+        if (!$("pin-library").childElementCount) $("pin-library").append(el("span", { className: "hint", textContent: "Tous les blocs sont épinglés." }));
+        const copies = list.map(source).filter(Boolean).map(card => {
           const copy = card.cloneNode(true);
           copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
           copy.querySelector(".pin").addEventListener("click", () => togglePin(card.dataset.pin));
@@ -458,9 +656,9 @@
           copy.append(button);
           return copy;
         });
-        $("pinned").replaceChildren(...copies);
-        $("pinned-zone").hidden = copies.length === 0;
+        $("pinned").replaceChildren(...(copies.length ? copies : [el("p", { className: "empty", textContent: "Aucun bloc épinglé. Ajoute-en ci-dessous." })]));
       }
+      $("pin-reset").addEventListener("click", () => { pins.write(DEFAULT_PINS.slice()); try { localStorage.removeItem("jz-admin-pin-sizes"); } catch { /* storage blocked */ } renderPinned(); });
 
       // Logs out after 30 minutes without any activity (mouse, keyboard, touch, scroll).
       let lastActivity = Date.now();
@@ -470,8 +668,15 @@
       document.addEventListener("visibilitychange", checkIdle);
 
       async function loadConfig() {
-        const response = await fetch(API + "/v1/site/config", { cache: "no-store" });
+        let response = await api("/v1/site/admin-config");
+        if (!response.ok) response = await fetch(API + "/v1/site/config", { cache: "no-store" });
         config = await response.json();
+        config.saved = { banners: [], maintenance: [], heroes: [], ...(config.saved || {}) };
+        // What is live but not saved yet joins the library, so it can be reused after a change.
+        for (const kind of Object.keys(LIBS)) {
+          const lib = LIBS[kind], live = lib.live(config);
+          if (live && !config.saved[lib.key].some(item => same(lib, item, live))) config.saved[lib.key].unshift(pack(lib, live));
+        }
         fillSettings();
         renderTexts();
         renderOverviewSettings();
@@ -487,7 +692,6 @@
         if (!response.ok) { $("sales").replaceChildren(el("p", { className: "empty", textContent: "Gumroad ne répond pas pour le moment." })); return; }
         products = (await response.json()).products;
         renderSales();
-        $("hero-product").replaceChildren(el("option", { value: "", textContent: "-" }), ...products.filter(p => p.published).map((product, index) => el("option", { value: String(index), textContent: product.name })));
       }
 
       function renderStats(data) {
@@ -586,7 +790,7 @@
           else if (input.type === "radio") input.checked = input.value === value;
           else input.value = value ?? "";
         }
-        $("hero-custom").hidden = config.hero.mode !== "custom";
+        for (const kind of Object.keys(LIBS)) renderLibrary(kind);
       }
       function readSettings() {
         const next = structuredClone(config);
@@ -604,11 +808,14 @@
         return next;
       }
       function renderTexts() {
-        $("texts").replaceChildren(...Object.entries(TEXT_LABELS).map(([key, label]) => {
+        const groups = [["jordyzero.com · Accueil · Hero", "Hero", "hero"], ["jordyzero.com · Accueil · À propos", "À propos", "about"]];
+        $("texts").replaceChildren(...groups.map(([title, prefix, sub]) => { const group = el("div", {}, [el("p", { className: "mono", textContent: title, style: "margin: 22px 0 0" }),
+          ...Object.entries(TEXT_LABELS).filter(([, label]) => label.startsWith(prefix)).map(([key, label]) => {
           const long = (TEXT_DEFAULTS[key]?.fr || "").length > 70;
           const input = lang => { const field = el(long ? "textarea" : "input", { className: "field", value: config.texts[key]?.[lang] || "", placeholder: TEXT_DEFAULTS[key]?.[lang] || "", maxLength: 600 }); field.dataset.textKey = key; field.dataset.lang = lang; return el("label", { className: "label", textContent: lang === "fr" ? "Français" : "Anglais" }, [field]); };
-          return el("div", { className: "text-item" }, [el("b", { textContent: label }), el("div", { className: "row" }, [input("fr"), input("en")])]);
-        }));
+          return el("div", { className: "text-item" }, [el("b", { textContent: label.replace(prefix + " · ", "") }), el("div", { className: "row" }, [input("fr"), input("en")])]);
+        })]); group.dataset.sub = sub; return group; }));
+        applySub();
       }
       function renderPreviews() {
         if ($("previews").childElementCount) return;
@@ -618,18 +825,92 @@
         ])));
       }
 
-      const markDirty = () => { dirty = true; $("save").disabled = false; status("Modifications non enregistrées"); $("hero-custom").hidden = form().querySelector('[name="hero.mode"]:checked')?.value !== "custom"; };
-      document.addEventListener("input", event => { if (event.target.closest("#settings-form, #texts")) markDirty(); });
-      document.addEventListener("change", event => { if (event.target.closest("#settings-form, #texts")) markDirty(); });
-      $("hero-product").addEventListener("change", event => {
-        const product = products.filter(p => p.published)[Number(event.target.value)];
-        if (!product) return;
-        const set = (name, value) => { form().elements[name].value = value; };
-        set("hero.title.fr", product.name); set("hero.title.en", product.name); set("hero.link", product.url.replace("zerocustom.gumroad.com", "shop.jordyzero.com"));
-        if (/^https:\/\/public-files\.gumroad\.com\//.test(product.thumbnail)) set("hero.image", product.thumbnail);
-        form().querySelector('[name="hero.mode"][value="custom"]').checked = true;
-        markDirty();
-      });
+      const markDirty = () => { dirty = true; $("save").disabled = false; status("Modifications non enregistrées"); };
+      const editsSettings = event => event.target.closest("#settings-form, #texts") && !event.target.closest(".lib");
+      document.addEventListener("input", event => { if (editsSettings(event)) markDirty(); });
+      document.addEventListener("change", event => { if (editsSettings(event)) markDirty(); });
+      // Libraries: banners, maintenance messages and featured creations made here, kept to reuse. One is live at a time.
+      const LIBS = {
+        banner: { key: "banners", fields: [["text.fr", "Texte français", 160], ["text.en", "Texte anglais", 160], ["link", "Lien (facultatif, jordyzero.com ou Gumroad)", 300, "url"]],
+          title: item => item.text.fr || item.text.en, detail: item => item.link,
+          live: c => (c.banner.enabled ? c.banner : null), show: (c, item) => { c.banner = { enabled: true, ...item }; }, hide: c => { c.banner.enabled = false; } },
+        maintenance: { key: "maintenance", fields: [["text.fr", "Message français", 300, "textarea"], ["text.en", "Message anglais", 300, "textarea"]],
+          title: item => item.text.fr || item.text.en, detail: item => item.text.en,
+          live: c => (c.maintenance.enabled ? c.maintenance : null), show: (c, item) => { c.maintenance = { enabled: true, ...item }; }, hide: c => { c.maintenance.enabled = false; } },
+        hero: { key: "heroes", fields: [["title.fr", "Titre français", 80], ["title.en", "Titre anglais", 80], ["caption.fr", "Légende française", 60], ["caption.en", "Légende anglaise", 60],
+            ["tag", "Étiquette (en haut à droite)", 40], ["link", "Lien", 300, "url"], ["image", "Image (adresse Gumroad public-files ou jordyzero.com)", 300, "url"]],
+          title: item => item.title.fr || item.title.en, detail: item => item.caption.fr || item.tag, image: item => item.image,
+          live: c => (c.hero.mode === "custom" ? c.hero : null), show: (c, item) => { c.hero = { mode: "custom", ...item }; }, hide: c => { c.hero.mode = "default"; } },
+      };
+      const pack = (lib, value) => { const item = {}; for (const [path] of lib.fields) setPath(item, path, getPath(value, path) || ""); return item; };
+      const same = (lib, a, b) => JSON.stringify(pack(lib, a)) === JSON.stringify(pack(lib, b));
+      let libEdit = null;
+      async function saveLibrary(change, message) {
+        const next = readSettings();
+        change(next);
+        const response = await api("/v1/site/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+        if (!response.ok) { status(response.status === 401 ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement.", "bad"); return false; }
+        config = await response.json();
+        config.saved = { banners: [], maintenance: [], heroes: [], ...(config.saved || {}) };
+        dirty = false; $("save").disabled = true; libEdit = null;
+        fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned();
+        status(message, "ok");
+        return true;
+      }
+      function renderLibrary(kind) {
+        const lib = LIBS[kind], items = config.saved[lib.key], live = lib.live(config);
+        const button = (label, action, ghost = true) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+        const card = (on, title, detail, image, actions) => el("article", { className: "lib-item" + (on ? " on" : "") }, [
+          el("div", {}, [...(image ? [el("img", { src: image, alt: "", loading: "lazy" })] : []), ...(on ? [el("span", { className: "pill on", textContent: "En ligne" })] : []),
+            el("b", { textContent: title }), ...(detail ? [el("p", { textContent: detail })] : [])]),
+          el("div", { className: "lib-actions" }, actions),
+        ]);
+        const fixed = kind !== "hero" ? [] : [["default", "Celle du site", "Stickyverse"], ["hidden", "Aucune", "Hero sans annonce"]].map(([mode, title, detail]) => card(config.hero.mode === mode, title, detail, "",
+          config.hero.mode === mode ? [] : [button("Afficher sur le site", () => saveLibrary(c => { c.hero.mode = mode; }, "Création à la une changée."), false)]));
+        const cards = items.map((item, index) => {
+          const on = Boolean(live) && same(lib, item, live);
+          return card(on, lib.title(item), lib.detail(item), lib.image?.(item), [
+            on ? button("Retirer du site", () => saveLibrary(lib.hide, "Retiré du site.")) : button("Afficher sur le site", () => saveLibrary(c => lib.show(c, item), "En ligne d'ici 30 secondes."), false),
+            button("Modifier", () => { libEdit = { kind, index }; renderLibrary(kind); }),
+            button("Supprimer", () => confirm("Supprimer « " + lib.title(item) + " » de la liste ?") && saveLibrary(c => { if (on) lib.hide(c); c.saved[lib.key] = c.saved[lib.key].filter((_, i) => i !== index); }, "Supprimé.")),
+          ]);
+        });
+        const add = el("button", { className: "lib-new", type: "button" }, [el("b", { textContent: "+", ariaHidden: "true" }), el("span", { textContent: "Créer" })]);
+        add.addEventListener("click", () => { libEdit = { kind, index: -1 }; renderLibrary(kind); });
+        $("lib-" + kind).replaceChildren(add, ...(libEdit?.kind === kind ? [libForm(kind)] : []), ...fixed, ...cards);
+      }
+      function libForm(kind) {
+        const lib = LIBS[kind], index = libEdit.index, start = index >= 0 ? config.saved[lib.key][index] : {};
+        const inputs = lib.fields.map(([path, label, max, type]) => {
+          const field = el(type === "textarea" ? "textarea" : "input", { className: "field", maxLength: max, value: getPath(start, path) || "" });
+          if (type === "url") field.type = "url";
+          field.dataset.path = path;
+          return el("label", { className: "label", textContent: label }, [field]);
+        });
+        const box = el("div", { className: "card form lib-form" }, [el("h3", { textContent: index >= 0 ? "Modifier" : "Créer" })]);
+        if (kind === "hero") {
+          const select = el("select", { className: "field" }, [el("option", { value: "", textContent: "-" }), ...products.filter(p => p.published).map((p, i) => el("option", { value: String(i), textContent: p.name }))]);
+          select.addEventListener("change", () => {
+            const product = products.filter(p => p.published)[Number(select.value)];
+            if (!product) return;
+            const set = (path, value) => { box.querySelector('[data-path="' + path + '"]').value = value; };
+            set("title.fr", product.name); set("title.en", product.name); set("link", product.url.replace("zerocustom.gumroad.com", "shop.jordyzero.com"));
+            if (/^https:\/\/public-files\.gumroad\.com\//.test(product.thumbnail)) set("image", product.thumbnail);
+          });
+          box.append(el("label", { className: "label", textContent: "Remplir depuis un produit Gumroad" }, [select]));
+        }
+        box.append(...inputs);
+        const read = () => { const item = {}; box.querySelectorAll("[data-path]").forEach(field => setPath(item, field.dataset.path, field.value.trim())); return pack(lib, item); };
+        const commit = show => {
+          const item = read();
+          if (!lib.title(item)) { status("Texte français ou anglais requis.", "bad"); return; }
+          const wasLive = index >= 0 && lib.live(config) && same(lib, config.saved[lib.key][index], lib.live(config));
+          saveLibrary(c => { const list = c.saved[lib.key]; if (index >= 0) list[index] = item; else list.unshift(item); if (show || wasLive) lib.show(c, item); }, show ? "En ligne d'ici 30 secondes." : "Enregistré dans la liste.");
+        };
+        const button = (label, action, ghost = true) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+        box.append(el("div", { className: "lib-actions" }, [button("Enregistrer et afficher", () => commit(true), false), button("Enregistrer", () => commit(false)), button("Annuler", () => { libEdit = null; renderLibrary(kind); })]));
+        return box;
+      }
       $("save").addEventListener("click", async () => {
         $("save").disabled = true;
         status("Enregistrement…");
@@ -638,7 +919,7 @@
           if (!response.ok) throw new Error(String(response.status));
           config = await response.json();
           dirty = false;
-          fillSettings(); renderTexts(); renderOverviewSettings();
+          fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned();
           $("previews").replaceChildren();
           status("Enregistré. Visible sur le site d'ici 30 secondes environ.", "ok");
         } catch (error) {
@@ -657,6 +938,17 @@
         dirty = false; $("save").disabled = true; status("À jour.", "ok");
       });
       $("logout").addEventListener("click", () => { store.set(null); location.hash = ""; location.reload(); });
+      for (const [view, subs] of Object.entries(SUBS)) {
+        const parent = document.querySelector('.nav[data-view="' + view + '"]');
+        const chevron = svg("svg", { class: "chev", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "aria-hidden": "true" });
+        chevron.append(svg("path", { d: "m9 6 6 6-6 6" }));
+        parent.append(chevron);
+        parent.after(el("div", { className: "subnav" }, Object.entries(subs).map(([sub, label]) => {
+          const link = el("a", { className: "nav sub", href: "#" + view + "/" + sub, textContent: label });
+          link.dataset.view = view; link.dataset.sub = sub;
+          return link;
+        })));
+      }
       window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
       window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
       $("login").addEventListener("submit", event => { event.preventDefault(); login($("code").value.trim()); });

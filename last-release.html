@@ -2,7 +2,7 @@
 <html lang="fr" data-page-lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ykOKGA0X3HCMBi7hSwH0ao7hpB8Ta/QxLI8Btbqr3kA=' 'sha256-GA1CKfHUiI5oKeqvpRArHG3sR1K2iarlTyaNrbN4zRE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ykOKGA0X3HCMBi7hSwH0ao7hpB8Ta/QxLI8Btbqr3kA=' 'sha256-/RRi+UeHXJ6z1QkmC1gYyKKmOsM70q5H5wTXAmTUm+o='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -2873,6 +2873,10 @@ a.site-banner:hover {
   overflow: hidden;
 }
 
+.hero-disciplines span:empty {
+  display: none;
+}
+
 .hero-layout.is-solo {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -3011,6 +3015,9 @@ const english = {
   stickyImage: "Preview of Stickyverse, the desktop sticky-note app",
   bk3dImage: "BK3D interactive wallpaper",
   goldenImage: "Golden Black Hol, an animated gold-toned wallpaper",
+  // Extra hero labels: empty unless filled in from the dashboard (empty labels are hidden).
+  discipline3: "",
+  discipline4: "",
   description: "JORDY ZERO: tools, wallpapers and digital experiences for a desktop that feels like you. Discover Stickyverse, BK3D and Golden Black Hol.",
   socialDescription: "Stickyverse, BK3D and Golden Black Hol. Digital creations by Jordan Kiti.",
   filterIllustrations: "Illustrations",
