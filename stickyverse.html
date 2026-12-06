@@ -2,7 +2,7 @@
 <html lang="fr" data-page-lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tl5PiCVz2gVDkniTJwA4QmPF762wp2H20iUu3q+PyCQ=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-AVRjtRDnK9x0KkBDq5wHNW+Jw7HgX5le1LdeEcRbT04='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tl5PiCVz2gVDkniTJwA4QmPF762wp2H20iUu3q+PyCQ=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-8XfiVsj0OzsB+VC15lfIA9kOW3LgeXcyfv60OVc5EFI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -828,7 +828,7 @@
 </aside>
 </div>
 <style>
-  .sv-ask { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: min(380px, calc(100% - 40px)); padding: 16px 18px 18px; border: 1px solid var(--sv-line); border-radius: 20px; color: var(--sv-text); background: var(--sv-bg); box-shadow: 0 20px 60px #30290e38; font: 14px/1.5 "Stickyverse Space", "Trebuchet MS", sans-serif; animation: sv-ask-in .35s ease-out both; }
+  .sv-ask { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: min(300px, calc(100% - 40px)); max-height: calc(100vh - 40px); overflow-y: auto; padding: 16px 18px 18px; border: 1px solid var(--sv-line); border-radius: 20px; color: var(--sv-text); background: var(--sv-bg); box-shadow: 0 20px 60px #30290e38; font: 14px/1.5 "Stickyverse Space", "Trebuchet MS", sans-serif; animation: sv-ask-in .35s ease-out both; }
   .sv-ask[hidden] { display: none; }
   .sv-ask-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
   .sv-ask-eyebrow { color: var(--sv-accent-ink); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
@@ -836,10 +836,10 @@
   .sv-ask-close:hover { color: var(--sv-text); background: var(--sv-panel); }
   .sv-ask-title { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.02em; }
   .sv-ask-hint { margin: 4px 0 0; color: var(--sv-muted); font-size: 12px; }
-  .sv-ask-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; border: 0; }
+  .sv-ask-choices { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; border: 0; }
   .sv-ask-choice { position: relative; cursor: pointer; }
   .sv-ask-choice input { position: absolute; opacity: 0; pointer-events: none; }
-  .sv-ask-choice span { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border: 1px solid var(--sv-line); border-radius: 10px; font-size: 12px; transition: background .15s ease, border-color .15s ease; }
+  .sv-ask-choice span { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--sv-line); border-radius: 10px; font-size: 12px; transition: background .15s ease, border-color .15s ease; }
   .sv-ask-choice:hover span { border-color: var(--sv-accent); }
   .sv-ask-choice input:checked + span { border-color: var(--sv-accent); color: var(--sv-button-text); background: var(--sv-accent); }
   .sv-ask-choice input:checked + span::before { content: "\2713"; font-size: 11px; }
@@ -857,7 +857,7 @@
   .sv-ask-thanks[hidden] { display: none; }
   .sv-ask-star { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 8px; border-radius: 14px; color: var(--sv-button-text); background: var(--sv-accent); font-size: 22px; }
   @keyframes sv-ask-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 620px) { .sv-ask { right: 12px; bottom: 12px; width: calc(100% - 24px); } }
+  @media (max-width: 620px) { .sv-ask { right: 12px; bottom: 12px; width: min(300px, calc(100% - 24px)); max-height: calc(100vh - 24px); } }
   @media (prefers-reduced-motion: reduce) { .sv-ask { animation: none; } }
   .sv-site-banner { display: block; margin: 0; padding: 10px 16px; color: #30290e; background: #f8dc59; font: 13px/1.4 "Stickyverse Space", "Trebuchet MS", sans-serif; text-align: center; text-decoration: none; }
   a.sv-site-banner:hover { text-decoration: underline; }
@@ -905,6 +905,7 @@
         setTimeout(close, 4000);
       } catch (cause) {
         console.error("Stickyverse: the answer could not be sent.", cause);
+        error.textContent = String(cause?.message).endsWith("429") ? "Trop d'envois depuis cette connexion. Réessayez dans une minute." : "Envoi impossible pour le moment. Réessayez plus tard.";
         error.hidden = false;
         send.disabled = false;
         send.textContent = "Envoyer";
