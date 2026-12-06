@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3i6KfMsmdTeNpfMfJpMsJMUvTmZlRQ0QpO47VJxf9f4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ysvJH/rTKwer7CoP3h1hK4bPL1gJ55zlkqtbVBlyFa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -14,7 +14,8 @@
 
   <style>
     :root { --bg: #f4f2ec; --panel: #ffffff; --ink: #111111; --muted: #6a675f; --line: #dcd8ce; --soft: #ebe7dc; --mark: #111111; --ok: #1d7a3e; --bad: #b3261e; color-scheme: light; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --panel: #151515; --ink: #f2f0ea; --muted: #9d9a91; --line: #2b2a27; --soft: #222120; --mark: #f2f0ea; --ok: #7bd88f; --bad: #ff8a80; color-scheme: dark; } }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --panel: #151515; --ink: #f2f0ea; --muted: #9d9a91; --line: #2b2a27; --soft: #222120; --mark: #f2f0ea; --ok: #7bd88f; --bad: #ff8a80; color-scheme: dark; } }
+    :root[data-theme="dark"] { --bg: #0b0b0b; --panel: #151515; --ink: #f2f0ea; --muted: #9d9a91; --line: #2b2a27; --soft: #222120; --mark: #f2f0ea; --ok: #7bd88f; --bad: #ff8a80; color-scheme: dark; }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: var(--bg); font: 14px/1.5 Arial, Helvetica, sans-serif; }
     button, input, textarea, select { font: inherit; color: inherit; }
@@ -84,7 +85,45 @@
     .check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
     .check input { width: 18px; height: 18px; accent-color: var(--ink); }
     .access-code { border-color: var(--ink); }
+    .seen { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .seen::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+    .seen.on { color: var(--ok); font-weight: 700; }
+    .seen.on::before { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
     .access-code code { font-size: 20px; font-weight: 700; letter-spacing: .06em; word-break: break-all; }
+    .answer-site { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    body.no-shop .shop-only { display: none !important; }
+    .home-pins { margin-top: 34px; }
+    .home-pins > h3 { margin: 0 0 12px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .pin-more { margin-top: 12px; }
+    .pin-more summary { cursor: pointer; font-weight: 700; }
+    .hello-since { margin: -12px 0 22px; color: var(--muted); }
+    .hello-since b { color: var(--ink); }
+    .finder { width: min(560px, calc(100vw - 32px)); max-height: min(520px, 80vh); margin: 12vh auto auto; padding: 0; border: 1px solid var(--ink); color: var(--ink); background: var(--panel); }
+    .finder::backdrop { background: rgb(0 0 0 / .5); }
+    .finder input { width: 100%; border: 0; border-bottom: 1px solid var(--line); padding: 16px; font-size: 17px; }
+    .finder-list { display: grid; max-height: 380px; overflow-y: auto; }
+    .finder-list button { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+    .finder-list button span { color: var(--muted); font-size: 12px; }
+    .finder-list button:hover, .finder-list button:focus-visible, .finder-list button.first { background: var(--soft); outline: none; }
+    kbd { padding: 1px 5px; border: 1px solid var(--line); font: 11px/1.4 ui-monospace, monospace; color: var(--muted); }
+    #finder-open { justify-content: space-between; }
+    .comments { margin-top: 18px; display: grid; gap: 10px; }
+    .comments h3 { margin: 0; }
+    .comment { padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); }
+    .comment p { margin: 6px 0 0; white-space: pre-line; }
+    .comment .who { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
+    .comment .who b { color: var(--ink); }
+    .comment button { border: 0; padding: 0; background: none; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 12px; }
+    .comments form { display: grid; gap: 8px; justify-items: start; }
+    .comments textarea { width: 100%; }
+    .activity td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .save-zone:has(#save:not(:disabled):not([hidden]))::before { content: "Non enregistré"; color: var(--bad); font-size: 12px; font-weight: 700; }
+    #save:not(:disabled) { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 35%, transparent); }
+    .tabbar { display: none; }
+    .rights-group { display: grid; gap: 6px; }
+    .rights-group > .check span { font-weight: 700; }
+    .rights-children { display: grid; gap: 6px; padding-left: 26px; }
+    .otp-key { font: 700 18px/1.4 ui-monospace, monospace; letter-spacing: .08em; word-break: break-all; }
     .doc-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
     .doc-add .card { display: grid; gap: 10px; align-content: start; }
     .main { min-width: 0; padding: 0 32px 60px; }
@@ -250,6 +289,12 @@
       .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
       .ed-bar { position: static; } .pv { padding: 24px 14px 36px; } .ed-row { grid-auto-flow: row; }
       .lib-form { grid-template-columns: minmax(0, 1fr); } .lib-new { min-height: 90px; }
+      .main { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+      #menu-toggle { display: none; }
+      .tabbar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--line); background: var(--panel); }
+      .tabbar a, .tabbar button { display: grid; justify-items: center; gap: 2px; min-height: 58px; padding: 8px 4px; border: 0; background: transparent; color: var(--muted); font-size: 11px; text-decoration: none; cursor: pointer; }
+      .tabbar svg { width: 22px; height: 22px; }
+      .tabbar [aria-current="page"], .tabbar [aria-expanded="true"] { color: var(--ink); font-weight: 700; }
     }
   </style>
 </head>
@@ -260,6 +305,7 @@
       <h1>Tableau de bord</h1>
       <label class="label" for="user">Nom d'utilisateur<input class="field" id="user" autocomplete="username" required maxlength="30" autocapitalize="none" spellcheck="false"></label>
       <label class="label" for="code">Code d'accès<input class="field" id="code" type="password" autocomplete="current-password" required minlength="8"></label>
+      <label class="label" for="otp" id="otp-row" hidden>Code de l'application (6 chiffres)<input class="field" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
       <button class="button" type="submit">Ouvrir</button>
       <p class="error" id="login-error" role="alert"></p>
     </form>
@@ -268,9 +314,9 @@
   <div class="app" id="app" hidden>
     <aside class="side" id="side" aria-label="Menu">
       <a class="brand" href="#home">JORDY ZERO <span>ADMIN</span></a>
+      <button class="nav" id="finder-open" type="button">Rechercher <kbd>Ctrl K</kbd></button>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-shop">Boutique<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-shop" hidden>
-      <a class="nav" href="#overview" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Vue d'ensemble</a>
       <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
       <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
       <a class="nav" href="#settings" data-view="settings" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
@@ -285,7 +331,7 @@
       <div class="group-body" id="group-access" data-owner hidden>
       <a class="nav" href="#access" data-view="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11l2 2 4-4"/></svg>Qui voit l'admin</a>
       </div>
-      <div class="side-foot"><button class="nav" id="logout" type="button">Se déconnecter</button></div>
+      <div class="side-foot"><button class="nav" id="theme" type="button">Thème : automatique</button><button class="nav" id="logout" type="button">Se déconnecter</button></div>
     </aside>
 
     <main class="main">
@@ -302,20 +348,26 @@
       <section data-panel="home">
         <div class="hello">
           <span class="mono hello-date" id="hello-date"></span>
+          <p class="hello-since" id="hello-since" data-owner hidden></p>
           <h1 class="hello-title" aria-label="Bonjour Jordan, quoi de neuf ?"><span class="w" aria-hidden="true"><span style="--i:0">Bonjour</span></span> <span class="w" aria-hidden="true"><span style="--i:1">Jordan,</span></span><br><span class="w accent" aria-hidden="true"><span style="--i:2">quoi</span></span> <span class="w accent" aria-hidden="true"><span style="--i:3">de</span></span> <span class="w accent" aria-hidden="true"><span style="--i:4">neuf&nbsp;?</span></span></h1>
           <div class="hello-bar"></div>
           <div class="hello-news" id="hello-news"></div>
         </div>
+        <div class="home-pins" data-owner>
+          <h3>Tes blocs</h3>
+          <div class="grid cols-4" id="pinned"></div>
+          <details class="card pin-more">
+          <summary>Ajouter ou changer des blocs</summary>
+          <p class="hint">Les blocs non épinglés des Sources et des Ventes. Un clic l'ajoute ; l'épingle d'un bloc le retire, S / M / L change sa taille.</p>
+          <div class="choice" id="pin-library" style="margin-top: 12px"></div>
+          <p style="margin: 14px 0 0"><button class="button ghost" id="pin-reset" type="button">Remettre par défaut</button></p>
+        </details>
+        </div>
       </section>
 
       <section data-panel="overview" hidden>
-        <div class="grid cols-4" id="pinned"></div>
-        <div class="card" style="margin-top: 12px">
-          <h3>Ajouter un bloc</h3>
-          <p class="hint">Les blocs non épinglés de la vue d'ensemble, des Sources et des Ventes. Un clic l'ajoute ; l'épingle d'un bloc le retire, S / M / L change sa taille.</p>
-          <div class="choice" id="pin-library" style="margin-top: 12px"></div>
-          <p style="margin: 14px 0 0"><button class="button ghost" id="pin-reset" type="button">Remettre par défaut</button></p>
-        </div>
+        
+        
         <div id="overview-source" hidden>
         <div class="grid cols-4">
           <div class="card tile"><span class="mono">Réponses · 12 mois</span><b id="t-total">0</b></div>
@@ -342,8 +394,11 @@
           <div class="card"><h3>D'où arrivent les visiteurs</h3><span class="mono">Site d'origine · 12 mois</span><div class="bars" id="v-sources"></div></div>
           <div class="card span-all"><h3>Pages les plus vues</h3><span class="mono">12 mois</span><div class="bars" id="v-pages"></div></div>
         </div>
+        <div class="answer-site" data-sub="answers" role="group" aria-label="Quelle pop-up">
+          <button class="pin" type="button" data-site="all" aria-pressed="true">Toutes</button><button class="pin" type="button" data-site="shop" aria-pressed="false">Boutique</button><button class="pin" type="button" data-site="stickyverse" aria-pressed="false">Stickyverse</button>
+        </div>
         <div class="grid cols-2" data-sub="answers">
-          <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Plusieurs réponses possibles par personne</span><div class="bars" id="sources"></div></div>
+          <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Une réponse par personne (plusieurs pour les plus anciennes)</span><div class="bars" id="sources"></div></div>
           <div class="card"><h3>Réponses par jour</h3><span class="mono">30 derniers jours</span><div class="days" id="days"></div></div>
           <div class="card span-all"><h3>Réponses « Autre »</h3><span class="mono">Les 50 dernières</span><div id="others"></div></div>
         </div>
@@ -415,6 +470,11 @@
           <button class="button ghost" type="button" id="doc-rename" data-owner>Renommer le projet</button>
         </div>
         <iframe class="doc" id="doc-frame" title="Page du projet" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <div class="comments" id="doc-comments" hidden>
+          <h3>Commentaires</h3>
+          <div id="comment-list"></div>
+          <form id="comment-form" autocomplete="off"><label class="label" style="width: 100%">Ta remarque sur cette page<textarea class="field" name="text" rows="3" maxlength="1000" required></textarea></label><button class="button" type="submit">Envoyer</button></form>
+        </div>
         <div class="doc-add" id="doc-add" hidden>
           <div class="card"><h3>Page</h3><p class="hint">Un fichier .html déjà fait : une étude, un plan, une maquette (par exemple préparé par Claude).</p><label class="button doc-file"><input type="file" id="doc-import" accept=".html,.htm,text/html"><span>Choisir un fichier .html</span></label></div>
           <form class="card form" id="doc-note" autocomplete="off"><h3 id="doc-note-title">Note</h3><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Texte<textarea class="field" name="text" rows="9" required></textarea></label><button class="button" type="submit">Enregistrer la note</button></form>
@@ -428,7 +488,9 @@
           <form class="card form" id="access-new" autocomplete="off"><h3>Nouvel accès</h3><label class="label">Nom d'utilisateur<input class="field" name="name" maxlength="30" pattern="[A-Za-z0-9\-]{2,30}" required placeholder="oncle" autocapitalize="none"></label><p class="hint">Lettres, chiffres et tirets. Ce qu'il peut voir :</p><div id="access-rights"></div><button class="button" type="submit">Créer l'accès</button></form>
           <div class="card access-code" id="access-code" role="status" hidden></div>
         </div>
+        <div class="card" id="otp-card" style="margin-top: 12px"></div>
         <div class="access-grid" id="access-list"></div>
+        <div class="card" style="margin-top: 12px"><h3>Activité récente</h3><span class="mono">Pages ouvertes par les accès · 200 dernières</span><table class="activity"><tbody id="activity"></tbody></table></div>
       </section>
 
       <section data-panel="previews" hidden>
@@ -446,6 +508,16 @@
         </div>
       </section>
     </main>
+    <nav class="tabbar" aria-label="Raccourcis">
+      <a href="#home" id="tab-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</a>
+      <button type="button" id="tab-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>Projets</button>
+      <button type="button" id="tab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher</button>
+      <button type="button" id="tab-menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    </nav>
+    <dialog class="finder" id="finder" aria-label="Rechercher dans l'admin">
+      <input class="field" id="finder-q" placeholder="Aller à : page, projet, réglage…" autocomplete="off" aria-label="Rechercher">
+      <div class="finder-list" id="finder-list"></div>
+    </dialog>
   </div>
 
   <script>
@@ -480,8 +552,10 @@
       const svg = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
       const isoDay = date => date.toISOString().slice(0, 10);
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
-      let me = { owner: true };
-      const canShop = () => me.owner || me.shop;
+      let me = { owner: true }, lastView = "";
+      const can = section => me.owner || (me.sections || []).includes(section);
+      const canShop = () => me.owner || (me.sections || []).length > 0;
+      const SECTION_LABELS = [["visits", "Visites du site"], ["answers", "Réponses aux pop-ups"], ["sales", "Ventes Gumroad"], ["previews", "Aperçus du site"]];
       let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
       const status = (text, kind = "") => { $("status").textContent = text; $("status").className = "status " + kind; };
@@ -495,8 +569,11 @@
       }
       function showView(hash) {
         let [name, sub = ""] = hash.split("/");
-        if (!VIEWS[name] || (!me.owner && (OWNER_VIEWS.includes(name) || (!me.shop && SHOP_VIEWS.includes(name))))) name = "home";
+        if (name === "overview") name = "home";
+        if (!VIEWS[name] || (!me.owner && (OWNER_VIEWS.includes(name) || (!canShop() && SHOP_VIEWS.includes(name))))) name = "home";
+        if (name === "sources" && !SUBS.sources[sub] && !can("visits")) sub = "answers";
         if (name !== "creation" && name !== "project" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
+        if (!me.owner && ((name === "sources" && !can(sub)) || (name === "sales" && !can("sales")) || (name === "previews" && !can("previews")))) { name = "home"; sub = ""; }
         if (current.name === "creation" && name !== "creation" && draft?.changed) {
           if (!confirm("Quitter sans enregistrer les changements de la création ?")) { history.replaceState(null, "", "#creation/" + draft.key); return; }
           draft = null;
@@ -518,6 +595,8 @@
         const holder = name === "project" ? $("group-projects") : document.querySelector('.nav[data-view="' + (name === "creation" ? "portfolio" : name) + '"]')?.closest(".group-body");
         if (holder?.hidden) { holder.hidden = false; document.querySelector('[aria-controls="' + holder.id + '"]').setAttribute("aria-expanded", "true"); }
         if (name === "home") renderHome();
+        if (!me.owner && code) { const view = [name, sub, name === "project" ? hash.split("/")[2] || "" : ""].filter(Boolean).join("/"); if (view !== lastView) { lastView = view; api("/v1/me?view=" + encodeURIComponent(view)).catch(() => null); } }
+        if (name === "home") $("tab-home").setAttribute("aria-current", "page"); else $("tab-home").removeAttribute("aria-current");
         if (name === "creation") { if (draft?.key === sub) renderDraft(); else openDraft(sub || "new"); }
         if (name === "project") renderProject(sub, hash.split("/")[2] || "");
         if (name === "previews") renderPreviews();
@@ -534,6 +613,17 @@
         me = await response.json();
         store.set(code);
         document.body.classList.toggle("viewer", !me.owner);
+        document.body.classList.toggle("no-shop", !canShop());
+        if (!me.owner) {
+          const hide = (selector, allowed) => { if (!allowed) document.querySelectorAll(selector).forEach(node => { node.style.display = "none"; }); };
+          hide('.nav[data-view="sources"][data-sub="visits"]', can("visits"));
+          hide('.nav[data-view="sources"][data-sub="answers"]', can("answers"));
+          hide('.nav[data-view="sources"]:not([data-sub])', can("visits") || can("answers"));
+          hide('.nav[data-view="sales"]', can("sales"));
+          hide('.nav[data-view="previews"]', can("previews"));
+        }
+        const who = me.owner ? "Jordan" : me.name.charAt(0).toUpperCase() + me.name.slice(1);
+        $("logout").replaceChildren(el("b", { textContent: who }), el("span", { className: "hint", textContent: " · Se déconnecter" }));
         if (!canShop()) { document.querySelector('[aria-controls="group-shop"]').remove(); $("group-shop").remove(); }
         if (!me.owner) {
           const name = me.name.charAt(0).toUpperCase() + me.name.slice(1);
@@ -545,8 +635,9 @@
         if (canShop()) {
           const stats = await api("/v1/source/stats");
           if (stats.ok) renderStats(await stats.json());
-          await Promise.all([loadConfig(), loadProducts()]);
+          await Promise.all([loadConfig(), can("sales") ? loadProducts() : null]);
           setupPins();
+          rememberVisit();
         }
         await Promise.all([loadPortfolio(), loadProjects()]);
         showView(location.hash.slice(1));
@@ -789,7 +880,7 @@
           if (card.dataset.pin) return;
           const panel = card.closest("[data-panel]");
           card.dataset.pin = panel.dataset.panel + "-" + [...panel.querySelectorAll(panel.dataset.panel === "overview" ? "#overview-source .card" : ".card")].indexOf(card);
-          const button = el("button", { className: "pin", type: "button", title: "Épingler à la vue d'ensemble" });
+          const button = el("button", { className: "pin", type: "button", title: "Épingler à l'accueil" });
           button.innerHTML = PIN_ICON;
           button.addEventListener("click", () => togglePin(card.dataset.pin));
           card.append(button);
@@ -806,11 +897,11 @@
         document.querySelectorAll(".card[data-pin] > .pin").forEach(button => {
           const on = list.includes(button.parentElement.dataset.pin);
           button.setAttribute("aria-pressed", String(on));
-          button.title = on ? "Désépingler" : "Épingler à la vue d'ensemble";
+          button.title = on ? "Désépingler" : "Épingler à l'accueil";
         });
         const source = id => document.querySelector('#overview-source .card[data-pin="' + id + '"], [data-panel="sources"] .card[data-pin="' + id + '"], [data-panel="sales"] .card[data-pin="' + id + '"]');
         const label = card => (card.querySelector("h3") || card.querySelector(".mono"))?.textContent.trim() || card.dataset.pin;
-        const where = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes" };
+        const where = { overview: "Accueil", sources: "Sources", sales: "Ventes" };
         $("pin-library").replaceChildren(...[...document.querySelectorAll("#overview-source .card[data-pin], [data-panel=\"sources\"] .card[data-pin], [data-panel=\"sales\"] .card[data-pin]")]
           .filter(card => !list.includes(card.dataset.pin))
           .map(card => { const add = el("button", { className: "button ghost", type: "button", textContent: "+ " + label(card) + " · " + where[card.dataset.pin.split("-")[0]] }); add.addEventListener("click", () => togglePin(card.dataset.pin)); return add; }));
@@ -838,6 +929,12 @@
       for (const type of ["pointerdown", "keydown", "wheel", "touchstart", "scroll"]) window.addEventListener(type, () => { lastActivity = Date.now(); }, { passive: true });
       const checkIdle = () => { if (code && Date.now() - lastActivity > IDLE_LIMIT) { store.set(null); code = ""; location.hash = ""; location.reload(); } };
       setInterval(checkIdle, 30000);
+      // Accounts check in each minute while their dashboard is open; the owner's access page updates the dots.
+      setInterval(() => {
+        if (!code || document.hidden) return;
+        if (!me.owner) api("/v1/me").catch(() => null);
+        else if (current.name === "access") refreshSeen();
+      }, 60000);
       document.addEventListener("visibilitychange", checkIdle);
 
       async function loadConfig() {
@@ -867,10 +964,25 @@
         renderSales();
       }
 
-      let lastStats = null;
+      let lastStats = null, sinceLast = null;
+      // Compares with the totals seen at the last sign-in on this browser, then keeps today's.
+      function rememberVisit() {
+        const now = { at: Date.now(), visits: lastStats?.visits?.totals?.visits || 0, answers: lastStats?.total || 0, sales: products.reduce((sum, product) => sum + product.sales, 0) };
+        try {
+          const before = JSON.parse(localStorage.getItem("jz-admin-last") || "null");
+          if (before?.at) sinceLast = { at: before.at, visits: now.visits - before.visits, answers: now.answers - before.answers, sales: now.sales - before.sales };
+          localStorage.setItem("jz-admin-last", JSON.stringify(now));
+        } catch { sinceLast = null; }
+      }
       // Home: what changed lately, each card opening the page that has the detail.
       function renderHome() {
         $("hello-date").textContent = new Date().toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" });
+        if (sinceLast) {
+          const plus = (n, one, many) => (n > 0 ? "+" : "") + n + " " + (Math.abs(n) > 1 ? many : one);
+          $("hello-since").replaceChildren("Depuis ta dernière visite (" + new Date(sinceLast.at).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + ") : ",
+            el("b", { textContent: plus(sinceLast.visits, "visite", "visites") }), " · ", el("b", { textContent: plus(sinceLast.answers, "réponse", "réponses") }), " · ", el("b", { textContent: plus(sinceLast.sales, "vente", "ventes") }));
+          $("hello-since").hidden = false;
+        }
         const weekStart = isoDay(new Date(Date.now() - 6 * 86400000));
         const lastWeek = byDay => Object.entries(byDay || {}).filter(([day]) => day >= weekStart).reduce((sum, [, value]) => sum + (typeof value === "number" ? value : value.visits || 0), 0);
         const pages = projects.reduce((sum, project) => sum + project.pages.length, 0);
@@ -880,7 +992,7 @@
           [products.reduce((sum, product) => sum + product.sales, 0), "ventes Gumroad au total", "#sales"],
           [projects.length, (projects.length > 1 ? "projets en cours" : "projet en cours") + " · " + pages + " page" + (pages > 1 ? "s" : ""), "#project/" + (projects[0]?.id || "")],
         ];
-        if (!canShop()) cards.splice(0, 3);
+        for (const [index, section] of [[2, "sales"], [1, "answers"], [0, "visits"]]) if (!can(section)) cards.splice(index, 1);
         const alerts = [];
         if (config?.maintenance?.enabled) alerts.push(["Maintenance activée", "Le site est caché derrière un message", "#settings/maintenance", "alert"]);
         if (config?.banner?.enabled) alerts.push(["Bandeau en ligne", config.banner.text.fr || config.banner.text.en, "#settings/banner", "live"]);
@@ -900,14 +1012,27 @@
         const bars = list => { const max = Math.max(1, ...list.map(([, n]) => n)); return list.map(([key, n]) => {
           const fill = el("span", { className: "bar-fill" }); fill.style.width = (n * 100 / max) + "%";
           return el("div", { className: "bar", title: SOURCE_LABELS[key] + " : " + n + (data.total ? " (" + Math.round(n * 100 / data.total) + " %)" : "") }, [el("span", { textContent: SOURCE_LABELS[key] }), el("span", { className: "bar-track" }, [fill]), el("span", { className: "bar-value", textContent: n })]); }); };
-        $("sources").replaceChildren(...bars(sources));
         $("o-sources").replaceChildren(...bars(sources.slice(0, 4)));
-        drawDays("days", data.byDay, "réponse(s)");
         renderVisits(data.visits);
+        renderAnswers();
+      }
+      // Sources › popup answers: all, only the shop popup, or only the Stickyverse one (older answers count as Stickyverse).
+      let answerSite = "all";
+      function renderAnswers() {
+        const data = answerSite === "all" ? lastStats : lastStats?.sites?.[answerSite];
+        document.querySelectorAll(".answer-site [data-site]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.site === answerSite)));
+        if (!data) { $("sources").replaceChildren(el("p", { className: "empty", textContent: "Pas encore de réponses séparées par site." })); return; }
+        const sources = Object.entries(data.bySource).sort((a, b) => b[1] - a[1]);
+        const max = Math.max(1, ...sources.map(([, n]) => n));
+        $("sources").replaceChildren(...sources.map(([key, n]) => {
+          const fill = el("span", { className: "bar-fill" }); fill.style.width = (n * 100 / max) + "%";
+          return el("div", { className: "bar", title: SOURCE_LABELS[key] + " : " + n + (data.total ? " (" + Math.round(n * 100 / data.total) + " %)" : "") }, [el("span", { textContent: SOURCE_LABELS[key] }), el("span", { className: "bar-track" }, [fill]), el("span", { className: "bar-value", textContent: n })]); }));
+        drawDays("days", data.byDay, "réponse(s)");
         $("others").replaceChildren(data.others.length
           ? el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { textContent: "Date" }), el("th", { textContent: "Texte" })])]), el("tbody", {}, data.others.map(item => el("tr", {}, [el("td", { textContent: item.day }), el("td", { textContent: item.text })])))])
           : el("p", { className: "empty", textContent: "Aucune réponse « Autre » avec un texte pour le moment." }));
       }
+      document.querySelectorAll(".answer-site [data-site]").forEach(button => button.addEventListener("click", () => { answerSite = button.dataset.site; renderAnswers(); }));
 
       const VISIT_LABELS = { direct: "Accès direct", search: "Moteurs de recherche", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", facebook: "Facebook", linkedin: "LinkedIn", gumroad: "Gumroad", site: "Tes propres pages", other: "Autres sites" };
       function renderVisits(visits) {
@@ -1071,24 +1196,102 @@
         $("doc-edit").hidden = !page || !page.html.includes('<meta name="jz-kind" content="note">');
         if (adding && !$("doc-note").dataset.edit) $("doc-note-title").textContent = "Note";
         if (!page) $("doc-frame").dataset.page = "";
-        if (page && $("doc-frame").dataset.page !== project.id + "/" + page.id) { $("doc-frame").srcdoc = page.html; $("doc-frame").dataset.page = project.id + "/" + page.id; }
+        $("doc-comments").hidden = !page;
+        if (page && $("doc-frame").dataset.page !== project.id + "/" + page.id) { $("doc-frame").srcdoc = page.html; $("doc-frame").dataset.page = project.id + "/" + page.id; loadComments(project.id, page.id); }
         document.querySelectorAll("#group-projects .nav").forEach(link => {
           if (link.dataset.project) link.classList.toggle("open", link.dataset.project === project.id);
           if (link.dataset.page && page && link.dataset.page === project.id + "/" + page.id) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
         });
         document.querySelectorAll("#group-projects .subnav").forEach(box => box.classList.toggle("open", box.previousElementSibling.dataset.project === project.id));
       }
-      function rightsBox(user = { shop: false, projects: [] }) {
+      function rightsBox(user = { sections: [], projects: [] }) {
+        const sections = user.sections || [];
         const check = (label, value, checked) => el("label", { className: "check" }, [el("input", { type: "checkbox", value, checked }), el("span", { textContent: label })]);
+        // The group box ticks or clears its whole list; it is half-ticked when only part of the list is.
+        const group = (title, value, children) => {
+          const head = check(title, value, false);
+          const list = el("div", { className: "rights-children" }, children);
+          const box = head.querySelector("input"), items = () => [...list.querySelectorAll("input")];
+          const sync = () => { const on = items().filter(input => input.checked).length; box.checked = on > 0 && on === items().length; box.indeterminate = on > 0 && on < items().length; };
+          box.addEventListener("change", () => { items().forEach(input => { input.checked = box.checked; }); box.indeterminate = false; });
+          list.addEventListener("change", sync);
+          sync();
+          return el("div", { className: "rights-group" }, [head, list]);
+        };
         return el("div", { className: "rights" }, [
-          check("Boutique : statistiques, ventes, aperçus", "@shop", user.shop),
-          check("Tous les projets, aussi les futurs", "*", user.projects.includes("*")),
-          ...projects.map(project => check("Projet · " + project.name, project.id, user.projects.includes(project.id))),
+          group("Boutique : tout", "@shop", SECTION_LABELS.map(([section, label]) => check(label, "@" + section, sections.includes(section)))),
+          group("Projets : tous, aussi les futurs", "*", projects.map(project => check(project.name, project.id, user.projects.includes("*") || user.projects.includes(project.id)))),
         ]);
       }
-      const readRights = box => { const values = [...box.querySelectorAll("input:checked")].map(input => input.value); return { shop: values.includes("@shop"), projects: values.filter(value => value !== "@shop") }; };
+      const readRights = box => {
+        const values = [...box.querySelectorAll("input:checked")].map(input => input.value);
+        return { sections: values.filter(value => value.startsWith("@") && value !== "@shop").map(value => value.slice(1)), projects: values.includes("*") ? ["*"] : values.filter(value => !value.startsWith("@") && value !== "*") };
+      };
       const ACCESS_ERRORS = { 400: "Nom invalide : 2 à 30 lettres, chiffres ou tirets, et pas « jordan ».", 401: "Code expiré : reconnecte-toi.", 409: "Maximum 20 accès." };
+      // "En ligne" when the account did something in the last 3 minutes (its dashboard checks in every minute).
+      function seenLine(user) {
+        const line = el("span", { className: "seen" });
+        line.dataset.seen = user.name;
+        const at = user.seen ? new Date(user.seen) : null;
+        const on = at && Date.now() - at < 3 * 60000;
+        line.classList.toggle("on", Boolean(on));
+        line.textContent = on ? "En ligne" : at ? "Vu le " + at.toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "Jamais connecté";
+        return line;
+      }
+      async function refreshSeen() {
+        const response = await api("/v1/users").catch(() => null);
+        if (response?.ok) for (const user of (await response.json()).users) document.querySelector('[data-seen="' + user.name + '"]')?.replaceWith(seenLine(user));
+      }
+      const viewLabel = view => {
+        const [name, sub, pageId] = view.split("/");
+        if (name !== "project") return SUBS[name]?.[sub] || VIEWS[name] || view;
+        const project = projects.find(entry => entry.id === sub);
+        return (project?.name || sub) + (pageId ? " › " + (project?.pages.find(page => page.id === pageId)?.title || pageId) : "");
+      };
+      async function renderActivity() {
+        const response = await api("/v1/activity").catch(() => null);
+        const log = response?.ok ? (await response.json()).activity : [];
+        $("activity").replaceChildren(...(log.length ? log.slice(0, 60).map(entry => el("tr", {}, [el("td", { textContent: new Date(entry.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }), el("td", {}, [el("b", { textContent: entry.name })]), el("td", { textContent: viewLabel(entry.view) })]))
+          : [el("tr", {}, [el("td", { className: "empty", textContent: "Rien pour le moment." })])]));
+      }
+      async function renderOtp() {
+        const response = await api("/v1/totp").catch(() => null);
+        if (!response?.ok) { $("otp-card").replaceChildren(el("h3", { textContent: "Double authentification" }), el("p", { className: "empty", textContent: "État indisponible." })); return; }
+        const { enabled } = await response.json();
+        const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+        const codeField = () => el("input", { className: "field", inputMode: "numeric", maxLength: 6, placeholder: "123456", autocomplete: "one-time-code", style: "max-width: 160px" });
+        const send = async (body, done) => {
+          const result = await api("/v1/totp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+          const data = await result.json().catch(() => ({}));
+          if (!result.ok) { status(data.error === "bad_otp" ? "Code de l'application incorrect." : "Échec.", "bad"); return; }
+          done(data);
+        };
+        if (enabled) {
+          const field = codeField();
+          $("otp-card").replaceChildren(el("h3", { textContent: "Double authentification : activée" }), el("p", { className: "hint", textContent: "Ton compte demande le code de ton application à chaque connexion." }),
+            el("div", { className: "lib-actions" }, [field, button("Désactiver", () => { if (confirm("Désactiver la double authentification ?")) send({ action: "disable", otp: field.value.trim() }, () => { status("Double authentification désactivée.", "ok"); renderOtp(); }); }, true)]));
+          return;
+        }
+        $("otp-card").replaceChildren(el("h3", { textContent: "Double authentification : désactivée" }),
+          el("p", { className: "hint", textContent: "En plus de ton code, l'admin demandera un code à 6 chiffres de ton téléphone (Google Authenticator, Microsoft Authenticator, 1Password…)." }),
+          el("div", { className: "lib-actions" }, [button("Activer", () => send({ action: "setup" }, data => {
+            const field = codeField();
+            $("otp-card").replaceChildren(el("h3", { textContent: "Activer la double authentification" }),
+              el("p", { className: "hint", textContent: "1. Dans ton application, ajoute un compte avec « Saisir une clé » et recopie cette clé (ou, sur ton téléphone, touche le lien)." }),
+              el("p", { className: "otp-key", textContent: data.secret.match(/.{1,4}/g).join(" ") }),
+              el("p", {}, [el("a", { href: data.uri, textContent: "Ouvrir dans l'application" })]),
+              el("p", { className: "hint", textContent: "2. Entre le code à 6 chiffres affiché par l'application, puis Confirmer. Garde aussi la clé dans un endroit sûr : elle sert si tu changes de téléphone." }),
+              el("div", { className: "lib-actions" }, [field, button("Confirmer", () => send({ action: "enable", otp: field.value.trim() }, result => {
+                if (result.token) { code = result.token; store.set(code); }
+                status("Double authentification activée.", "ok");
+                renderOtp();
+              })), button("Annuler", renderOtp, true)]));
+            field.focus();
+          }))]));
+      }
       async function renderAccess() {
+        renderActivity();
+        renderOtp();
         $("access-rights").replaceChildren(rightsBox());
         const response = await api("/v1/users").catch(() => null);
         if (!response?.ok) { $("access-list").replaceChildren(el("p", { className: "empty", textContent: "Impossible de charger les accès." })); return; }
@@ -1096,7 +1299,7 @@
         $("access-list").replaceChildren(...(users.length ? users.map(user => {
           const rights = rightsBox(user);
           const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
-          return el("div", { className: "card" }, [el("h3", { textContent: user.name }), el("p", { className: "hint", textContent: "Créé le " + user.created + " · lecture seule" }), rights, el("div", { className: "lib-actions" }, [
+          return el("div", { className: "card" }, [el("h3", { textContent: user.name }), seenLine(user), el("p", { className: "hint", textContent: "Créé le " + user.created + " · lecture seule" }), rights, el("div", { className: "lib-actions" }, [
             button("Enregistrer les droits", async () => {
               const saved = await api("/v1/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: user.name, ...readRights(rights) }) });
               status(saved.ok ? "Droits de " + user.name + " enregistrés." : ACCESS_ERRORS[saved.status] || "Échec de l'enregistrement.", saved.ok ? "ok" : "bad");
@@ -1125,6 +1328,38 @@
         $("access-code").hidden = false;
         $("access-new").reset();
         renderAccess();
+      });
+      async function loadComments(projectId, pageId) {
+        $("comment-list").replaceChildren();
+        const response = await api("/v1/comments?project=" + projectId).catch(() => null);
+        if (response?.ok) showComments((await response.json()).comments, projectId, pageId);
+      }
+      function showComments(all, projectId, pageId) {
+        if ($("doc-frame").dataset.page !== projectId + "/" + pageId) return;
+        const list = all.filter(comment => comment.page === pageId);
+        $("comment-list").replaceChildren(...(list.length ? list.map(comment => {
+          const who = el("div", { className: "who" }, [el("span", {}, [el("b", { textContent: comment.author === "jordan" ? "Jordan" : comment.author }), " · " + new Date(comment.at).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })])]);
+          if (me.owner) {
+            const remove = el("button", { type: "button", textContent: "Supprimer" });
+            remove.addEventListener("click", async () => {
+              if (!confirm("Supprimer ce commentaire ?")) return;
+              const response = await api("/v1/comments?project=" + projectId + "&id=" + encodeURIComponent(comment.id), { method: "DELETE" });
+              if (response.ok) showComments((await response.json()).comments, projectId, pageId);
+            });
+            who.append(remove);
+          }
+          return el("div", { className: "comment" }, [who, el("p", { textContent: comment.text })]);
+        }) : [el("p", { className: "empty", textContent: "Pas encore de commentaire sur cette page." })]));
+      }
+      $("comment-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const [projectId, pageId] = ($("doc-frame").dataset.page || "").split("/");
+        const text = $("comment-form").elements.text.value.trim();
+        if (!projectId || !pageId || !text) return;
+        const response = await api("/v1/comments?project=" + projectId, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page: pageId, text }) });
+        if (!response.ok) { status(response.status === 401 ? "Code expiré : reconnecte-toi." : "Commentaire non envoyé.", "bad"); return; }
+        $("comment-form").reset();
+        showComments((await response.json()).comments, projectId, pageId);
       });
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
       const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
@@ -1322,7 +1557,7 @@
         if (canShop()) {
           const response = await api("/v1/source/stats");
           if (response.ok) renderStats(await response.json());
-          await Promise.all([loadConfig(), loadProducts()]);
+          await Promise.all([loadConfig(), can("sales") ? loadProducts() : null]);
           renderPinned();
         }
         await Promise.all([loadPortfolio(), loadProjects()]);
@@ -1351,18 +1586,66 @@
           return link;
         }));
       }
+      // Search: every menu entry the account can open, matched word by word without accents.
+      function finderItems() {
+        return [...document.querySelectorAll("#side a.nav[href]")].filter(link => me.owner || !link.closest("[data-owner]")).map(link => {
+          const holder = link.closest(".subnav")?.previousElementSibling;
+          return { label: link.textContent.trim(), where: holder ? holder.textContent.trim() : link.closest(".group-body")?.previousElementSibling?.textContent.trim() || "", href: link.getAttribute("href") };
+        });
+      }
+      function renderFinder() {
+        const words = slugify($("finder-q").value, "").split("-").filter(Boolean);
+        const found = finderItems().filter(item => words.every(word => slugify(item.label + " " + item.where, "").includes(word))).slice(0, 12);
+        $("finder-list").replaceChildren(...found.map((item, index) => {
+          const button = el("button", { type: "button", className: index === 0 ? "first" : "" }, [item.label, el("span", { textContent: item.where })]);
+          button.addEventListener("click", () => { $("finder").close(); location.hash = item.href; });
+          return button;
+        }));
+        if (!found.length) $("finder-list").append(el("p", { className: "empty", style: "padding: 12px 16px", textContent: "Rien trouvé." }));
+      }
+      const openFinder = () => { setMenu(false); $("finder-q").value = ""; renderFinder(); $("finder").showModal(); $("finder-q").focus(); };
+      $("finder-q").addEventListener("input", renderFinder);
+      $("finder-q").addEventListener("keydown", event => { if (event.key === "Enter") $("finder-list").querySelector("button")?.click(); if (event.key === "ArrowDown") { event.preventDefault(); $("finder-list").querySelector("button")?.focus(); } });
+      $("finder").addEventListener("click", event => { if (event.target === $("finder")) $("finder").close(); });
+      $("finder-open").addEventListener("click", openFinder);
+      $("tab-search").addEventListener("click", openFinder);
+      document.addEventListener("keydown", event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k" && code) { event.preventDefault(); openFinder(); } });
+      // Theme: automatic (follows the device), light or dark.
+      const THEMES = { auto: "automatique", light: "clair", dark: "sombre" };
+      const applyTheme = theme => { if (theme === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme; $("theme").textContent = "Thème : " + THEMES[theme]; };
+      let theme = "auto";
+      try { theme = THEMES[localStorage.getItem("jz-admin-theme")] ? localStorage.getItem("jz-admin-theme") : "auto"; } catch { theme = "auto"; }
+      applyTheme(theme);
+      $("theme").addEventListener("click", () => { theme = { auto: "light", light: "dark", dark: "auto" }[theme]; applyTheme(theme); try { localStorage.setItem("jz-admin-theme", theme); } catch { /* storage blocked */ } });
       // Phone menu: a drawer that closes after each choice, on Escape, or on a tap beside it.
-      const setMenu = open => { $("side").classList.toggle("open", open); $("menu-toggle").setAttribute("aria-expanded", String(open)); };
+      const setMenu = open => { $("side").classList.toggle("open", open); $("menu-toggle").setAttribute("aria-expanded", String(open)); $("tab-menu").setAttribute("aria-expanded", String(open)); };
+      $("tab-menu").addEventListener("click", () => setMenu(!$("side").classList.contains("open")));
+      $("tab-projects").addEventListener("click", () => {
+        $("group-projects").hidden = false;
+        document.querySelector('[aria-controls="group-projects"]').setAttribute("aria-expanded", "true");
+        setMenu(true);
+        $("group-projects").scrollIntoView({ block: "nearest" });
+      });
       $("menu-toggle").addEventListener("click", () => setMenu(!$("side").classList.contains("open")));
       $("side").addEventListener("click", event => { if (event.target.closest("a[href]") && !event.defaultPrevented) setMenu(false); });
-      document.addEventListener("click", event => { if ($("side").classList.contains("open") && !event.target.closest("#side, #menu-toggle")) setMenu(false); });
+      document.addEventListener("click", event => { if ($("side").classList.contains("open") && !event.target.closest("#side, #menu-toggle, .tabbar")) setMenu(false); });
       document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
       window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
       window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
-      $("login").addEventListener("submit", event => {
+      // Owner: the code (and the app code once it is on) is exchanged for a 12-hour session; accounts sign in directly.
+      $("login").addEventListener("submit", async event => {
         event.preventDefault();
         const user = $("user").value.trim().toLowerCase(), secret = $("code").value.trim();
-        login(user === "jordan" ? secret : "u:" + user + ":" + secret);
+        if (user !== "jordan") { login("u:" + user + ":" + secret); return; }
+        $("login-error").textContent = "";
+        let response;
+        try { response = await fetch(API + "/v1/login", { method: "POST", cache: "no-store", body: JSON.stringify({ code: secret, otp: $("otp").value.trim() }) }); } catch { $("login-error").textContent = "Le serveur ne répond pas."; return; }
+        const result = await response.json().catch(() => ({}));
+        if (result.error === "otp_required") { $("otp-row").hidden = false; $("otp").focus(); $("login-error").textContent = "Entre le code à 6 chiffres de ton application."; return; }
+        if (result.error === "bad_otp") { $("otp").value = ""; $("otp").focus(); $("login-error").textContent = "Code de l'application incorrect ou expiré."; return; }
+        if (response.status === 429) { $("login-error").textContent = "Trop d'essais. Attendez une minute."; return; }
+        if (!response.ok || !result.token) { $("login-error").textContent = response.status === 401 ? "Code incorrect." : "Erreur du serveur (" + response.status + ")."; return; }
+        login(result.token);
       });
       const saved = store.get();
       if (saved) login(saved);
