@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Vi1owpKshI9Vc07AtSVhPqPIujVP8vxUK61LltSkG5A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3i6KfMsmdTeNpfMfJpMsJMUvTmZlRQ0QpO47VJxf9f4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -77,6 +77,14 @@
     @media (prefers-reduced-motion: reduce) { .hello-title .w > span, .hello-bar, .news { animation: none; transform: none; opacity: 1; } }
     .brand { text-decoration: none; color: inherit; }
     .mbar { display: none; }
+    body.viewer [data-owner] { display: none !important; }
+    .access-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+    .access-grid .card { display: grid; gap: 10px; align-content: start; }
+    .rights { display: grid; gap: 8px; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+    .check input { width: 18px; height: 18px; accent-color: var(--ink); }
+    .access-code { border-color: var(--ink); }
+    .access-code code { font-size: 20px; font-weight: 700; letter-spacing: .06em; word-break: break-all; }
     .doc-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
     .doc-add .card { display: grid; gap: 10px; align-content: start; }
     .main { min-width: 0; padding: 0 32px 60px; }
@@ -250,6 +258,7 @@
     <form id="login">
       <span class="mono">JORDY ZERO · privé</span>
       <h1>Tableau de bord</h1>
+      <label class="label" for="user">Nom d'utilisateur<input class="field" id="user" autocomplete="username" required maxlength="30" autocapitalize="none" spellcheck="false"></label>
       <label class="label" for="code">Code d'accès<input class="field" id="code" type="password" autocomplete="current-password" required minlength="8"></label>
       <button class="button" type="submit">Ouvrir</button>
       <p class="error" id="login-error" role="alert"></p>
@@ -264,14 +273,18 @@
       <a class="nav" href="#overview" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>Vue d'ensemble</a>
       <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
       <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
-      <a class="nav" href="#settings" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
-      <a class="nav" href="#texts" data-view="texts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
-      <a class="nav" href="#portfolio" data-view="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Portfolio</a>
+      <a class="nav" href="#settings" data-view="settings" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
+      <a class="nav" href="#texts" data-view="texts" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
+      <a class="nav" href="#portfolio" data-view="portfolio" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Portfolio</a>
       <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
-      <a class="nav" href="#tools" data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
+      <a class="nav" href="#tools" data-view="tools" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
       </div>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-projects">Projets<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-projects" hidden></div>
+      <button class="group" type="button" aria-expanded="false" aria-controls="group-access" data-owner>Accès<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-access" data-owner hidden>
+      <a class="nav" href="#access" data-view="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11l2 2 4-4"/></svg>Qui voit l'admin</a>
+      </div>
       <div class="side-foot"><button class="nav" id="logout" type="button">Se déconnecter</button></div>
     </aside>
 
@@ -282,7 +295,7 @@
         <div class="save-zone">
           <span class="status" id="status" role="status"></span>
           <button class="button ghost" id="refresh" type="button">Actualiser</button>
-          <button class="button" id="save" type="button" disabled>Enregistrer</button>
+          <button class="button" id="save" type="button" disabled data-owner>Enregistrer</button>
         </div>
       </div>
 
@@ -395,11 +408,11 @@
         <div class="doc-bar">
           <span class="mono" id="doc-project"></span>
           <span class="spacer"></span>
-          <a class="button" id="doc-add-link" href="#">+ Ajouter</a>
-          <button class="button ghost" type="button" id="doc-edit">Modifier la note</button>
+          <a class="button" id="doc-add-link" href="#" data-owner>+ Ajouter</a>
+          <button class="button ghost" type="button" id="doc-edit" data-owner>Modifier la note</button>
           <button class="button ghost" type="button" id="doc-print">Imprimer</button>
-          <button class="button ghost" type="button" id="doc-delete">Supprimer la page</button>
-          <button class="button ghost" type="button" id="doc-rename">Renommer le projet</button>
+          <button class="button ghost" type="button" id="doc-delete" data-owner>Supprimer la page</button>
+          <button class="button ghost" type="button" id="doc-rename" data-owner>Renommer le projet</button>
         </div>
         <iframe class="doc" id="doc-frame" title="Page du projet" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
         <div class="doc-add" id="doc-add" hidden>
@@ -407,6 +420,15 @@
           <form class="card form" id="doc-note" autocomplete="off"><h3 id="doc-note-title">Note</h3><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Texte<textarea class="field" name="text" rows="9" required></textarea></label><button class="button" type="submit">Enregistrer la note</button></form>
           <form class="card form" id="doc-link" autocomplete="off"><h3>Lien</h3><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Adresse<input class="field" name="url" type="url" placeholder="https://" required></label><label class="label">Pourquoi ce lien (facultatif)<textarea class="field" name="text" rows="3"></textarea></label><button class="button" type="submit">Ajouter le lien</button></form>
         </div>
+      </section>
+
+      <section data-panel="access" hidden>
+        <p class="hint">Les personnes ajoutées ici voient l'admin sans rien pouvoir modifier. Toi seul crées, changes ou supprimes un accès.</p>
+        <div class="access-grid">
+          <form class="card form" id="access-new" autocomplete="off"><h3>Nouvel accès</h3><label class="label">Nom d'utilisateur<input class="field" name="name" maxlength="30" pattern="[A-Za-z0-9\-]{2,30}" required placeholder="oncle" autocapitalize="none"></label><p class="hint">Lettres, chiffres et tirets. Ce qu'il peut voir :</p><div id="access-rights"></div><button class="button" type="submit">Créer l'accès</button></form>
+          <div class="card access-code" id="access-code" role="status" hidden></div>
+        </div>
+        <div class="access-grid" id="access-list"></div>
       </section>
 
       <section data-panel="previews" hidden>
@@ -441,7 +463,9 @@
         texts: { hero: "Accueil · Hero", about: "Accueil · À propos" },
         portfolio: { added: "Ajoutées ici", built: "Créations du site" },
       };
-      const VIEWS = { home: "Accueil", overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils" };
+      const VIEWS = { home: "Accueil", overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils", access: "Qui voit l'admin" };
+      // Read-only accounts never open these; without shop rights they only see their projects.
+      const OWNER_VIEWS = ["settings", "texts", "portfolio", "creation", "tools", "access"], SHOP_VIEWS = ["overview", "sources", "sales", "previews"];
       const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":{"fr":"Stickyverse","nl":"Stickyverse","en":"Stickyverse"},"category":{"fr":"Application / UI","nl":"App / UI","en":"App / UI"},"description":{"fr":"Stickyverse transforme ton bureau Windows ou macOS en un mur de Post-it. Notes, tâches, rappels et projets restent sous les yeux pendant que tu travailles. J'en ai fait le design, l'interface et le développement.","nl":"Stickyverse verandert je Windows- of macOS-bureaublad in een muur vol sticky notes. Notities, taken, herinneringen en projecten blijven in zicht terwijl je werkt. Het design, de interface en de ontwikkeling heb ik zelf gedaan.","en":"Stickyverse turns your Windows or macOS desktop into a wall of sticky notes. Notes, tasks, reminders and projects stay in sight while you work. I did the design, the interface and the development."},"cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/stickyverse/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/stickyverse/video-01.webp"},{"type":"row","urls":[],"text":"Télécharger Stickyver e gratuitement · Me  autre  création"}]},{"slug":"starry-tako","title":{"fr":"Starry Tako","nl":"Starry Tako","en":"Starry Tako"},"category":{"fr":"Packaging / mascotte / web","nl":"Packaging / mascotte / web","en":"Packaging / mascot / web"},"description":{"fr":"Starry Tako est mon concept d'emballage de biscuits coloré pour OOGBITES. J'ai créé la mascotte, le packaging et le site web, pour des enfants fascinés par l'espace et la technologie.","nl":"Starry Tako is mijn kleurrijke verpakkingsconcept voor koekjes van OOGBITES. Ik ontwierp de mascotte, de verpakking en de website voor kinderen die gefascineerd zijn door de ruimte en technologie.","en":"Starry Tako is my colourful cookie packaging concept for OOGBITES, where I designed the mascot, packaging and the website for kids who are fascinated by space and technology."},"cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/07.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/08.webp"},{"type":"video"}]},{"slug":"imers","title":{"fr":"IMERS","nl":"IMERS","en":"IMERS"},"category":{"fr":"Branding / motion / web","nl":"Branding / motion / web","en":"Branding / motion / web"},"description":{"fr":"IMERS est un projet de branding fictif pour le musée MSK de Gand, qui fait découvrir l'art classique aux jeunes créatifs de façon contemporaine. Le but : une marque créative et immersive, inspirée des peintures médiévales du musée, qui prend vie dans des affiches, des animations et un site web.","nl":"IMERS is een fictief brandingproject voor het MSK Gent dat jonge creatievelingen op een eigentijdse manier kennis laat maken met klassieke kunst. Het doel: een creatief, meeslepend merk, geïnspireerd op de middeleeuwse schilderijen van het museum, dat tot leven komt in affiches, animaties en webdesign.","en":"IMERS is a fictional branding project for MSK Ghent museum that introduces young creatives to classical art in a contemporary way. The goal is to create a creative, immersive brand inspired by the museum's medieval paintings, brought to life through posters, animations and web design."},"cover":"https://portfolio.jordyzero.com/media/imers/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/06.webp"},{"type":"video"},{"type":"video"}]},{"slug":"para-ti","title":{"fr":"Para Ti","nl":"Para Ti","en":"Para Ti"},"category":{"fr":"Identité visuelle","nl":"Visuele identiteit","en":"Visual identity"},"description":{"fr":"Para Ti est une petite épicerie de quartier automatisée où l'on achète des produits frais et locaux. Pour donner un coup d'éclat à la marque, j'ai créé une toute nouvelle identité visuelle : logo, palette de couleurs, carte de visite, typographie et visuels pour les réseaux sociaux, en gardant l'ambiance chaleureuse et conviviale de leurs magasins.","nl":"Para Ti is een kleine geautomatiseerde buurtwinkel waar je verse, lokale producten koopt. Om het merk een glow-up te geven, ontwierp ik een volledig nieuwe visuele identiteit: logo, kleurenpalet, visitekaartje, typografie en socialemedia-visuals, die de warme buurtsfeer rond hun winkels blijft uitstralen.","en":"Para Ti is a small automated neighbourhood store where you can buy fresh, local food. To give their brand a glow up, I created a completely new visual identity, from logo, colour palette, business card and typography to social media assets, that still reflects the warm community atmosphere around their shops."},"cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/07.webp"},{"type":"video"}]},{"slug":"portfolio-2026","title":{"fr":"Portfolio 2026","nl":"Portfolio 2026","en":"Portfolio 2026"},"category":{"fr":"Portfolio / motion","nl":"Portfolio / motion","en":"Portfolio / motion"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp","modules":[{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/01.webp"},{"type":"video"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/02.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/04.webp"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/07.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/08.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/09.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/10.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/11.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/12.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/13.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/14.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"}]},{"slug":"alisa-liu-edit","title":{"fr":"Alisa Liu edit","nl":"Alisa Liu edit","en":"Alisa Liu edit"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/video-01.webp"}]},{"slug":"new-jeans","title":{"fr":"New Jeans","nl":"New Jeans","en":"New Jeans"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/new-jeans/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/new-jeans/video-01.webp"}]},{"slug":"animations","title":{"fr":"Animations","nl":"Animaties","en":"Animations"},"category":{"fr":"Motion design","nl":"Motion design","en":"Motion design"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/animations/cover.webp","modules":[{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-02.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-03.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-04.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-05.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-06.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-07.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-08.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-09.webp","https://portfolio.jordyzero.com/media/animations/video-10.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-11.webp","https://portfolio.jordyzero.com/media/animations/video-12.webp"],"text":""}]},{"slug":"photography","title":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"category":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/photography/cover.webp","modules":[{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/01.webp","https://portfolio.jordyzero.com/media/photography/02.webp","https://portfolio.jordyzero.com/media/photography/03.webp","https://portfolio.jordyzero.com/media/photography/04.webp","https://portfolio.jordyzero.com/media/photography/05.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/06.webp","https://portfolio.jordyzero.com/media/photography/07.webp","https://portfolio.jordyzero.com/media/photography/08.webp","https://portfolio.jordyzero.com/media/photography/09.webp","https://portfolio.jordyzero.com/media/photography/10.webp","https://portfolio.jordyzero.com/media/photography/11.webp","https://portfolio.jordyzero.com/media/photography/12.webp","https://portfolio.jordyzero.com/media/photography/13.webp","https://portfolio.jordyzero.com/media/photography/14.webp","https://portfolio.jordyzero.com/media/photography/15.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/16.webp","https://portfolio.jordyzero.com/media/photography/17.webp","https://portfolio.jordyzero.com/media/photography/18.webp","https://portfolio.jordyzero.com/media/photography/19.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/20.webp","https://portfolio.jordyzero.com/media/photography/21.webp"]},{"type":"row","urls":["https://portfolio.jordyzero.com/media/photography/22.webp","https://portfolio.jordyzero.com/media/photography/23.webp"],"text":""}]},{"slug":"illustrations","title":{"fr":"Illustrations","nl":"Illustraties","en":"Illustrations"},"category":{"fr":"Illustration","nl":"Illustratie","en":"Illustration"},"description":{"fr":"Voici une sélection de mes illustrations préférées, réalisées sur Procreate pendant mon temps libre. J’aime donner un nom à chaque personnage, qu’il soit inspiré d’une photo ou sorti tout droit de mon imagination.","nl":"Hier vind je een selectie van mijn favoriete illustraties, gemaakt in Procreate in mijn vrije tijd. Ik geef elk personage graag een naam, of het nu geïnspireerd is op een foto of helemaal uit mijn verbeelding komt.","en":"Here you can find a selection of my favourite illustrations created in Procreate in my free time. I love giving each character a name, whether they are inspired by a photo or come entirely from my imagination."},"cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/04.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/illustrations/05.webp","https://portfolio.jordyzero.com/media/illustrations/06.webp"],"text":""},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/07.webp"}]},{"slug":"natuurcentrum","title":{"fr":"Natuurcentrum","nl":"Natuurcentrum","en":"Natuurcentrum"},"category":{"fr":"Affiche / identité","nl":"Affiche / identiteit","en":"Poster / identity"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp","modules":[{"type":"row","urls":["https://portfolio.jordyzero.com/media/natuurcentrum/01.webp","https://portfolio.jordyzero.com/media/natuurcentrum/02.webp"],"text":""}]},{"slug":"rewicleaning","title":{"fr":"Rewicleaning","nl":"Rewicleaning","en":"Rewicleaning"},"category":{"fr":"Réseaux sociaux / illustration","nl":"Sociale media / illustratie","en":"Social media / illustration"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/02.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/03.webp","https://portfolio.jordyzero.com/media/rewicleaning/04.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/05.webp","https://portfolio.jordyzero.com/media/rewicleaning/06.webp"],"text":""},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/rewicleaning/video-01.webp"}]}];
       const LOGO_SVG = "\n        \u003cpath d=\"M55.15,96.87c1.51-11.66,5.04-22.22,10.34-31.81l-7,.03-3.31,10.41-1.71-5.17,5.2-15.77-9.86,2.51,1.93.21-4.37,13.28c5.32,5.95,7.18,15.98,8.78,26.32Z\"/>\n        \u003cpolygon points=\"65.93 63.74 58.9 63.74 59.79 61.15 57.95 61.15 59.95 55 68.82 54.98 65.93 63.74\"/>\n        \u003cpath d=\"M96.32,55c-11.34.92-21.35,3.11-28.06,8.5l-1.9,3.26,4.33-13.12h-8.41l3.15-9.39c8.78,6.69,19.33,9.75,30.89,10.75Z\"/>\n        \u003cpath d=\"M54.85,13.13c-1.51,11.66-5.04,22.22-10.34,31.81l7-.03,3.31-10.41,1.71,5.17-5.2,15.77,9.86-2.51-1.93-.21,4.37-13.28c-5.32-5.95-7.18-15.98-8.78-26.32Z\"/>\n        \u003cpolygon points=\"44.07 46.26 51.1 46.26 50.21 48.85 52.05 48.85 50.05 55 41.18 55.02 44.07 46.26\"/>\n        \u003cpath d=\"M13.68,55c11.34-.92,21.35-3.11,28.06-8.5l1.9-3.26-4.33,13.12h8.41l-3.15,9.39c-8.78-6.69-19.33-9.75-30.89-10.75Z\"/>\n      ";
       const IDLE_LIMIT = 30 * 60 * 1000;
@@ -456,6 +480,8 @@
       const svg = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
       const isoDay = date => date.toISOString().slice(0, 10);
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
+      let me = { owner: true };
+      const canShop = () => me.owner || me.shop;
       let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
       const status = (text, kind = "") => { $("status").textContent = text; $("status").className = "status " + kind; };
@@ -469,7 +495,7 @@
       }
       function showView(hash) {
         let [name, sub = ""] = hash.split("/");
-        if (!VIEWS[name]) name = "home";
+        if (!VIEWS[name] || (!me.owner && (OWNER_VIEWS.includes(name) || (!me.shop && SHOP_VIEWS.includes(name))))) name = "home";
         if (name !== "creation" && name !== "project" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
         if (current.name === "creation" && name !== "creation" && draft?.changed) {
           if (!confirm("Quitter sans enregistrer les changements de la création ?")) { history.replaceState(null, "", "#creation/" + draft.key); return; }
@@ -484,7 +510,9 @@
         });
         $("view-title").textContent = SUBS[name]?.[sub] || VIEWS[name];
         applySub();
-        $("save").hidden = name === "creation" || name === "home";
+        $("save").hidden = ["creation", "home", "project", "access"].includes(name);
+        if (name !== "access") $("access-code").hidden = true;
+        if (name === "access") renderAccess();
         $("refresh").hidden = name === "creation";
         $("view-title").style.visibility = name === "home" ? "hidden" : "";
         const holder = name === "project" ? $("group-projects") : document.querySelector('.nav[data-view="' + (name === "creation" ? "portfolio" : name) + '"]')?.closest(".group-body");
@@ -499,16 +527,28 @@
         code = value;
         $("login-error").textContent = "";
         let response;
-        try { response = await api("/v1/source/stats"); } catch { $("login-error").textContent = "Le serveur ne répond pas."; return; }
+        try { response = await api("/v1/me"); } catch { $("login-error").textContent = "Le serveur ne répond pas."; return; }
         if (response.status === 401) { store.set(null); $("login-error").textContent = "Code incorrect."; return; }
         if (response.status === 429) { $("login-error").textContent = "Trop d'essais. Attendez une minute."; return; }
         if (!response.ok) { $("login-error").textContent = "Erreur du serveur (" + response.status + ")."; return; }
+        me = await response.json();
         store.set(code);
+        document.body.classList.toggle("viewer", !me.owner);
+        if (!canShop()) { document.querySelector('[aria-controls="group-shop"]').remove(); $("group-shop").remove(); }
+        if (!me.owner) {
+          const name = me.name.charAt(0).toUpperCase() + me.name.slice(1);
+          document.querySelector(".hello-title").setAttribute("aria-label", "Bonjour " + name + ", quoi de neuf ?");
+          document.querySelector(".hello-title .w:nth-child(2) > span").textContent = name + ",";
+        }
         $("login-screen").hidden = true;
         $("app").hidden = false;
-        renderStats(await response.json());
-        await Promise.all([loadConfig(), loadProducts(), loadPortfolio(), loadProjects()]);
-        setupPins();
+        if (canShop()) {
+          const stats = await api("/v1/source/stats");
+          if (stats.ok) renderStats(await stats.json());
+          await Promise.all([loadConfig(), loadProducts()]);
+          setupPins();
+        }
+        await Promise.all([loadPortfolio(), loadProjects()]);
         showView(location.hash.slice(1));
       }
 
@@ -840,6 +880,7 @@
           [products.reduce((sum, product) => sum + product.sales, 0), "ventes Gumroad au total", "#sales"],
           [projects.length, (projects.length > 1 ? "projets en cours" : "projet en cours") + " · " + pages + " page" + (pages > 1 ? "s" : ""), "#project/" + (projects[0]?.id || "")],
         ];
+        if (!canShop()) cards.splice(0, 3);
         const alerts = [];
         if (config?.maintenance?.enabled) alerts.push(["Maintenance activée", "Le site est caché derrière un message", "#settings/maintenance", "alert"]);
         if (config?.banner?.enabled) alerts.push(["Bandeau en ligne", config.banner.text.fr || config.banner.text.en, "#settings/banner", "live"]);
@@ -979,7 +1020,7 @@
       async function loadProjects() {
         const response = await api("/v1/projects").catch(() => null);
         projects = response?.ok ? (await response.json()).projects : [];
-        if (!projects.length) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
+        if (!projects.length && me.owner) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
         renderProjectsNav();
       }
       async function saveProjects(next, message) {
@@ -1002,7 +1043,7 @@
           const open = current.name === "project" && current.sub === project.id;
           parent.classList.toggle("open", open);
           const pages = project.pages.map(page => { const link = el("a", { className: "nav sub", href: "#project/" + project.id + "/" + page.id, textContent: page.title }); link.dataset.page = project.id + "/" + page.id; return link; });
-          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, [...pages, el("a", { className: "nav sub add", href: "#project/" + project.id + "/add", textContent: "+ Ajouter" })])];
+          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, [...pages, ...(me.owner ? [el("a", { className: "nav sub add", href: "#project/" + project.id + "/add", textContent: "+ Ajouter" })] : [])])];
         });
         const add = el("button", { className: "nav add", type: "button", textContent: "+ Nouveau projet" });
         add.addEventListener("click", async () => {
@@ -1012,13 +1053,13 @@
           while (projects.some(project => project.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
           if (await saveProjects([...projects, { id, name, pages: [] }], "Projet créé.")) location.hash = "#project/" + id;
         });
-        $("group-projects").replaceChildren(...links, add);
+        $("group-projects").replaceChildren(...links, ...(me.owner ? [add] : []));
         if (current.name === "project") renderProject(current.sub, location.hash.split("/")[2] || "");
       }
       function renderProject(projectId, pageId) {
         const project = projects.find(entry => entry.id === projectId) || projects[0];
         if (!project) return;
-        const adding = pageId === "add" || !project.pages.length;
+        const adding = me.owner && (pageId === "add" || !project.pages.length);
         const page = adding ? null : project.pages.find(entry => entry.id === pageId) || project.pages[0];
         $("view-title").textContent = page ? page.title : adding ? "Ajouter à « " + project.name + " »" : project.name;
         $("doc-project").textContent = "Projets · " + project.name;
@@ -1037,6 +1078,54 @@
         });
         document.querySelectorAll("#group-projects .subnav").forEach(box => box.classList.toggle("open", box.previousElementSibling.dataset.project === project.id));
       }
+      function rightsBox(user = { shop: false, projects: [] }) {
+        const check = (label, value, checked) => el("label", { className: "check" }, [el("input", { type: "checkbox", value, checked }), el("span", { textContent: label })]);
+        return el("div", { className: "rights" }, [
+          check("Boutique : statistiques, ventes, aperçus", "@shop", user.shop),
+          check("Tous les projets, aussi les futurs", "*", user.projects.includes("*")),
+          ...projects.map(project => check("Projet · " + project.name, project.id, user.projects.includes(project.id))),
+        ]);
+      }
+      const readRights = box => { const values = [...box.querySelectorAll("input:checked")].map(input => input.value); return { shop: values.includes("@shop"), projects: values.filter(value => value !== "@shop") }; };
+      const ACCESS_ERRORS = { 400: "Nom invalide : 2 à 30 lettres, chiffres ou tirets, et pas « jordan ».", 401: "Code expiré : reconnecte-toi.", 409: "Maximum 20 accès." };
+      async function renderAccess() {
+        $("access-rights").replaceChildren(rightsBox());
+        const response = await api("/v1/users").catch(() => null);
+        if (!response?.ok) { $("access-list").replaceChildren(el("p", { className: "empty", textContent: "Impossible de charger les accès." })); return; }
+        const users = (await response.json()).users;
+        $("access-list").replaceChildren(...(users.length ? users.map(user => {
+          const rights = rightsBox(user);
+          const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+          return el("div", { className: "card" }, [el("h3", { textContent: user.name }), el("p", { className: "hint", textContent: "Créé le " + user.created + " · lecture seule" }), rights, el("div", { className: "lib-actions" }, [
+            button("Enregistrer les droits", async () => {
+              const saved = await api("/v1/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: user.name, ...readRights(rights) }) });
+              status(saved.ok ? "Droits de " + user.name + " enregistrés." : ACCESS_ERRORS[saved.status] || "Échec de l'enregistrement.", saved.ok ? "ok" : "bad");
+            }),
+            button("Supprimer l'accès", async () => {
+              if (!confirm("Supprimer l'accès de « " + user.name + " » ? Son code ne marchera plus.")) return;
+              const gone = await api("/v1/users?name=" + encodeURIComponent(user.name), { method: "DELETE" });
+              status(gone.ok ? "Accès supprimé." : "Échec de la suppression.", gone.ok ? "ok" : "bad");
+              renderAccess();
+            }, true),
+          ])]);
+        }) : [el("p", { className: "empty", textContent: "Personne d'autre n'a accès pour le moment." })]));
+      }
+      $("access-new").addEventListener("submit", async event => {
+        event.preventDefault();
+        const name = $("access-new").elements.name.value.trim().toLowerCase();
+        const response = await api("/v1/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, ...readRights($("access-rights")) }) });
+        if (!response.ok) { status(ACCESS_ERRORS[response.status] || "Échec de la création.", "bad"); return; }
+        const result = await response.json();
+        if (!result.code) { status("Cet accès existait déjà : droits mis à jour, code inchangé.", "ok"); renderAccess(); return; }
+        const message = "Adresse : https://jordyzero.com/admin\nNom d'utilisateur : " + result.user.name + "\nCode : " + result.code;
+        const copy = el("button", { className: "button", type: "button", textContent: "Copier le message" });
+        copy.addEventListener("click", () => navigator.clipboard.writeText(message).then(() => status("Copié.", "ok"), () => status("Copie impossible : recopie le code à la main.", "bad")));
+        $("access-code").replaceChildren(el("h3", { textContent: "Accès créé pour " + result.user.name }), el("p", { className: "hint", textContent: "Nom d'utilisateur" }), el("code", { textContent: result.user.name }),
+          el("p", { className: "hint", textContent: "Code (affiché une seule fois : envoie-le maintenant)" }), el("code", { textContent: result.code }), copy);
+        $("access-code").hidden = false;
+        $("access-new").reset();
+        renderAccess();
+      });
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
       const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
       function simplePage(kind, title, text, url = "") {
@@ -1230,10 +1319,13 @@
       });
       $("refresh").addEventListener("click", async () => {
         if (dirty && !confirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?")) return;
-        const response = await api("/v1/source/stats");
-        if (response.ok) renderStats(await response.json());
-        await Promise.all([loadConfig(), loadProducts(), loadPortfolio(), loadProjects()]);
-        renderPinned();
+        if (canShop()) {
+          const response = await api("/v1/source/stats");
+          if (response.ok) renderStats(await response.json());
+          await Promise.all([loadConfig(), loadProducts()]);
+          renderPinned();
+        }
+        await Promise.all([loadPortfolio(), loadProjects()]);
         $("previews").replaceChildren();
         if (location.hash === "#previews") renderPreviews();
         dirty = false; $("save").disabled = true; status("À jour.", "ok");
@@ -1250,11 +1342,14 @@
           parent.classList.toggle("open");
           parent.nextElementSibling.classList.toggle("open");
         });
-        parent.after(el("div", { className: "subnav" }, Object.entries(subs).map(([sub, label]) => {
+        const subnav = el("div", { className: "subnav" });
+        if (parent.hasAttribute("data-owner")) subnav.dataset.owner = "";
+        parent.after(subnav);
+        subnav.append(...Object.entries(subs).map(([sub, label]) => {
           const link = el("a", { className: "nav sub", href: "#" + view + "/" + sub, textContent: label });
           link.dataset.view = view; link.dataset.sub = sub;
           return link;
-        })));
+        }));
       }
       // Phone menu: a drawer that closes after each choice, on Escape, or on a tap beside it.
       const setMenu = open => { $("side").classList.toggle("open", open); $("menu-toggle").setAttribute("aria-expanded", String(open)); };
@@ -1264,7 +1359,11 @@
       document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
       window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
       window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
-      $("login").addEventListener("submit", event => { event.preventDefault(); login($("code").value.trim()); });
+      $("login").addEventListener("submit", event => {
+        event.preventDefault();
+        const user = $("user").value.trim().toLowerCase(), secret = $("code").value.trim();
+        login(user === "jordan" ? secret : "u:" + user + ":" + secret);
+      });
       const saved = store.get();
       if (saved) login(saved);
     })();
