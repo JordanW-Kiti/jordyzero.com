@@ -2,7 +2,7 @@
 <html lang="fr" data-page-lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tl5PiCVz2gVDkniTJwA4QmPF762wp2H20iUu3q+PyCQ=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-RLC/PM9CdMBVYewUNxs3Rr5xBfnrpDBFS91UanIvP9w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tl5PiCVz2gVDkniTJwA4QmPF762wp2H20iUu3q+PyCQ=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-AVRjtRDnK9x0KkBDq5wHNW+Jw7HgX5le1LdeEcRbT04='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -912,6 +912,13 @@
     });
     // Live settings from the dashboard: popup on/off and delay, Windows button, banner, maintenance screen.
     const LANG = "fr";
+    try {
+      const first = !sessionStorage.getItem("jz-visit");
+      sessionStorage.setItem("jz-visit", "1");
+      navigator.sendBeacon("https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/visit", new Blob([JSON.stringify({
+        page: location.pathname, ref: document.referrer, lang: LANG, device: matchMedia("(max-width: 620px)").matches ? "mobile" : "desktop", first,
+      })], { type: "text/plain" }));
+    } catch (error) { console.debug("Visit not counted", error); }
     const showAsk = seconds => { if (read() !== "1") setTimeout(() => { ask.hidden = false; }, seconds * 1000); };
     fetch("https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/site/config")
       .then(response => (response.ok ? response.json() : null)).catch(() => null)

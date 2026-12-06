@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZwQnJMxmTEqqHQYBpKx9EoeB0USNsZ39qSXuchLVvtE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ozlOdCp4tHnDE4yj0Yf8FzxNr49wEnTy9UanpKV/uRE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -128,6 +128,7 @@
       <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
       <a class="nav" href="#settings" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
       <a class="nav" href="#texts" data-view="texts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
+      <a class="nav" href="#portfolio" data-view="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Portfolio</a>
       <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
       <a class="nav" href="#tools" data-view="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
       <div class="side-foot"><button class="nav" id="logout" type="button">Se déconnecter</button></div>
@@ -157,6 +158,17 @@
       </section>
 
       <section data-panel="sources" hidden>
+        <div class="grid cols-4">
+          <div class="card tile"><span class="mono">Visites · 12 mois</span><b id="v-visits">0</b></div>
+          <div class="card tile"><span class="mono">Pages vues · 12 mois</span><b id="v-views">0</b></div>
+          <div class="card tile"><span class="mono">Visites sur mobile</span><b id="v-mobile">-</b></div>
+          <div class="card tile"><span class="mono">Origine n°1</span><b id="v-top">-</b></div>
+        </div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Visites par jour</h3><span class="mono">30 derniers jours · compteur anonyme</span><div class="days" id="v-days"></div></div>
+          <div class="card"><h3>D'où arrivent les visiteurs</h3><span class="mono">Site d'origine · 12 mois</span><div class="bars" id="v-sources"></div></div>
+          <div class="card span-all"><h3>Pages les plus vues</h3><span class="mono">12 mois</span><div class="bars" id="v-pages"></div></div>
+        </div>
         <div class="grid cols-2">
           <div class="card"><h3>D'où viennent les visiteurs</h3><span class="mono">Plusieurs réponses possibles par personne</span><div class="bars" id="sources"></div></div>
           <div class="card"><h3>Réponses par jour</h3><span class="mono">30 derniers jours</span><div class="days" id="days"></div></div>
@@ -210,6 +222,28 @@
         </div>
       </section>
 
+      <section data-panel="portfolio" hidden>
+        <div class="grid cols-2">
+          <div class="card span-all">
+            <h3>Créations du portfolio</h3>
+            <p class="hint">Masquer : la création quitte la grille, sa page affiche « plus visible ». Supprimer : pareil, et elle ne revient pas à la prochaine publication. Les changements sont en ligne d'ici 30 secondes.</p>
+            <table><tbody id="pf-list"></tbody></table>
+          </div>
+          <form class="card form span-all" id="pf-form" autocomplete="off">
+            <h3>Ajouter une création</h3>
+            <p class="hint">Images seulement (JPG, PNG ou WebP). Elles sont réduites à 1600 px, nettoyées (données cachées retirées) et marquées du logo dans ton navigateur avant l'envoi. La première image sert de couverture.</p>
+            <div class="row"><label class="label">Titre français<input class="field" name="title.fr" maxlength="80" required></label><label class="label">Titre anglais<input class="field" name="title.en" maxlength="80"></label></div>
+            <div class="row"><label class="label">Titre néerlandais<input class="field" name="title.nl" maxlength="80"></label><label class="label">Catégorie française<input class="field" name="category.fr" maxlength="40" placeholder="Illustration"></label></div>
+            <div class="row"><label class="label">Catégorie anglaise<input class="field" name="category.en" maxlength="40"></label><label class="label">Catégorie néerlandaise<input class="field" name="category.nl" maxlength="40"></label></div>
+            <label class="label">Description française<textarea class="field" name="description.fr" maxlength="600"></textarea></label>
+            <div class="row"><label class="label">Description anglaise<textarea class="field" name="description.en" maxlength="600"></textarea></label><label class="label">Description néerlandaise<textarea class="field" name="description.nl" maxlength="600"></textarea></label></div>
+            <label class="label">Images (30 au maximum)<input class="field" id="pf-files" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label>
+            <label class="switch"><span>Ajouter le logo JORDY ZERO sur les images</span><input type="checkbox" id="pf-watermark" checked></label>
+            <div class="save-zone"><button class="button" type="submit" id="pf-submit">Publier la création</button><span class="status" id="pf-status" role="status"></span></div>
+          </form>
+        </div>
+      </section>
+
       <section data-panel="previews" hidden>
         <div class="grid previews" id="previews"></div>
       </section>
@@ -235,7 +269,10 @@
       const TEXT_DEFAULTS = {"heroIndex":{"fr":"ÉDITION / 001","en":"EDITION / 001"},"headline1":{"fr":"LA CRÉATIVITÉ","en":"CREATIVITY"},"headline2":{"fr":"N’A PAS DE LIMITE.","en":"HAS NO LIMITS."},"discipline1":{"fr":"DESIGN GRAPHIQUE","en":"GRAPHIC DESIGN"},"discipline2":{"fr":"MOTION DESIGN","en":"MOTION DESIGN"},"heroText":{"fr":"Des outils pour vos idées. Des images qui bougent. Je crée des applications et des wallpapers pour donner une autre dimension à votre bureau.","en":"Tools for your ideas. Images in motion. I create apps and wallpapers that bring another dimension to your desktop."},"explore":{"fr":"Explorer les créations","en":"Explore the collection"},"meetZero":{"fr":"À propos de JORDY ZERO","en":"About JORDY ZERO"},"studioLabel":{"fr":"02 / À propos","en":"02 / About"},"studioName":{"fr":"WILLY JORDAN KITI","en":"WILLY JORDAN KITI"},"studioRole":{"fr":"Designer graphique.","en":"Graphic designer."},"studioText":{"fr":"Passionné par le branding, le motion design et l’illustration, je donne vie aux idées à travers des identités visuelles, des animations et des expériences numériques. Curieux et attentif aux détails, j’aime explorer de nouveaux outils et faire dialoguer l’image, le mouvement et l’interactivité. Des logos aux wallpapers, jusqu’aux applications comme Stickyverse, chaque projet est une nouvelle façon de créer sans se limiter.","en":"Passionate about branding, motion design and illustration, I bring ideas to life through visual identities, animation and digital experiences. Curious and detail-driven, I enjoy exploring new tools and connecting imagery, movement and interaction. From logos to wallpapers and apps like Stickyverse, every project is another way to create without limits."},"portfolio":{"fr":"Voir mon portfolio","en":"See my portfolio"}};
       const TEXT_LABELS = { heroIndex: "Hero · petite ligne du haut", headline1: "Hero · titre, ligne 1", headline2: "Hero · titre, ligne 2", discipline1: "Hero · étiquette 1", discipline2: "Hero · étiquette 2", heroText: "Hero · paragraphe", explore: "Hero · bouton principal", meetZero: "Hero · lien secondaire", studioLabel: "À propos · petite ligne", studioName: "À propos · nom", studioRole: "À propos · métier", studioText: "À propos · paragraphe", portfolio: "À propos · lien portfolio" };
       const SOURCE_LABELS = { instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", google: "Google", friend: "Un ami", gumroad: "Gumroad", other: "Autre" };
-      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", previews: "Aperçus", tools: "Outils" };
+      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", previews: "Aperçus", tools: "Outils" };
+      const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":"stickyverse","cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp"},{"slug":"starry-tako","title":"starry-tako","cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp"},{"slug":"imers","title":"imers","cover":"https://portfolio.jordyzero.com/media/imers/cover.webp"},{"slug":"para-ti","title":"para-ti","cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp"},{"slug":"portfolio-2026","title":"portfolio-2026","cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp"},{"slug":"alisa-liu-edit","title":"alisa-liu-edit","cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp"},{"slug":"new-jeans","title":"new-jeans","cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp"},{"slug":"animations","title":"Animations","cover":"https://portfolio.jordyzero.com/media/animations/cover.webp"},{"slug":"photography","title":"Photographie","cover":"https://portfolio.jordyzero.com/media/photography/cover.webp"},{"slug":"illustrations","title":"Illustrations","cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp"},{"slug":"natuurcentrum","title":"natuurcentrum","cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp"},{"slug":"rewicleaning","title":"rewicleaning","cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp"}];
+      const LOGO_SVG = "\n        \u003cpath d=\"M55.15,96.87c1.51-11.66,5.04-22.22,10.34-31.81l-7,.03-3.31,10.41-1.71-5.17,5.2-15.77-9.86,2.51,1.93.21-4.37,13.28c5.32,5.95,7.18,15.98,8.78,26.32Z\"/>\n        \u003cpolygon points=\"65.93 63.74 58.9 63.74 59.79 61.15 57.95 61.15 59.95 55 68.82 54.98 65.93 63.74\"/>\n        \u003cpath d=\"M96.32,55c-11.34.92-21.35,3.11-28.06,8.5l-1.9,3.26,4.33-13.12h-8.41l3.15-9.39c8.78,6.69,19.33,9.75,30.89,10.75Z\"/>\n        \u003cpath d=\"M54.85,13.13c-1.51,11.66-5.04,22.22-10.34,31.81l7-.03,3.31-10.41,1.71,5.17-5.2,15.77,9.86-2.51-1.93-.21,4.37-13.28c-5.32-5.95-7.18-15.98-8.78-26.32Z\"/>\n        \u003cpolygon points=\"44.07 46.26 51.1 46.26 50.21 48.85 52.05 48.85 50.05 55 41.18 55.02 44.07 46.26\"/>\n        \u003cpath d=\"M13.68,55c11.34-.92,21.35-3.11,28.06-8.5l1.9-3.26-4.33,13.12h8.41l-3.15,9.39c-8.78-6.69-19.33-9.75-30.89-10.75Z\"/>\n      ";
+      const IDLE_LIMIT = 30 * 60 * 1000;
       const PREVIEWS = [
         ["Accueil du shop", "https://jordyzero.com/?intro=none&lang=fr", "https://jordyzero.com/"],
         ["Stickyverse", "https://jordyzero.com/stickyverse?lang=fr", "https://jordyzero.com/stickyverse"],
@@ -247,7 +284,7 @@
       const svg = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
       const isoDay = date => date.toISOString().slice(0, 10);
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
-      let code = "", config = null, products = [], dirty = false;
+      let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
       const status = (text, kind = "") => { $("status").textContent = text; $("status").className = "status " + kind; };
       const api = (path, options = {}) => fetch(API + path, { ...options, cache: "no-store", headers: { ...(options.headers || {}), Authorization: "Bearer " + code } });
@@ -272,9 +309,105 @@
         $("login-screen").hidden = true;
         $("app").hidden = false;
         renderStats(await response.json());
-        await Promise.all([loadConfig(), loadProducts()]);
+        await Promise.all([loadConfig(), loadProducts(), loadPortfolio()]);
         showView(location.hash.slice(1));
       }
+
+      // Portfolio: hide / show / delete the built creations, and creations added here (images in the MEDIA store).
+      async function loadPortfolio() {
+        const response = await fetch(API + "/v1/portfolio", { cache: "no-store" });
+        if (response.ok) portfolio = await response.json();
+        renderPortfolio();
+      }
+      async function savePortfolio(next, message) {
+        const response = await api("/v1/portfolio", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+        if (!response.ok) { status(response.status === 401 ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement du portfolio.", "bad"); return false; }
+        portfolio = await response.json();
+        renderPortfolio();
+        status(message, "ok");
+        return true;
+      }
+      const toggle = (list, slug, on) => (on ? [...new Set([...list, slug])] : list.filter(item => item !== slug));
+      function renderPortfolio() {
+        const row = (thumb, title, state, actions) => el("tr", {}, [
+          el("td", {}, thumb ? [el("img", { className: "thumb", src: thumb, alt: "", width: 44, height: 33, loading: "lazy" })] : []),
+          el("td", { textContent: title }), el("td", {}, [el("span", { className: "pill" + (state === "En ligne" ? " on" : ""), textContent: state })]),
+          el("td", { className: "num" }, actions),
+        ]);
+        const button = (label, action) => { const b = el("button", { className: "button ghost", type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+        const added = portfolio.added.slice().reverse().map(item => row(item.images[0], (item.title.fr || item.title.en) + " (ajoutée)", item.hidden ? "Masquée" : "En ligne", [
+          button(item.hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, added: portfolio.added.map(entry => (entry.id === item.id ? { ...entry, hidden: !entry.hidden } : entry)) }, "Portfolio mis à jour.")),
+          button("Supprimer", async () => {
+            if (!confirm("Supprimer définitivement « " + (item.title.fr || item.title.en) + " » et ses images ?")) return;
+            if (await savePortfolio({ ...portfolio, added: portfolio.added.filter(entry => entry.id !== item.id) }, "Création supprimée.")) {
+              for (const url of item.images) await api("/v1/media/" + url.split("/").pop(), { method: "DELETE" }).catch(() => null);
+            }
+          }),
+        ]));
+        const built = PORTFOLIO_PROJECTS.map(project => {
+          const deleted = portfolio.deleted.includes(project.slug), hidden = portfolio.hidden.includes(project.slug);
+          return row(project.cover, project.title, deleted ? "Supprimée" : hidden ? "Masquée" : "En ligne", deleted
+            ? [button("Restaurer", () => savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, false) }, "Création restaurée."))]
+            : [button(hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, hidden: toggle(portfolio.hidden, project.slug, !hidden) }, "Portfolio mis à jour.")),
+               button("Supprimer", () => confirm("Retirer « " + project.title + " » du portfolio ? (restaurable ici)") && savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, true), hidden: toggle(portfolio.hidden, project.slug, false) }, "Création retirée."))]);
+        });
+        $("pf-list").replaceChildren(...added, ...built);
+      }
+      // Same rules as the portfolio build: 1600 px wide at most, logo 8% of the short side (44 to 128 px), 40% margin,
+      // half transparent, black on light corners and white on dark ones. Re-encoding through a canvas drops EXIF data.
+      async function prepareImage(file, watermark) {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, 1600 / bitmap.width);
+        const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
+        const context = canvas.getContext("2d");
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const size = Math.round(Math.min(128, Math.max(44, Math.min(canvas.width, canvas.height) * 0.08)));
+        const margin = Math.round(size * 0.4);
+        if (watermark && LOGO_SVG && canvas.width >= size * 3 && canvas.height >= size * 3) {
+          const left = canvas.width - size - margin, top = canvas.height - size - margin;
+          const pixels = context.getImageData(left, top, size, size).data;
+          let light = 0;
+          for (let index = 0; index < pixels.length; index += 4) light += 0.299 * pixels[index] + 0.587 * pixels[index + 1] + 0.114 * pixels[index + 2];
+          const color = light / (pixels.length / 4) > 150 ? "#000" : "#fff";
+          const logo = new Image();
+          logo.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 110 110"><g fill="' + color + '" color="' + color + '" opacity="0.5">' + LOGO_SVG + "</g></svg>");
+          await logo.decode();
+          context.drawImage(logo, left, top, size, size);
+        }
+        return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("encode"))), "image/webp", 0.82));
+      }
+      $("pf-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const files = [...$("pf-files").files].slice(0, 30);
+        const data = new FormData($("pf-form"));
+        const pick = name => String(data.get(name) || "").trim();
+        if (!pick("title.fr") || !files.length) { $("pf-status").textContent = "Titre français et au moins une image requis."; return; }
+        $("pf-submit").disabled = true;
+        const images = [];
+        try {
+          for (const [index, file] of files.entries()) {
+            $("pf-status").textContent = "Image " + (index + 1) + " / " + files.length + "…";
+            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": "image/webp" }, body: await prepareImage(file, $("pf-watermark").checked) });
+            if (!response.ok) throw new Error(response.status === 413 ? "Image trop lourde après réduction." : "Envoi refusé (" + response.status + ").");
+            images.push((await response.json()).url);
+          }
+          const slug = pick("title.fr").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
+          const three = name => ({ fr: pick(name + ".fr"), nl: pick(name + ".nl"), en: pick(name + ".en") });
+          const item = { id: slug + "-" + Math.random().toString(36).slice(2, 7), hidden: false, date: new Date().toISOString().slice(0, 10), title: three("title"), category: three("category"), description: three("description"), images };
+          if (await savePortfolio({ ...portfolio, added: [...portfolio.added, item] }, "Création publiée.")) { $("pf-form").reset(); $("pf-status").textContent = "Publiée. Visible dans le portfolio d'ici 30 secondes."; }
+        } catch (error) {
+          $("pf-status").textContent = error.message || "Échec de l'envoi.";
+          for (const url of images) await api("/v1/media/" + url.split("/").pop(), { method: "DELETE" }).catch(() => null);
+        }
+        $("pf-submit").disabled = false;
+      });
+
+      // Logs out after 30 minutes without any activity (mouse, keyboard, touch, scroll).
+      let lastActivity = Date.now();
+      for (const type of ["pointerdown", "keydown", "wheel", "touchstart", "scroll"]) window.addEventListener(type, () => { lastActivity = Date.now(); }, { passive: true });
+      const checkIdle = () => { if (code && Date.now() - lastActivity > IDLE_LIMIT) { store.set(null); code = ""; location.hash = ""; location.reload(); } };
+      setInterval(checkIdle, 30000);
+      document.addEventListener("visibilitychange", checkIdle);
 
       async function loadConfig() {
         const response = await fetch(API + "/v1/site/config", { cache: "no-store" });
@@ -309,15 +442,41 @@
           return el("div", { className: "bar", title: SOURCE_LABELS[key] + " : " + n + (data.total ? " (" + Math.round(n * 100 / data.total) + " %)" : "") }, [el("span", { textContent: SOURCE_LABELS[key] }), el("span", { className: "bar-track" }, [fill]), el("span", { className: "bar-value", textContent: n })]); }); };
         $("sources").replaceChildren(...bars(sources));
         $("o-sources").replaceChildren(...bars(sources.slice(0, 4)));
+        drawDays("days", data.byDay, "réponse(s)");
+        renderVisits(data.visits);
+        $("others").replaceChildren(data.others.length
+          ? el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { textContent: "Date" }), el("th", { textContent: "Texte" })])]), el("tbody", {}, data.others.map(item => el("tr", {}, [el("td", { textContent: item.day }), el("td", { textContent: item.text })])))])
+          : el("p", { className: "empty", textContent: "Aucune réponse « Autre » avec un texte pour le moment." }));
+      }
+
+      const VISIT_LABELS = { direct: "Accès direct", search: "Moteurs de recherche", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube", facebook: "Facebook", linkedin: "LinkedIn", gumroad: "Gumroad", site: "Tes propres pages", other: "Autres sites" };
+      function renderVisits(visits) {
+        if (!visits) return;
+        const share = (part, total) => (total ? Math.round(part * 100 / total) + " %" : "-");
+        const origins = Object.entries(visits.bySource).filter(([key]) => key !== "site").sort((a, b) => b[1].visits - a[1].visits);
+        $("v-visits").textContent = visits.totals.visits;
+        $("v-views").textContent = visits.totals.views;
+        $("v-mobile").textContent = share(visits.byDevice.mobile?.visits || 0, visits.totals.visits);
+        $("v-top").textContent = origins.length && origins[0][1].visits ? VISIT_LABELS[origins[0][0]] || origins[0][0] : "-";
+        drawDays("v-days", Object.fromEntries(Object.entries(visits.byDay).map(([day, value]) => [day, value.visits])), "visite(s)");
+        const bars = (list, label) => { const max = Math.max(1, ...list.map(([, n]) => n)); return list.map(([key, n]) => {
+          const fill = el("span", { className: "bar-fill" }); fill.style.width = (n * 100 / max) + "%";
+          return el("div", { className: "bar", title: label(key) + " : " + n }, [el("span", { textContent: label(key) }), el("span", { className: "bar-track" }, [fill]), el("span", { className: "bar-value", textContent: n })]); }); };
+        $("v-sources").replaceChildren(...bars(origins.map(([key, value]) => [key, value.visits]), key => VISIT_LABELS[key] || key));
+        const pages = Object.entries(visits.byPage).sort((a, b) => b[1].views - a[1].views).slice(0, 10).map(([page, value]) => [page, value.views]);
+        $("v-pages").replaceChildren(...(pages.length ? bars(pages, page => page) : [el("p", { className: "empty", textContent: "Pas encore de visites comptées." })]));
+      }
+
+      function drawDays(target, counts, unit) {
         const days = [];
-        for (let offset = 29; offset >= 0; offset--) { const day = isoDay(new Date(Date.now() - offset * 86400000)); days.push([day, data.byDay[day] || 0]); }
+        for (let offset = 29; offset >= 0; offset--) { const day = isoDay(new Date(Date.now() - offset * 86400000)); days.push([day, counts[day] || 0]); }
         const width = 600, height = 160, peak = Math.max(1, ...days.map(([, n]) => n)), step = width / days.length;
-        const chart = svg("svg", { viewBox: "0 0 " + width + " " + (height + 20), role: "img", "aria-label": "Réponses par jour sur 30 jours" });
+        const chart = svg("svg", { viewBox: "0 0 " + width + " " + (height + 20), role: "img", "aria-label": unit + " par jour sur 30 jours" });
         chart.append(svg("line", { x1: 0, x2: width, y1: height, y2: height }));
         const tip = el("div", { className: "tooltip", hidden: true });
         days.forEach(([day, n], index) => {
           const h = n ? Math.max(3, n * (height - 10) / peak) : 0;
-          const label = day.slice(8, 10) + "/" + day.slice(5, 7) + " : " + n + " réponse(s)";
+          const label = day.slice(8, 10) + "/" + day.slice(5, 7) + " : " + n + " " + unit;
           const bar = svg("rect", { x: index * step + 2, y: height - h, width: step - 4, height: h, rx: 2, tabindex: 0 });
           const title = svg("title", {}); title.textContent = label; bar.append(title);
           const show = () => { tip.textContent = label; tip.hidden = false; tip.style.left = Math.min(index * step, width - 130) / width * 100 + "%"; };
@@ -326,10 +485,7 @@
           chart.append(bar);
           if ((days.length - 1 - index) % 7 === 0) { const t = svg("text", { x: index * step + step / 2, y: height + 15, "text-anchor": "middle" }); t.textContent = day.slice(8, 10) + "/" + day.slice(5, 7); chart.append(t); }
         });
-        $("days").replaceChildren(chart, tip);
-        $("others").replaceChildren(data.others.length
-          ? el("table", {}, [el("thead", {}, [el("tr", {}, [el("th", { textContent: "Date" }), el("th", { textContent: "Texte" })])]), el("tbody", {}, data.others.map(item => el("tr", {}, [el("td", { textContent: item.day }), el("td", { textContent: item.text })])))])
-          : el("p", { className: "empty", textContent: "Aucune réponse « Autre » avec un texte pour le moment." }));
+        $(target).replaceChildren(chart, tip);
       }
 
       function renderSales() {
@@ -434,7 +590,7 @@
         if (dirty && !confirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?")) return;
         const response = await api("/v1/source/stats");
         if (response.ok) renderStats(await response.json());
-        await Promise.all([loadConfig(), loadProducts()]);
+        await Promise.all([loadConfig(), loadProducts(), loadPortfolio()]);
         $("previews").replaceChildren();
         if (location.hash === "#previews") renderPreviews();
         dirty = false; $("save").disabled = true; status("À jour.", "ok");

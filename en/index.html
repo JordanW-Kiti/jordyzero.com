@@ -2,7 +2,7 @@
 <html lang="en" data-page-lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0U3xu8pIqztLj16hUeEkus+jRe+44xC9KKsFWvyOeR8=' 'sha256-4wI5dhHd+BR69dV/xoO/jcqpvvrIKZftypAvpdkKS44='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0U3xu8pIqztLj16hUeEkus+jRe+44xC9KKsFWvyOeR8=' 'sha256-GA1CKfHUiI5oKeqvpRArHG3sR1K2iarlTyaNrbN4zRE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -3102,7 +3102,7 @@ const english = {
   privacyChangesTitle: "Changes",
   privacyChangesText: "When I release a new creation or an app changes the way it uses data, I update this page and change the date at the top.",
   privacySiteTitle: "This site",
-  privacySiteText: "jordyzero.com uses no cookies and no analytics tools. Your browser only remembers your language, your theme and whether you have already seen the intro animation. On the Stickyverse page, the question \"Where did you hear about Stickyverse?\" is optional: your answers are stored on my server (Cloudflare) with the date and the page language, without IP address or identifier, only to learn where people discover the app. The site is hosted by GitHub Pages, which may log IP addresses for security. The shop (shop.jordyzero.com) is run by Gumroad.",
+  privacySiteText: "jordyzero.com and portfolio.jordyzero.com use no cookies and no third-party analytics tools. A home-made counter on my server (Cloudflare) counts visits anonymously: the page viewed, the site you came from (for example Google or Instagram, never the full address), the language and the device type (phone or computer). It stores no IP address or identifier and does not follow you from one visit to the next. Your browser only remembers your language, your theme and whether you have already seen the intro animation. On the Stickyverse page, the question \"Where did you hear about Stickyverse?\" is optional: your answers are stored on my server (Cloudflare) with the date and the page language, without IP address or identifier, only to learn where people discover the app. The site is hosted by GitHub Pages, which may log IP addresses for security. The shop (shop.jordyzero.com) is run by Gumroad.",
   privacyRightsTitle: "Your rights",
   privacyRightsText: "I do not sell, rent or share any data. Under the GDPR, you can ask me at any time to access, correct or delete your data. You can also contact the Belgian Data Protection Authority.",
   privacyContactTitle: "Contact",
@@ -3585,6 +3585,22 @@ setLanguage(initialLanguage);
 initBuyBar();
 initRating();
 applySiteConfig();
+countVisit();
+
+// Anonymous visit count on jordyzero.com (not on Gumroad): page, origin site, language, phone or computer. No cookie;
+// the server keeps no IP address. "first" marks the first page of a visit (one per browser tab).
+function countVisit() {
+  if (!/(^|\.)jordyzero\.com$/.test(location.hostname)) return;
+  try {
+    const first = !sessionStorage.getItem("jz-visit");
+    sessionStorage.setItem("jz-visit", "1");
+    navigator.sendBeacon("https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/visit", new Blob([JSON.stringify({
+      page: location.pathname, ref: document.referrer, lang: root.lang, device: mobileNavigation.matches ? "mobile" : "desktop", first,
+    })], { type: "text/plain" }));
+  } catch {
+    return;
+  }
+}
 
 // Live settings from the private dashboard (jordyzero.com/admin), served by the update server. The page works without
 // them and never waits for them; every value is written as plain text.
