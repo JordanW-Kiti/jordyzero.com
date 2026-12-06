@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ozlOdCp4tHnDE4yj0Yf8FzxNr49wEnTy9UanpKV/uRE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-guECwfcgGBpnlzMhGJik5qB/h2WCDTWsU2HsY1DWVhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -95,6 +95,16 @@
     .preview-frame { position: relative; height: 230px; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--soft); }
     .preview-frame iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 1035px; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
     .preview-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; }
+    .card[data-pin] { position: relative; }
+    .pin { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); color: var(--muted); background: var(--panel); cursor: pointer; }
+    .pin:hover, .pin[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+    .pin svg { width: 14px; height: 14px; }
+    #pinned .card { grid-column: span 2; }
+    #pinned .card[data-size="s"] { grid-column: span 1; }
+    #pinned .card[data-size="l"] { grid-column: 1 / -1; }
+    .size { position: absolute; top: 10px; right: 44px; min-width: 28px; height: 28px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .size:hover { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+    #pinned .card h3 { margin-right: 76px; }
     .links { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .links a { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; }
     .links a:hover { border-color: var(--ink); }
@@ -145,6 +155,7 @@
       </div>
 
       <section data-panel="overview">
+        <div id="pinned-zone" hidden><p class="mono" style="margin: 20px 0 0">Épinglés</p><div class="grid cols-4" id="pinned"></div></div>
         <div class="grid cols-4">
           <div class="card tile"><span class="mono">Réponses · 12 mois</span><b id="t-total">0</b></div>
           <div class="card tile"><span class="mono">7 derniers jours</span><b id="t-week">0</b></div>
@@ -310,6 +321,7 @@
         $("app").hidden = false;
         renderStats(await response.json());
         await Promise.all([loadConfig(), loadProducts(), loadPortfolio()]);
+        setupPins();
         showView(location.hash.slice(1));
       }
 
@@ -401,6 +413,54 @@
         }
         $("pf-submit").disabled = false;
       });
+
+      // Pins: every card of Sources and Sales gets a pin button; pinned cards are copied into the overview (a snapshot,
+      // refreshed after each load). The choice is kept in this browser only.
+      const PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/></svg>';
+      const pins = { read: () => { try { return JSON.parse(localStorage.getItem("jz-admin-pins") || "[]"); } catch { return []; } },
+        write: list => { try { localStorage.setItem("jz-admin-pins", JSON.stringify(list)); } catch { return; } } };
+      const pinSizes = { read: () => { try { return JSON.parse(localStorage.getItem("jz-admin-pin-sizes") || "{}"); } catch { return {}; } },
+        write: sizes => { try { localStorage.setItem("jz-admin-pin-sizes", JSON.stringify(sizes)); } catch { return; } } };
+      function setupPins() {
+        document.querySelectorAll('[data-panel="sources"] .card, [data-panel="sales"] .card').forEach((card, index) => {
+          if (card.dataset.pin) return;
+          card.dataset.pin = card.closest("[data-panel]").dataset.panel + "-" + index;
+          const button = el("button", { className: "pin", type: "button", title: "Épingler à la vue d'ensemble" });
+          button.innerHTML = PIN_ICON;
+          button.addEventListener("click", () => togglePin(card.dataset.pin));
+          card.append(button);
+        });
+        renderPinned();
+      }
+      function togglePin(id) {
+        const list = pins.read();
+        pins.write(list.includes(id) ? list.filter(item => item !== id) : [...list, id]);
+        renderPinned();
+      }
+      function renderPinned() {
+        const list = pins.read();
+        document.querySelectorAll(".card[data-pin] > .pin").forEach(button => {
+          const on = list.includes(button.parentElement.dataset.pin);
+          button.setAttribute("aria-pressed", String(on));
+          button.title = on ? "Désépingler" : "Épingler à la vue d'ensemble";
+        });
+        const copies = list.map(id => document.querySelector('[data-panel]:not([data-panel="overview"]) .card[data-pin="' + id + '"]')).filter(Boolean).map(card => {
+          const copy = card.cloneNode(true);
+          copy.querySelectorAll("[id]").forEach(node => node.removeAttribute("id"));
+          copy.querySelector(".pin").addEventListener("click", () => togglePin(card.dataset.pin));
+          // Size: small (1 of 4 columns), medium (half), large (full width), kept with the pin.
+          const sizes = pinSizes.read();
+          const size = sizes[card.dataset.pin] || "m";
+          copy.dataset.size = size;
+          const names = { s: "Petit", m: "Moyen", l: "Large" };
+          const button = el("button", { className: "size", type: "button", textContent: size.toUpperCase(), title: "Taille : " + names[size] + " (cliquer pour changer)" });
+          button.addEventListener("click", () => { pinSizes.write({ ...pinSizes.read(), [card.dataset.pin]: { s: "m", m: "l", l: "s" }[size] }); renderPinned(); });
+          copy.append(button);
+          return copy;
+        });
+        $("pinned").replaceChildren(...copies);
+        $("pinned-zone").hidden = copies.length === 0;
+      }
 
       // Logs out after 30 minutes without any activity (mouse, keyboard, touch, scroll).
       let lastActivity = Date.now();
@@ -591,6 +651,7 @@
         const response = await api("/v1/source/stats");
         if (response.ok) renderStats(await response.json());
         await Promise.all([loadConfig(), loadProducts(), loadPortfolio()]);
+        renderPinned();
         $("previews").replaceChildren();
         if (location.hash === "#previews") renderPreviews();
         dirty = false; $("save").disabled = true; status("À jour.", "ok");
