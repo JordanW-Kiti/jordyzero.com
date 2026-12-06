@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lczir1g2qDctVL2CrUOMZZ2ciCIuiM9h4n6L+ybVS/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-i114hJMa3nH4qnlCDcS7G4jMJFtWHPZ1REaG05C2LI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -126,28 +126,14 @@
     .pf-new b { font-size: 64px; font-weight: 300; line-height: 1; }
     .pf-new:hover, .pf-new:focus-visible { color: var(--ink); border-color: var(--ink); background: var(--soft); }
     @media (hover: none) { .pf-actions { flex-direction: row; flex-wrap: wrap; align-content: flex-end; padding: 8px; background: linear-gradient(transparent 40%, rgb(0 0 0 / .65)); opacity: 1; } .pf-actions .button { width: auto; } }
-    .pf-dialog { width: min(860px, calc(100% - 24px)); max-height: calc(100vh - 32px); padding: 22px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
-    .pf-dialog::backdrop { background: rgb(0 0 0 / .65); }
-    .pf-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .pf-dialog h3 { margin: 0; font-size: 18px; }
-    .pf-dialog h4 { margin: 0 0 4px; font-size: 14px; }
-    .pf-blocks { display: grid; gap: 10px; }
-    .pf-block { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); background: var(--bg); }
-    .pf-block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pf-tools { display: flex; gap: 4px; }
     .pf-mini { min-width: 30px; height: 30px; padding: 0 8px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 12px; }
     .pf-mini:hover, .pf-mini:focus-visible { color: var(--bg); background: var(--ink); border-color: var(--ink); }
-    .pf-media { display: grid; grid-auto-columns: minmax(0, 200px); grid-auto-flow: column; gap: 8px; }
-    .pf-slot { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--soft); }
-    .pf-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .pf-slot .pf-mini { position: absolute; top: 4px; right: 4px; }
-    .pf-slot .pill { position: absolute; bottom: 4px; left: 4px; color: #111; background: #fff; border-color: #fff; }
     .pf-pick { position: relative; display: grid; place-content: center; aspect-ratio: 4 / 3; padding: 6px; border: 1px dashed var(--muted); color: var(--muted); cursor: pointer; font-size: 12px; text-align: center; }
     .pf-pick:hover, .pf-pick:focus-within { color: var(--ink); border-color: var(--ink); }
     .pf-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
     .pf-adds { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav .chev { width: 12px; height: 12px; margin-left: auto; transition: transform .2s ease; }
-    .nav.open { color: var(--ink); }
+    .nav.open:not([aria-current]) { color: var(--ink); }
     .nav.open .chev { transform: rotate(90deg); }
     .subnav { display: none; gap: 2px; margin: 0 0 6px 18px; padding-left: 8px; border-left: 1px solid var(--line); }
     .subnav.open { display: grid; }
@@ -167,6 +153,40 @@
     .lib-form { grid-column: 1 / -1; background: var(--bg); }
     .lib-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lib-form > h3, .lib-form > .lib-actions, .lib-form > label:has(select), .lib-form > label:has(textarea) { grid-column: 1 / -1; }
+    .ed-bar { position: sticky; top: 74px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 0; background: var(--bg); }
+    .ed-bar .switch { gap: 8px; font-size: 12px; color: var(--muted); }
+    .ed-bar #ed-save { margin-left: auto; }
+    .pv { margin-top: 10px; padding: 48px clamp(16px, 5vw, 64px) 64px; border: 1px solid var(--line); color: #f2f0ea; background: #0b0b0b; }
+    .ed-head { display: grid; gap: 14px; max-width: 900px; margin-bottom: 40px; }
+    .ed-head .mono { color: #9d9a91; font-size: 12px; }
+    .ed-title { margin: 0; font-size: clamp(34px, 6vw, 72px); font-weight: 900; line-height: .95; letter-spacing: -.05em; }
+    .ed-lead, .pv .pf-text { margin: 0; max-width: 760px; color: #c9c6be; font-size: 17px; line-height: 1.55; }
+    .ed-edit { outline: 1px dashed transparent; outline-offset: 6px; cursor: text; white-space: pre-line; }
+    .ed-edit:hover { outline-color: #555; }
+    .ed-edit:focus { outline: 1px solid #f2f0ea; }
+    .ed-edit:empty::before { content: attr(data-placeholder); color: #6a675f; }
+    .ed-modules { display: grid; gap: 28px; }
+    .ed-block { position: relative; outline: 1px dashed transparent; outline-offset: 8px; }
+    .ed-block:hover, .ed-block:focus-within { outline-color: #555; }
+    .ed-tools { position: absolute; top: -20px; right: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #2b2a27; background: #151515; opacity: 0; transition: opacity .15s ease; }
+    .ed-block:hover .ed-tools, .ed-block:focus-within .ed-tools { opacity: 1; }
+    .ed-tools .mono { padding: 0 6px; color: #9d9a91; }
+    .pv .pf-mini { color: #f2f0ea; background: #151515; border-color: #2b2a27; }
+    .pv .pf-mini:hover, .pv .pf-mini:focus-within { color: #111; background: #f2f0ea; border-color: #f2f0ea; }
+    .ed-figure { position: relative; margin: 0; }
+    .ed-figure img { display: block; width: 100%; height: auto; }
+    .ed-figure .pill { position: absolute; top: 10px; left: 10px; color: #111; background: #fff; border-color: #fff; }
+    .ed-figure-tools { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; opacity: 0; transition: opacity .15s ease; }
+    .ed-figure:hover .ed-figure-tools, .ed-figure:focus-within .ed-figure-tools { opacity: 1; }
+    .ed-row { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 12px; align-items: start; }
+    .ed-file { position: relative; display: inline-flex; align-items: center; }
+    .ed-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .pv .pf-pick { min-height: 200px; color: #9d9a91; border-color: #555; }
+    .ed-keep { display: grid; place-items: center; min-height: 90px; padding: 20px; border: 1px solid #2b2a27; color: #9d9a91; text-align: center; }
+    .ed-video-box { aspect-ratio: 16 / 9; }
+    .ed-adds { margin-top: 36px; }
+    .pv .button.ghost { color: #f2f0ea; border-color: #f2f0ea; }
+    @media (hover: none) { .ed-tools, .ed-figure-tools { opacity: 1; } .ed-tools { position: static; width: fit-content; margin-bottom: 6px; } }
     .links { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     .links a { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--line); background: var(--panel); text-decoration: none; }
     .links a:hover { border-color: var(--ink); }
@@ -179,7 +199,7 @@
       .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cols-2, .row { grid-template-columns: minmax(0, 1fr); }
       .topbar { flex-wrap: wrap; }
       .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
-      .pf-dialog { padding: 16px; }
+      .ed-bar { position: static; } .pv { padding: 24px 14px 36px; } .ed-row { grid-auto-flow: row; }
       .subnav { margin: 0; padding: 0; border: 0; } .subnav.open { display: flex; }
       .lib-form { grid-template-columns: minmax(0, 1fr); } .lib-new { min-height: 90px; }
     }
@@ -302,28 +322,18 @@
       <section data-panel="portfolio" hidden>
         <p class="hint pf-intro">Survole une création : Modifier, Masquer (elle quitte la grille, sa page affiche « plus visible ») ou Supprimer. Les changements sont en ligne d'ici 30 secondes.</p>
         <div class="pf-grid" id="pf-grid"></div>
-        <dialog class="pf-dialog" id="pf-dialog" aria-labelledby="pf-dialog-title">
-          <form class="form" id="pf-form" autocomplete="off">
-            <div class="pf-dialog-head"><h3 id="pf-dialog-title">Nouvelle création</h3><button class="button ghost" type="button" id="pf-close">Fermer</button></div>
-            <div class="row"><label class="label">Titre français<input class="field" name="title.fr" maxlength="80"></label><label class="label">Titre anglais<input class="field" name="title.en" maxlength="80"></label></div>
-            <div class="row"><label class="label">Titre néerlandais<input class="field" name="title.nl" maxlength="80"></label><label class="label">Catégorie française<input class="field" name="category.fr" maxlength="40" placeholder="Illustration"></label></div>
-            <div class="row"><label class="label">Catégorie anglaise<input class="field" name="category.en" maxlength="40"></label><label class="label">Catégorie néerlandaise<input class="field" name="category.nl" maxlength="40"></label></div>
-            <label class="label">Description française<textarea class="field" name="description.fr" maxlength="600"></textarea></label>
-            <div class="row"><label class="label">Description anglaise<textarea class="field" name="description.en" maxlength="600"></textarea></label><label class="label">Description néerlandaise<textarea class="field" name="description.nl" maxlength="600"></textarea></label></div>
-            <p class="hint" id="pf-built-hint">Création du site : tu modifies ses textes. Un champ vide garde le texte d'origine. Ses images restent celles du site.</p>
-            <div class="form" id="pf-builder">
-              <div><h4>Contenu de la page</h4><p class="hint">Empile des blocs dans l'ordre voulu. La première image sert de couverture. Les images (JPG, PNG ou WebP) sont réduites à 1600 px, nettoyées et marquées du logo dans ton navigateur avant l'envoi.</p></div>
-              <div class="pf-blocks" id="pf-blocks"></div>
-              <div class="pf-adds">
-                <button class="button ghost" type="button" data-add="image">+ Image</button>
-                <button class="button ghost" type="button" data-add="row">+ Images côte à côte</button>
-                <button class="button ghost" type="button" data-add="text">+ Texte</button>
-              </div>
-              <label class="switch"><span>Ajouter le logo JORDY ZERO sur les nouvelles images</span><input type="checkbox" id="pf-watermark" checked></label>
-            </div>
-            <div class="save-zone"><button class="button" type="submit" id="pf-submit">Publier</button><span class="status" id="pf-status" role="status"></span></div>
-          </form>
-        </dialog>
+      </section>
+
+      <section data-panel="creation" hidden>
+        <div class="ed-bar">
+          <a class="button ghost" href="#portfolio">Retour au portfolio</a>
+          <div class="choice"><label><input type="radio" name="ed-lang" value="fr" checked>Français</label><label><input type="radio" name="ed-lang" value="en">Anglais</label><label><input type="radio" name="ed-lang" value="nl">Néerlandais</label></div>
+          <label class="switch"><span>Logo sur les nouvelles images</span><input type="checkbox" id="pf-watermark" checked></label>
+          <span class="status" id="ed-status" role="status"></span>
+          <button class="button" type="button" id="ed-save">Enregistrer</button>
+        </div>
+        <p class="hint">La page comme sur le portfolio. Clique sur un texte pour l'écrire ; survole un bloc ou une image pour la déplacer, la remplacer ou la retirer.</p>
+        <article class="pv" id="ed-page"></article>
       </section>
 
       <section data-panel="previews" hidden>
@@ -358,8 +368,8 @@
         texts: { hero: "Accueil · Hero", about: "Accueil · À propos" },
         portfolio: { added: "Ajoutées ici", built: "Créations du site" },
       };
-      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", previews: "Aperçus", tools: "Outils" };
-      const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":{"fr":"Stickyverse","nl":"Stickyverse","en":"Stickyverse"},"category":{"fr":"Application / UI","nl":"App / UI","en":"App / UI"},"description":{"fr":"Stickyverse transforme ton bureau Windows ou macOS en un mur de Post-it. Notes, tâches, rappels et projets restent sous les yeux pendant que tu travailles. J'en ai fait le design, l'interface et le développement.","nl":"Stickyverse verandert je Windows- of macOS-bureaublad in een muur vol sticky notes. Notities, taken, herinneringen en projecten blijven in zicht terwijl je werkt. Het design, de interface en de ontwikkeling heb ik zelf gedaan.","en":"Stickyverse turns your Windows or macOS desktop into a wall of sticky notes. Notes, tasks, reminders and projects stay in sight while you work. I did the design, the interface and the development."},"cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp"},{"slug":"starry-tako","title":{"fr":"Starry Tako","nl":"Starry Tako","en":"Starry Tako"},"category":{"fr":"Packaging / mascotte / web","nl":"Packaging / mascotte / web","en":"Packaging / mascot / web"},"description":{"fr":"Starry Tako est mon concept d'emballage de biscuits coloré pour OOGBITES. J'ai créé la mascotte, le packaging et le site web, pour des enfants fascinés par l'espace et la technologie.","nl":"Starry Tako is mijn kleurrijke verpakkingsconcept voor koekjes van OOGBITES. Ik ontwierp de mascotte, de verpakking en de website voor kinderen die gefascineerd zijn door de ruimte en technologie.","en":"Starry Tako is my colourful cookie packaging concept for OOGBITES, where I designed the mascot, packaging and the website for kids who are fascinated by space and technology."},"cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp"},{"slug":"imers","title":{"fr":"IMERS","nl":"IMERS","en":"IMERS"},"category":{"fr":"Branding / motion / web","nl":"Branding / motion / web","en":"Branding / motion / web"},"description":{"fr":"IMERS est un projet de branding fictif pour le musée MSK de Gand, qui fait découvrir l'art classique aux jeunes créatifs de façon contemporaine. Le but : une marque créative et immersive, inspirée des peintures médiévales du musée, qui prend vie dans des affiches, des animations et un site web.","nl":"IMERS is een fictief brandingproject voor het MSK Gent dat jonge creatievelingen op een eigentijdse manier kennis laat maken met klassieke kunst. Het doel: een creatief, meeslepend merk, geïnspireerd op de middeleeuwse schilderijen van het museum, dat tot leven komt in affiches, animaties en webdesign.","en":"IMERS is a fictional branding project for MSK Ghent museum that introduces young creatives to classical art in a contemporary way. The goal is to create a creative, immersive brand inspired by the museum's medieval paintings, brought to life through posters, animations and web design."},"cover":"https://portfolio.jordyzero.com/media/imers/cover.webp"},{"slug":"para-ti","title":{"fr":"Para Ti","nl":"Para Ti","en":"Para Ti"},"category":{"fr":"Identité visuelle","nl":"Visuele identiteit","en":"Visual identity"},"description":{"fr":"Para Ti est une petite épicerie de quartier automatisée où l'on achète des produits frais et locaux. Pour donner un coup d'éclat à la marque, j'ai créé une toute nouvelle identité visuelle : logo, palette de couleurs, carte de visite, typographie et visuels pour les réseaux sociaux, en gardant l'ambiance chaleureuse et conviviale de leurs magasins.","nl":"Para Ti is een kleine geautomatiseerde buurtwinkel waar je verse, lokale producten koopt. Om het merk een glow-up te geven, ontwierp ik een volledig nieuwe visuele identiteit: logo, kleurenpalet, visitekaartje, typografie en socialemedia-visuals, die de warme buurtsfeer rond hun winkels blijft uitstralen.","en":"Para Ti is a small automated neighbourhood store where you can buy fresh, local food. To give their brand a glow up, I created a completely new visual identity, from logo, colour palette, business card and typography to social media assets, that still reflects the warm community atmosphere around their shops."},"cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp"},{"slug":"portfolio-2026","title":{"fr":"Portfolio 2026","nl":"Portfolio 2026","en":"Portfolio 2026"},"category":{"fr":"Portfolio / motion","nl":"Portfolio / motion","en":"Portfolio / motion"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp"},{"slug":"alisa-liu-edit","title":{"fr":"Alisa Liu edit","nl":"Alisa Liu edit","en":"Alisa Liu edit"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp"},{"slug":"new-jeans","title":{"fr":"New Jeans","nl":"New Jeans","en":"New Jeans"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp"},{"slug":"animations","title":{"fr":"Animations","nl":"Animaties","en":"Animations"},"category":{"fr":"Motion design","nl":"Motion design","en":"Motion design"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/animations/cover.webp"},{"slug":"photography","title":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"category":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/photography/cover.webp"},{"slug":"illustrations","title":{"fr":"Illustrations","nl":"Illustraties","en":"Illustrations"},"category":{"fr":"Illustration","nl":"Illustratie","en":"Illustration"},"description":{"fr":"Voici une sélection de mes illustrations préférées, réalisées sur Procreate pendant mon temps libre. J’aime donner un nom à chaque personnage, qu’il soit inspiré d’une photo ou sorti tout droit de mon imagination.","nl":"Hier vind je een selectie van mijn favoriete illustraties, gemaakt in Procreate in mijn vrije tijd. Ik geef elk personage graag een naam, of het nu geïnspireerd is op een foto of helemaal uit mijn verbeelding komt.","en":"Here you can find a selection of my favourite illustrations created in Procreate in my free time. I love giving each character a name, whether they are inspired by a photo or come entirely from my imagination."},"cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp"},{"slug":"natuurcentrum","title":{"fr":"Natuurcentrum","nl":"Natuurcentrum","en":"Natuurcentrum"},"category":{"fr":"Affiche / identité","nl":"Affiche / identiteit","en":"Poster / identity"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp"},{"slug":"rewicleaning","title":{"fr":"Rewicleaning","nl":"Rewicleaning","en":"Rewicleaning"},"category":{"fr":"Réseaux sociaux / illustration","nl":"Sociale media / illustratie","en":"Social media / illustration"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp"}];
+      const VIEWS = { overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", previews: "Aperçus", tools: "Outils" };
+      const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":{"fr":"Stickyverse","nl":"Stickyverse","en":"Stickyverse"},"category":{"fr":"Application / UI","nl":"App / UI","en":"App / UI"},"description":{"fr":"Stickyverse transforme ton bureau Windows ou macOS en un mur de Post-it. Notes, tâches, rappels et projets restent sous les yeux pendant que tu travailles. J'en ai fait le design, l'interface et le développement.","nl":"Stickyverse verandert je Windows- of macOS-bureaublad in een muur vol sticky notes. Notities, taken, herinneringen en projecten blijven in zicht terwijl je werkt. Het design, de interface en de ontwikkeling heb ik zelf gedaan.","en":"Stickyverse turns your Windows or macOS desktop into a wall of sticky notes. Notes, tasks, reminders and projects stay in sight while you work. I did the design, the interface and the development."},"cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/stickyverse/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/stickyverse/video-01.webp"},{"type":"row","urls":[],"text":"Télécharger Stickyver e gratuitement · Me  autre  création"}]},{"slug":"starry-tako","title":{"fr":"Starry Tako","nl":"Starry Tako","en":"Starry Tako"},"category":{"fr":"Packaging / mascotte / web","nl":"Packaging / mascotte / web","en":"Packaging / mascot / web"},"description":{"fr":"Starry Tako est mon concept d'emballage de biscuits coloré pour OOGBITES. J'ai créé la mascotte, le packaging et le site web, pour des enfants fascinés par l'espace et la technologie.","nl":"Starry Tako is mijn kleurrijke verpakkingsconcept voor koekjes van OOGBITES. Ik ontwierp de mascotte, de verpakking en de website voor kinderen die gefascineerd zijn door de ruimte en technologie.","en":"Starry Tako is my colourful cookie packaging concept for OOGBITES, where I designed the mascot, packaging and the website for kids who are fascinated by space and technology."},"cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/07.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/08.webp"},{"type":"video"}]},{"slug":"imers","title":{"fr":"IMERS","nl":"IMERS","en":"IMERS"},"category":{"fr":"Branding / motion / web","nl":"Branding / motion / web","en":"Branding / motion / web"},"description":{"fr":"IMERS est un projet de branding fictif pour le musée MSK de Gand, qui fait découvrir l'art classique aux jeunes créatifs de façon contemporaine. Le but : une marque créative et immersive, inspirée des peintures médiévales du musée, qui prend vie dans des affiches, des animations et un site web.","nl":"IMERS is een fictief brandingproject voor het MSK Gent dat jonge creatievelingen op een eigentijdse manier kennis laat maken met klassieke kunst. Het doel: een creatief, meeslepend merk, geïnspireerd op de middeleeuwse schilderijen van het museum, dat tot leven komt in affiches, animaties en webdesign.","en":"IMERS is a fictional branding project for MSK Ghent museum that introduces young creatives to classical art in a contemporary way. The goal is to create a creative, immersive brand inspired by the museum's medieval paintings, brought to life through posters, animations and web design."},"cover":"https://portfolio.jordyzero.com/media/imers/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/06.webp"},{"type":"video"},{"type":"video"}]},{"slug":"para-ti","title":{"fr":"Para Ti","nl":"Para Ti","en":"Para Ti"},"category":{"fr":"Identité visuelle","nl":"Visuele identiteit","en":"Visual identity"},"description":{"fr":"Para Ti est une petite épicerie de quartier automatisée où l'on achète des produits frais et locaux. Pour donner un coup d'éclat à la marque, j'ai créé une toute nouvelle identité visuelle : logo, palette de couleurs, carte de visite, typographie et visuels pour les réseaux sociaux, en gardant l'ambiance chaleureuse et conviviale de leurs magasins.","nl":"Para Ti is een kleine geautomatiseerde buurtwinkel waar je verse, lokale producten koopt. Om het merk een glow-up te geven, ontwierp ik een volledig nieuwe visuele identiteit: logo, kleurenpalet, visitekaartje, typografie en socialemedia-visuals, die de warme buurtsfeer rond hun winkels blijft uitstralen.","en":"Para Ti is a small automated neighbourhood store where you can buy fresh, local food. To give their brand a glow up, I created a completely new visual identity, from logo, colour palette, business card and typography to social media assets, that still reflects the warm community atmosphere around their shops."},"cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/07.webp"},{"type":"video"}]},{"slug":"portfolio-2026","title":{"fr":"Portfolio 2026","nl":"Portfolio 2026","en":"Portfolio 2026"},"category":{"fr":"Portfolio / motion","nl":"Portfolio / motion","en":"Portfolio / motion"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp","modules":[{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/01.webp"},{"type":"video"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/02.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/04.webp"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/07.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/08.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/09.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/10.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/11.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/12.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/13.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/14.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"}]},{"slug":"alisa-liu-edit","title":{"fr":"Alisa Liu edit","nl":"Alisa Liu edit","en":"Alisa Liu edit"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/video-01.webp"}]},{"slug":"new-jeans","title":{"fr":"New Jeans","nl":"New Jeans","en":"New Jeans"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/new-jeans/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/new-jeans/video-01.webp"}]},{"slug":"animations","title":{"fr":"Animations","nl":"Animaties","en":"Animations"},"category":{"fr":"Motion design","nl":"Motion design","en":"Motion design"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/animations/cover.webp","modules":[{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-02.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-03.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-04.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-05.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-06.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-07.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-08.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-09.webp","https://portfolio.jordyzero.com/media/animations/video-10.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-11.webp","https://portfolio.jordyzero.com/media/animations/video-12.webp"],"text":""}]},{"slug":"photography","title":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"category":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/photography/cover.webp","modules":[{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/01.webp","https://portfolio.jordyzero.com/media/photography/02.webp","https://portfolio.jordyzero.com/media/photography/03.webp","https://portfolio.jordyzero.com/media/photography/04.webp","https://portfolio.jordyzero.com/media/photography/05.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/06.webp","https://portfolio.jordyzero.com/media/photography/07.webp","https://portfolio.jordyzero.com/media/photography/08.webp","https://portfolio.jordyzero.com/media/photography/09.webp","https://portfolio.jordyzero.com/media/photography/10.webp","https://portfolio.jordyzero.com/media/photography/11.webp","https://portfolio.jordyzero.com/media/photography/12.webp","https://portfolio.jordyzero.com/media/photography/13.webp","https://portfolio.jordyzero.com/media/photography/14.webp","https://portfolio.jordyzero.com/media/photography/15.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/16.webp","https://portfolio.jordyzero.com/media/photography/17.webp","https://portfolio.jordyzero.com/media/photography/18.webp","https://portfolio.jordyzero.com/media/photography/19.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/20.webp","https://portfolio.jordyzero.com/media/photography/21.webp"]},{"type":"row","urls":["https://portfolio.jordyzero.com/media/photography/22.webp","https://portfolio.jordyzero.com/media/photography/23.webp"],"text":""}]},{"slug":"illustrations","title":{"fr":"Illustrations","nl":"Illustraties","en":"Illustrations"},"category":{"fr":"Illustration","nl":"Illustratie","en":"Illustration"},"description":{"fr":"Voici une sélection de mes illustrations préférées, réalisées sur Procreate pendant mon temps libre. J’aime donner un nom à chaque personnage, qu’il soit inspiré d’une photo ou sorti tout droit de mon imagination.","nl":"Hier vind je een selectie van mijn favoriete illustraties, gemaakt in Procreate in mijn vrije tijd. Ik geef elk personage graag een naam, of het nu geïnspireerd is op een foto of helemaal uit mijn verbeelding komt.","en":"Here you can find a selection of my favourite illustrations created in Procreate in my free time. I love giving each character a name, whether they are inspired by a photo or come entirely from my imagination."},"cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/04.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/illustrations/05.webp","https://portfolio.jordyzero.com/media/illustrations/06.webp"],"text":""},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/07.webp"}]},{"slug":"natuurcentrum","title":{"fr":"Natuurcentrum","nl":"Natuurcentrum","en":"Natuurcentrum"},"category":{"fr":"Affiche / identité","nl":"Affiche / identiteit","en":"Poster / identity"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp","modules":[{"type":"row","urls":["https://portfolio.jordyzero.com/media/natuurcentrum/01.webp","https://portfolio.jordyzero.com/media/natuurcentrum/02.webp"],"text":""}]},{"slug":"rewicleaning","title":{"fr":"Rewicleaning","nl":"Rewicleaning","en":"Rewicleaning"},"category":{"fr":"Réseaux sociaux / illustration","nl":"Sociale media / illustratie","en":"Social media / illustration"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/02.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/03.webp","https://portfolio.jordyzero.com/media/rewicleaning/04.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/05.webp","https://portfolio.jordyzero.com/media/rewicleaning/06.webp"],"text":""},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/rewicleaning/video-01.webp"}]}];
       const LOGO_SVG = "\n        \u003cpath d=\"M55.15,96.87c1.51-11.66,5.04-22.22,10.34-31.81l-7,.03-3.31,10.41-1.71-5.17,5.2-15.77-9.86,2.51,1.93.21-4.37,13.28c5.32,5.95,7.18,15.98,8.78,26.32Z\"/>\n        \u003cpolygon points=\"65.93 63.74 58.9 63.74 59.79 61.15 57.95 61.15 59.95 55 68.82 54.98 65.93 63.74\"/>\n        \u003cpath d=\"M96.32,55c-11.34.92-21.35,3.11-28.06,8.5l-1.9,3.26,4.33-13.12h-8.41l3.15-9.39c8.78,6.69,19.33,9.75,30.89,10.75Z\"/>\n        \u003cpath d=\"M54.85,13.13c-1.51,11.66-5.04,22.22-10.34,31.81l7-.03,3.31-10.41,1.71,5.17-5.2,15.77,9.86-2.51-1.93-.21,4.37-13.28c-5.32-5.95-7.18-15.98-8.78-26.32Z\"/>\n        \u003cpolygon points=\"44.07 46.26 51.1 46.26 50.21 48.85 52.05 48.85 50.05 55 41.18 55.02 44.07 46.26\"/>\n        \u003cpath d=\"M13.68,55c11.34-.92,21.35-3.11,28.06-8.5l1.9-3.26-4.33,13.12h8.41l-3.15,9.39c-8.78-6.69-19.33-9.75-30.89-10.75Z\"/>\n      ";
       const IDLE_LIMIT = 30 * 60 * 1000;
       const PREVIEWS = [
@@ -387,15 +397,22 @@
       function showView(hash) {
         let [name, sub = ""] = hash.split("/");
         if (!VIEWS[name]) name = "overview";
-        if (!SUBS[name]?.[sub]) sub = "";
+        if (name !== "creation" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
+        if (current.name === "creation" && name !== "creation" && draft?.changed) {
+          if (!confirm("Quitter sans enregistrer les changements de la création ?")) { history.replaceState(null, "", "#creation/" + draft.key); return; }
+          draft = null;
+        }
         current = { name, sub };
         document.querySelectorAll("[data-panel]").forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
         document.querySelectorAll(".nav[data-view]").forEach(link => {
           if (link.dataset.view === name && (link.dataset.sub || "") === sub) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
-          if (!link.dataset.sub && SUBS[link.dataset.view]) { link.classList.toggle("open", link.dataset.view === name); link.nextElementSibling.classList.toggle("open", link.dataset.view === name); }
+          const group = name === "creation" ? "portfolio" : name;
+          if (!link.dataset.sub && SUBS[link.dataset.view]) { link.classList.toggle("open", link.dataset.view === group); link.nextElementSibling.classList.toggle("open", link.dataset.view === group); }
         });
-        $("view-title").textContent = sub ? SUBS[name][sub] : VIEWS[name];
+        $("view-title").textContent = SUBS[name]?.[sub] || VIEWS[name];
         applySub();
+        $("save").hidden = $("refresh").hidden = name === "creation";
+        if (name === "creation") { if (draft?.key === sub) renderDraft(); else openDraft(sub || "new"); }
         if (name === "previews") renderPreviews();
       }
 
@@ -450,7 +467,7 @@
         ]);
         const added = portfolio.added.slice().reverse().map(item => tile({
           cover: item.images[0], title: french(item.title), category: french(item.category), description: french(item.description), state: item.hidden ? "Masquée" : "", actions: [
-            button("Modifier", () => openEditor({ item })),
+            button("Modifier", () => { location.hash = "#creation/" + item.id; }),
             button(item.hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, added: portfolio.added.map(entry => (entry.id === item.id ? { ...entry, hidden: !entry.hidden } : entry)) }, "Portfolio mis à jour."), true),
             button("Supprimer", async () => {
               if (!confirm("Supprimer définitivement « " + french(item.title) + " » et ses images ?")) return;
@@ -462,12 +479,12 @@
           const title = builtText(project, "title");
           return tile({ cover: project.cover, title, category: builtText(project, "category"), description: builtText(project, "description"), state: deleted ? "Supprimée" : hidden ? "Masquée" : "", actions: deleted
             ? [button("Restaurer", () => savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, false) }, "Création restaurée."))]
-            : [button("Modifier", () => openEditor({ project })),
+            : [button("Modifier", () => { location.hash = "#creation/" + project.slug; }),
                button(hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, hidden: toggle(portfolio.hidden, project.slug, !hidden) }, "Portfolio mis à jour."), true),
                button("Supprimer", () => confirm("Retirer « " + title + " » du portfolio ? (restaurable ici)") && savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, true), hidden: toggle(portfolio.hidden, project.slug, false) }, "Création retirée."), true)] });
         });
         const add = el("button", { className: "pf-new", type: "button" }, [el("b", { textContent: "+", ariaHidden: "true" }), el("span", { textContent: "Nouvelle création" })]);
-        add.addEventListener("click", () => openEditor({}));
+        add.addEventListener("click", () => { location.hash = "#creation/new"; });
         const first = el("div", { className: "pf-tile" }, [add]);
         first.dataset.sub = "added";
         added.forEach(node => { node.dataset.sub = "added"; });
@@ -476,65 +493,92 @@
         applySub();
       }
 
-      // Editor: texts in three languages; for added creations also the page layout, as blocks. An image slot is
-      // { url } once online, or { file, preview } until the save sends it.
-      let editing = {}, blocks = [];
-      const BLOCK_NAMES = { image: "Image pleine largeur", row: "Images côte à côte (3 au maximum)", text: "Texte" };
-      function openEditor({ item, project }) {
-        editing = { item, project };
-        const form = $("pf-form");
-        form.reset();
-        for (const key of FIELDS) for (const lang of LANGS) {
-          form.elements[key + "." + lang].value = project ? (portfolio.edits?.[project.slug]?.[key]?.[lang] || project[key][lang]) : (item?.[key]?.[lang] || "");
-        }
-        $("pf-dialog-title").textContent = item || project ? "Modifier « " + (item ? french(item.title) : builtText(project, "title")) + " »" : "Nouvelle création";
-        $("pf-builder").hidden = Boolean(project);
-        $("pf-built-hint").hidden = !project;
-        $("pf-submit").textContent = item || project ? "Enregistrer" : "Publier";
-        $("pf-status").textContent = "";
-        blocks = !item ? [{ type: "image", media: [] }]
-          : (item.blocks?.length ? item.blocks : item.images.map(url => ({ type: "image", url })))
-            .map(block => (block.type === "text" ? { type: "text", text: three(block.text) } : { type: block.type, media: (block.urls || [block.url]).map(url => ({ url })) }));
-        renderBlocks();
-        $("pf-dialog").showModal();
+      // Creation page (#creation/<id or slug>, #creation/new): drawn like on the portfolio and edited in place, in one
+      // language at a time. Blocks: image { slots: [slot] }, row { slots: up to 3 }, text { text }, keep { index } (a
+      // built block left as it is). A slot is { url } once online, or { file, preview } until the save sends it.
+      let draft = null;
+      const BLOCK_NAMES = { image: "Image", row: "Images côte à côte", text: "Texte" };
+      const KEEP_NAMES = { image: "Image du site", gallery: "Galerie du site", "file-video": "Vidéo du site", video: "Vidéo Vimeo", marquee: "Bandeau défilant", text: "Texte du site", button: "Bouton du site", row: "Rangée du site" };
+      const releasePreviews = () => { for (const block of draft?.blocks || []) for (const slot of block.slots || []) if (slot.preview) URL.revokeObjectURL(slot.preview); };
+      function openDraft(key) {
+        releasePreviews();
+        const item = portfolio.added.find(entry => entry.id === key);
+        const project = item ? null : PORTFOLIO_PROJECTS.find(entry => entry.slug === key);
+        const edit = project ? portfolio.edits?.[project.slug] || {} : {};
+        const texts = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, project ? (edit[field]?.[lang] || project[field][lang]) : (item?.[field]?.[lang] || "")]))]));
+        const fromSaved = list => list.map(block => (block.type === "text" ? { type: "text", text: three(block.text) }
+          : block.type === "keep" ? { type: "keep", index: block.index } : { type: block.type, slots: (block.urls || [block.url]).map(url => ({ url })) }));
+        const blocks = item ? fromSaved(item.blocks?.length ? item.blocks : item.images.map(url => ({ type: "image", url })))
+          : project ? (edit.blocks?.length ? fromSaved(edit.blocks) : project.modules.map((_, index) => ({ type: "keep", index })))
+          : [{ type: "image", slots: [] }];
+        draft = { key: item || project ? key : "new", item, project, texts, blocks, lang: draft?.lang || "fr", changed: false };
+        $("ed-status").textContent = "";
+        renderDraft();
       }
-      function renderBlocks() {
+      function renderDraft() {
+        const { texts, blocks, lang, project } = draft;
+        document.querySelectorAll('[name="ed-lang"]').forEach(radio => { radio.checked = radio.value === lang; });
+        const changed = () => { draft.changed = true; $("ed-status").textContent = "Modifications non enregistrées"; $("ed-status").className = "status"; };
+        const rerender = () => { changed(); renderDraft(); };
+        const write = (tag, className, values, placeholder, multiline) => {
+          const node = el(tag, { className: className + " ed-edit", contentEditable: "plaintext-only", textContent: values[lang] });
+          node.dataset.placeholder = placeholder;
+          node.addEventListener("input", () => { values[lang] = node.innerText; changed(); });
+          if (!multiline) node.addEventListener("keydown", event => { if (event.key === "Enter") event.preventDefault(); });
+          return node;
+        };
         const mini = (label, title, action) => { const b = el("button", { className: "pf-mini", type: "button", textContent: label, title, ariaLabel: title }); b.addEventListener("click", action); return b; };
-        let coverDone = false;
-        $("pf-blocks").replaceChildren(...blocks.map((block, index) => {
-          const move = step => () => { const target = index + step; if (target < 0 || target >= blocks.length) return; [blocks[index], blocks[target]] = [blocks[target], blocks[index]]; renderBlocks(); };
-          const head = el("div", { className: "pf-block-head" }, [el("span", { className: "mono", textContent: BLOCK_NAMES[block.type] }), el("div", { className: "pf-tools" }, [
-            mini("↑", "Monter le bloc", move(-1)), mini("↓", "Descendre le bloc", move(1)), mini("Retirer", "Retirer le bloc", () => { blocks.splice(index, 1); renderBlocks(); }),
-          ])]);
-          if (block.type === "text") {
-            const area = lang => {
-              const field = el("textarea", { className: "field", maxLength: 1200, value: block.text[lang] });
-              field.addEventListener("input", () => { block.text[lang] = field.value; });
-              return el("label", { className: "label", textContent: { fr: "Français", en: "Anglais", nl: "Néerlandais" }[lang] }, [field]);
-            };
-            return el("div", { className: "pf-block" }, [head, area("fr"), el("div", { className: "row" }, [area("en"), area("nl")])]);
+        const picker = (label, className, multiple, onFiles) => {
+          const input = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple });
+          input.addEventListener("change", () => onFiles([...input.files]));
+          return el("label", { className }, [input, el("span", { textContent: label })]);
+        };
+        const fileSlot = file => ({ file, preview: URL.createObjectURL(file) });
+        let coverDone = Boolean(project);
+        const figure = (url, tools) => {
+          const cover = !coverDone;
+          coverDone = true;
+          return el("figure", { className: "ed-figure" }, [el("img", { src: url, alt: "" }), ...(cover ? [el("span", { className: "pill", textContent: "Couverture" })] : []), el("div", { className: "ed-figure-tools" }, tools)]);
+        };
+        const nodes = blocks.map((block, index) => {
+          const move = step => () => { const target = index + step; if (target < 0 || target >= blocks.length) return; [blocks[index], blocks[target]] = [blocks[target], blocks[index]]; rerender(); };
+          const module = block.type === "keep" ? project?.modules[block.index] || {} : null;
+          const tools = el("div", { className: "ed-tools" }, [el("span", { className: "mono", textContent: module ? KEEP_NAMES[module.type] || "Bloc du site" : BLOCK_NAMES[block.type] }),
+            mini("↑", "Monter le bloc", move(-1)), mini("↓", "Descendre le bloc", move(1)), mini("Retirer", "Retirer le bloc", () => { blocks.splice(index, 1); rerender(); })]);
+          let body;
+          if (block.type === "text") body = write("div", "pf-text", block.text, "Écris le texte ici…", true);
+          else if (module) {
+            if (module.type === "image") body = figure(module.url, [picker("Remplacer l'image", "pf-mini ed-file", false, files => { if (files[0]) { blocks[index] = { type: "image", slots: [fileSlot(files[0])] }; rerender(); } })]);
+            else if (module.type === "file-video") body = el("figure", { className: "ed-figure" }, [el("img", { src: module.url, alt: "" }), el("span", { className: "pill", textContent: "Vidéo" })]);
+            else if (module.type === "video") body = el("div", { className: "ed-keep ed-video-box" }, [el("span", { textContent: "Vidéo Vimeo" })]);
+            else if (module.urls?.length) body = el("div", {}, [el("div", { className: "ed-row" }, module.urls.map(url => el("figure", { className: "ed-figure" }, [el("img", { src: url, alt: "", loading: "lazy" })]))),
+              ...(module.text ? [el("p", { className: "hint", textContent: module.text })] : [])]);
+            else body = el("div", { className: "ed-keep" }, [el("span", { textContent: module.text || KEEP_NAMES[module.type] || "Bloc du site" })]);
+          } else {
+            const max = block.type === "row" ? 3 : 1;
+            const cells = block.slots.map((slot, slotIndex) => figure(slot.preview || slot.url, [
+              picker("Remplacer", "pf-mini ed-file", false, files => { if (files[0]) { block.slots[slotIndex] = fileSlot(files[0]); rerender(); } }),
+              mini("×", "Retirer l'image", () => { block.slots.splice(slotIndex, 1); rerender(); }),
+            ]));
+            if (block.slots.length < max) cells.push(picker(block.slots.length ? "+ Ajouter une image" : "+ Choisir une image", "pf-pick", max > 1, files => {
+              for (const file of files.slice(0, max - block.slots.length)) block.slots.push(fileSlot(file));
+              rerender();
+            }));
+            body = el("div", { className: block.type === "row" ? "ed-row" : "" }, cells);
           }
-          const max = block.type === "row" ? 3 : 1;
-          const slots = block.media.map((slot, slotIndex) => {
-            const cover = !coverDone;
-            coverDone = true;
-            return el("div", { className: "pf-slot" }, [el("img", { src: slot.preview || slot.url, alt: "" }), ...(cover ? [el("span", { className: "pill", textContent: "Couverture" })] : []),
-              mini("×", "Retirer l'image", () => { block.media.splice(slotIndex, 1); renderBlocks(); })]);
-          });
-          if (block.media.length < max) {
-            const input = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple: max > 1 });
-            input.addEventListener("change", () => { for (const file of [...input.files].slice(0, max - block.media.length)) block.media.push({ file, preview: URL.createObjectURL(file) }); renderBlocks(); });
-            slots.push(el("label", { className: "pf-pick" }, [input, el("span", { textContent: block.media.length ? "+ Ajouter une image" : "+ Choisir une image" })]));
-          }
-          return el("div", { className: "pf-block" }, [head, el("div", { className: "pf-media" }, slots)]);
+          return el("section", { className: "ed-block" }, [tools, body]);
+        });
+        const adds = el("div", { className: "pf-adds ed-adds" }, [["image", "+ Image"], ["row", "+ Images côte à côte"], ["text", "+ Texte"]].map(([type, label]) => {
+          const b = el("button", { className: "button ghost", type: "button", textContent: label });
+          b.addEventListener("click", () => { blocks.push(type === "text" ? { type, text: three() } : { type, slots: [] }); rerender(); });
+          return b;
         }));
+        $("ed-page").replaceChildren(
+          el("header", { className: "ed-head" }, [write("span", "mono", texts.category, "Catégorie"), write("h1", "ed-title", texts.title, "Titre de la création"), write("p", "ed-lead", texts.description, "Description courte…", true)]),
+          el("div", { className: "ed-modules" }, nodes), adds);
+        $("view-title").textContent = project ? "Modifier « " + builtText(project, "title") + " »" : draft.item ? "Modifier « " + french(draft.item.title) + " »" : "Nouvelle création";
       }
-      document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => {
-        blocks.push(b.dataset.add === "text" ? { type: "text", text: three() } : { type: b.dataset.add, media: [] });
-        renderBlocks();
-      }));
-      $("pf-close").addEventListener("click", () => $("pf-dialog").close());
-      $("pf-dialog").addEventListener("close", () => { for (const block of blocks) for (const slot of block.media || []) if (slot.preview) URL.revokeObjectURL(slot.preview); });
+      document.querySelectorAll('[name="ed-lang"]').forEach(radio => radio.addEventListener("change", () => { draft.lang = radio.value; renderDraft(); }));
       // Same rules as the portfolio build: 1600 px wide at most, logo 8% of the short side (44 to 128 px), 40% margin,
       // half transparent, black on light corners and white on dark ones. Re-encoding through a canvas drops EXIF data.
       async function prepareImage(file, watermark) {
@@ -558,47 +602,57 @@
         }
         return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("encode"))), "image/webp", 0.82));
       }
-      $("pf-form").addEventListener("submit", async event => {
-        event.preventDefault();
-        const data = new FormData($("pf-form"));
-        const pick = name => String(data.get(name) || "").trim();
-        const { item, project } = editing;
-        if (project) {
-          // Only what differs from the built text is kept, so later changes to the built text still show.
-          const edit = Object.fromEntries(FIELDS.map(key => [key, Object.fromEntries(LANGS.map(lang => [lang, pick(key + "." + lang) === project[key][lang] ? "" : pick(key + "." + lang)]))]));
-          if (await savePortfolio({ ...portfolio, edits: { ...(portfolio.edits || {}), [project.slug]: edit } }, "Textes enregistrés.")) $("pf-dialog").close();
-          return;
-        }
-        const texts = Object.fromEntries(FIELDS.map(key => [key, Object.fromEntries(LANGS.map(lang => [lang, pick(key + "." + lang)]))]));
-        if (!texts.title.fr || !blocks.some(block => block.media?.length)) { $("pf-status").textContent = "Titre français et au moins une image requis."; return; }
-        $("pf-submit").disabled = true;
+      $("ed-save").addEventListener("click", async () => {
+        const { item, project, blocks } = draft;
+        const say = (text, kind = "") => { $("ed-status").textContent = text; $("ed-status").className = "status " + kind; };
+        const texts = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, (draft.texts[field][lang] || "").trim()]))]));
+        if (!project && (!texts.title.fr || !blocks.some(block => block.slots?.length))) { say("Titre français et au moins une image requis.", "bad"); return; }
+        $("ed-save").disabled = true;
         const sent = new Map();
         try {
-          const waiting = blocks.flatMap(block => block.media || []).filter(slot => slot.file);
+          const waiting = blocks.flatMap(block => block.slots || []).filter(slot => slot.file);
           for (const [index, slot] of waiting.entries()) {
-            $("pf-status").textContent = "Image " + (index + 1) + " / " + waiting.length + "…";
+            say("Image " + (index + 1) + " / " + waiting.length + "…");
             const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": "image/webp" }, body: await prepareImage(slot.file, $("pf-watermark").checked) });
             if (!response.ok) throw new Error(response.status === 413 ? "Image trop lourde après réduction." : "Envoi refusé (" + response.status + ").");
             sent.set(slot, (await response.json()).url);
           }
           const urlOf = slot => sent.get(slot) || slot.url;
           const content = blocks.map(block => {
-            if (block.type === "text") return LANGS.some(lang => block.text[lang].trim()) ? { type: "text", text: { ...block.text } } : null;
-            if (!block.media.length) return null;
-            return block.type === "image" ? { type: "image", url: urlOf(block.media[0]) } : { type: "row", urls: block.media.map(urlOf) };
+            if (block.type === "keep") return { type: "keep", index: block.index };
+            if (block.type === "text") return LANGS.some(lang => block.text[lang].trim()) ? { type: "text", text: Object.fromEntries(LANGS.map(lang => [lang, block.text[lang].trim()])) } : null;
+            if (!block.slots.length) return null;
+            return block.type === "image" ? { type: "image", url: urlOf(block.slots[0]) } : { type: "row", urls: block.slots.map(urlOf) };
           }).filter(Boolean);
-          const images = [...new Set(content.flatMap(block => block.urls || (block.url ? [block.url] : [])))];
-          const slug = texts.title.fr.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
-          const next = { id: item?.id || slug + "-" + Math.random().toString(36).slice(2, 7), hidden: item?.hidden || false, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images, blocks: content };
-          const saved = await savePortfolio({ ...portfolio, added: item ? portfolio.added.map(entry => (entry.id === item.id ? next : entry)) : [...portfolio.added, next] }, item ? "Création mise à jour." : "Création publiée.");
-          if (!saved) throw new Error("Échec de l'enregistrement.");
-          if (item) await dropMedia(item.images.filter(url => !images.includes(url)));
-          $("pf-dialog").close();
+          const mediaOf = list => list.flatMap(block => block.urls || (block.url ? [block.url] : []));
+          let next, before, key;
+          if (project) {
+            // Only what differs from the built page is kept: unchanged texts stay empty, an untouched layout stays [].
+            const untouched = content.length === project.modules.length && content.every((block, index) => block.type === "keep" && block.index === index);
+            const edit = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, texts[field][lang] === project[field][lang] ? "" : texts[field][lang]]))]));
+            edit.blocks = untouched ? [] : content;
+            before = mediaOf(portfolio.edits?.[project.slug]?.blocks || []);
+            key = project.slug;
+            next = { ...portfolio, edits: { ...(portfolio.edits || {}), [key]: edit } };
+          } else {
+            const slug = texts.title.fr.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
+            key = item?.id || slug + "-" + Math.random().toString(36).slice(2, 7);
+            const entry = { id: key, hidden: item?.hidden || false, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images: [...new Set(mediaOf(content))], blocks: content };
+            before = item ? item.images : [];
+            next = { ...portfolio, added: item ? portfolio.added.map(old => (old.id === key ? entry : old)) : [...portfolio.added, entry] };
+          }
+          if (!(await savePortfolio(next, "Création enregistrée."))) throw new Error("Échec de l'enregistrement.");
+          const kept = new Set(mediaOf(content));
+          await dropMedia(before.filter(url => !kept.has(url)));
+          draft.changed = false;
+          history.replaceState(null, "", "#creation/" + key);
+          openDraft(key);
+          say("Enregistré. En ligne d'ici 30 secondes.", "ok");
         } catch (error) {
-          $("pf-status").textContent = error.message || "Échec de l'envoi.";
+          say(error.message || "Échec de l'envoi.", "bad");
           await dropMedia([...sent.values()]);
         }
-        $("pf-submit").disabled = false;
+        $("ed-save").disabled = false;
       });
 
       // Pins: every card of Sources and Sales gets a pin button; pinned cards are copied into the overview (a snapshot,
@@ -943,6 +997,12 @@
         const chevron = svg("svg", { class: "chev", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "aria-hidden": "true" });
         chevron.append(svg("path", { d: "m9 6 6 6-6 6" }));
         parent.append(chevron);
+        // Sources, settings and texts only fold their sub-menu; Portfolio also opens its grid.
+        if (view !== "portfolio") parent.addEventListener("click", event => {
+          event.preventDefault();
+          parent.classList.toggle("open");
+          parent.nextElementSibling.classList.toggle("open");
+        });
         parent.after(el("div", { className: "subnav" }, Object.entries(subs).map(([sub, label]) => {
           const link = el("a", { className: "nav sub", href: "#" + view + "/" + sub, textContent: label });
           link.dataset.view = view; link.dataset.sub = sub;
