@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hxostnyuk7hqx2RnE8bV65rNh+0p7tcDucabbLfhT5Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-onlU6JsVmZVOBW4v7sDqO+yUUzxoZ2r7/rjMZJ2lPoc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -127,6 +127,25 @@
     .rights-group > .check span { font-weight: 700; }
     .rights-children { display: grid; gap: 6px; padding-left: 26px; }
     .otp-key { font: 700 18px/1.4 ui-monospace, monospace; letter-spacing: .08em; word-break: break-all; }
+    .assist { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; display: flex; flex-direction: column; width: min(420px, 100vw); border-left: 1px solid var(--line); background: var(--bg); box-shadow: -18px 0 40px rgb(0 0 0 / .25); }
+    .assist[hidden] { display: none; }
+    .assist-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .assist-close { width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
+    .assist-close:hover { color: var(--bg); background: var(--ink); }
+    .assist-hint { padding: 10px 16px 0; }
+    .chat { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
+    .chat-log { display: grid; gap: 10px; align-content: start; flex: 1; min-height: 0; overflow-y: auto; }
+    .chat-quick .seg { min-height: 30px; padding: 4px 10px; font-size: 12px; }
+    @media (min-width: 1200px) { body.assist-open .main { padding-right: 440px; } }
+    .bubble { padding: 14px 16px; border: 1px solid var(--line); background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .bubble.me { justify-self: end; max-width: 85%; color: var(--bg); background: var(--ink); border-color: var(--ink); }
+    .bubble .who { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: normal; }
+    .bubble.me .who { color: inherit; opacity: .7; }
+    .bubble .lib-actions { margin-top: 10px; white-space: normal; }
+    .chat-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chat-form { display: grid; gap: 8px; }
+    .chat-form textarea { width: 100%; min-height: 96px; }
+    .chat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .doc-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
     .doc-add .card { display: grid; gap: 10px; align-content: start; }
     .main { min-width: 0; padding: 0 32px 60px; }
@@ -294,7 +313,7 @@
       .lib-form { grid-template-columns: minmax(0, 1fr); } .lib-new { min-height: 90px; }
       .main { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
       #menu-toggle { display: none; }
-      .tabbar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-template-columns: repeat(4, 1fr); padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--line); background: var(--panel); }
+      .tabbar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--line); background: var(--panel); }
       .tabbar a, .tabbar button { display: grid; justify-items: center; gap: 2px; min-height: 58px; padding: 8px 4px; border: 0; background: transparent; color: var(--muted); font-size: 11px; text-decoration: none; cursor: pointer; }
       .tabbar svg { width: 22px; height: 22px; }
       .tabbar [aria-current="page"], .tabbar [aria-expanded="true"] { color: var(--ink); font-weight: 700; }
@@ -318,6 +337,7 @@
     <aside class="side" id="side" aria-label="Menu">
       <a class="brand" href="#home">JORDY ZERO <span>ADMIN</span></a>
       <button class="nav" id="finder-open" type="button">Rechercher <kbd>Ctrl K</kbd></button>
+      <button class="nav" type="button" id="nav-assistant" aria-controls="assist" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Assistant</button>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-shop">Boutique<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-shop" hidden>
       <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
@@ -343,6 +363,7 @@
         <h2 id="view-title">Vue d'ensemble</h2>
         <div class="save-zone">
           <span class="status" id="status" role="status"></span>
+          <button class="button ghost" id="assist-toggle" type="button" aria-controls="assist" aria-expanded="false">Assistant</button>
           <button class="button ghost" id="refresh" type="button">Actualiser</button>
           <button class="button" id="save" type="button" disabled data-owner>Enregistrer</button>
         </div>
@@ -511,9 +532,25 @@
         </div>
       </section>
     </main>
+    <aside class="assist" id="assist" aria-label="Assistant Claude" hidden>
+      <div class="assist-head"><b>Assistant</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
+      <p class="hint assist-hint">Claude répond à partir de ce que tu peux voir ici : chiffres, ventes, réglages, projets. Il ne change rien tout seul. Chaque question coûte quelques centimes.</p>
+      <div class="chat">
+          <div class="chat-quick" id="chat-quick"></div>
+          <div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <form class="chat-form" id="chat-form" autocomplete="off">
+            <textarea class="field" id="chat-input" maxlength="12000" placeholder="Pose ta question, ou colle un texte à corriger ou à traduire…" aria-label="Ta question"></textarea>
+            <div class="chat-bar">
+              <label class="check"><input type="checkbox" id="chat-projects"><span>Joindre mes pages projet</span></label>
+              <span><button class="button ghost" type="button" id="chat-new">Nouvelle conversation</button> <button class="button" type="submit" id="chat-send">Envoyer</button></span>
+            </div>
+          </form>
+        </div>
+    </aside>
     <nav class="tabbar" aria-label="Raccourcis">
       <a href="#home" id="tab-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</a>
       <button type="button" id="tab-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>Projets</button>
+      <button type="button" id="tab-assist" aria-controls="assist" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Assistant</button>
       <button type="button" id="tab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher</button>
       <button type="button" id="tab-menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
@@ -2868,7 +2905,7 @@ var qrcode = function() {
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
       let me = { owner: true }, lastView = "";
       const can = section => me.owner || (me.sections || []).includes(section);
-      const canShop = () => me.owner || (me.sections || []).length > 0;
+      const canShop = () => me.owner || me.shop === true;
       const SECTION_LABELS = [["visits", "Visites du site"], ["answers", "Réponses aux pop-ups"], ["sales", "Ventes Gumroad"], ["previews", "Aperçus du site"]];
       let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
@@ -2935,6 +2972,9 @@ var qrcode = function() {
           hide('.nav[data-view="sources"]:not([data-sub])', can("visits") || can("answers"));
           hide('.nav[data-view="sales"]', can("sales"));
           hide('.nav[data-view="previews"]', can("previews"));
+          hide("#nav-assistant", can("assistant"));
+          hide("#assist-toggle", can("assistant"));
+          hide("#tab-assist", can("assistant"));
         }
         const who = me.owner ? "Jordan" : me.name.charAt(0).toUpperCase() + me.name.slice(1);
         $("logout").replaceChildren(el("b", { textContent: who }), el("span", { className: "hint", textContent: " · Se déconnecter" }));
@@ -2955,6 +2995,7 @@ var qrcode = function() {
         }
         await Promise.all([loadPortfolio(), loadProjects()]);
         showView(location.hash.slice(1));
+        try { if (localStorage.getItem("jz-admin-assist") === "1") setAssist(true); } catch { /* storage blocked */ }
       }
 
       // Portfolio: hide / show / delete the built creations, and creations added here (images in the MEDIA store).
@@ -3534,6 +3575,7 @@ var qrcode = function() {
         };
         return el("div", { className: "rights" }, [
           group("Boutique : tout", "@shop", SECTION_LABELS.map(([section, label]) => check(label, "@" + section, sections.includes(section)))),
+          check("Assistant Claude : questions, textes, traductions", "@assistant", sections.includes("assistant")),
           group("Projets : tous, aussi les futurs", "*", projects.map(project => check(project.name, project.id, user.projects.includes("*") || user.projects.includes(project.id)))),
         ]);
       }
@@ -3676,6 +3718,83 @@ var qrcode = function() {
         $("comment-form").reset();
         showComments((await response.json()).comments, projectId, pageId);
       });
+      let chat = [];
+      const QUICK = [
+        ["Résumer mes chiffres", "Résume mes chiffres : visites, réponses aux pop-ups et ventes. Qu'est-ce qui marche, qu'est-ce qui ne marche pas ?"],
+        ["Corriger les fautes", "Corrige les fautes d'orthographe et de grammaire de ce texte, sans changer le style :\n\n"],
+        ["Traduire en anglais", "Traduis ce texte en anglais naturel :\n\n"],
+        ["Traduire en français", "Traduis ce texte en français naturel (vouvoiement pour les visiteurs) :\n\n"],
+        ["Idée de bandeau", "Propose un bandeau d'annonce pour le site, en français et en anglais, à propos de : "],
+      ];
+      function chatContext() {
+        const parts = [];
+        if (lastStats && can("answers")) parts.push("Réponses aux pop-ups (12 mois) : " + lastStats.total + " au total. Par source : " + JSON.stringify(lastStats.bySource) + ". Boutique : " + JSON.stringify(lastStats.sites?.shop?.bySource || {}) + ". Stickyverse : " + JSON.stringify(lastStats.sites?.stickyverse?.bySource || {}) + ". Textes « Autre » : " + JSON.stringify(lastStats.others.slice(0, 20)) + ". Par jour : " + JSON.stringify(lastStats.byDay));
+        if (lastStats?.visits && can("visits")) parts.push("Visites (12 mois) : " + JSON.stringify(lastStats.visits.totals) + ". Origine : " + JSON.stringify(lastStats.visits.bySource) + ". Pages : " + JSON.stringify(lastStats.visits.byPage) + ". Langues : " + JSON.stringify(lastStats.visits.byLang) + ". Appareils : " + JSON.stringify(lastStats.visits.byDevice) + ". Par jour : " + JSON.stringify(lastStats.visits.byDay));
+        if (products.length && can("sales")) parts.push("Produits Gumroad : " + JSON.stringify(products.map(product => ({ nom: product.name, prix: product.price, ventes: product.sales, revenu_usd: product.revenueCents / 100, publie: product.published }))));
+        if (me.owner && config) parts.push("Réglages en ligne : bandeau " + (config.banner?.enabled ? "« " + (config.banner.text.fr || config.banner.text.en) + " »" : "caché") + ", maintenance " + (config.maintenance?.enabled ? "activée" : "désactivée") + ".");
+        if (projects.length) parts.push("Projets : " + projects.map(project => project.name + " (pages : " + project.pages.map(page => page.title).join(", ") + ")").join(" ; "));
+        if ($("chat-projects").checked) for (const project of projects) for (const page of project.pages) {
+          const text = (new DOMParser().parseFromString(page.html, "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30000);
+          parts.push("Page « " + page.title + " » du projet « " + project.name + " » :\n" + text);
+        }
+        return parts.join("\n\n");
+      }
+      function renderChat() {
+        $("chat-log").replaceChildren(...chat.map(entry => {
+          const bubble = el("div", { className: "bubble" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "Claude" }), entry.content]);
+          if (entry.role === "assistant") {
+            const actions = el("div", { className: "lib-actions" });
+            const copy = el("button", { className: "button ghost", type: "button", textContent: "Copier" });
+            copy.addEventListener("click", () => navigator.clipboard.writeText(entry.content).then(() => status("Copié.", "ok"), () => status("Copie impossible.", "bad")));
+            actions.append(copy);
+            if (entry.banner && me.owner) {
+              const put = el("button", { className: "button", type: "button", textContent: "Mettre ce bandeau en ligne" });
+              put.addEventListener("click", () => {
+                if (!confirm("Mettre en ligne ce bandeau ?\n\nFR : " + entry.banner.fr + "\nEN : " + entry.banner.en)) return;
+                const item = pack(LIBS.banner, { text: { fr: entry.banner.fr, en: entry.banner.en }, link: "" });
+                saveLibrary(next => { next.saved.banners.unshift(item); LIBS.banner.show(next, item); }, "Bandeau en ligne d'ici 30 secondes.");
+              });
+              actions.append(put);
+            }
+            bubble.append(actions);
+          }
+          return bubble;
+        }));
+        if (!chat.length) $("chat-log").append(el("p", { className: "empty", textContent: "Choisis un raccourci au-dessus ou écris ta question." }));
+      }
+      $("chat-quick").replaceChildren(...QUICK.map(([label, text]) => {
+        const button = el("button", { className: "seg", type: "button", textContent: label });
+        button.addEventListener("click", () => { $("chat-input").value = text; $("chat-input").focus(); });
+        return button;
+      }));
+      $("chat-new").addEventListener("click", () => { chat = []; renderChat(); });
+      $("chat-input").addEventListener("keydown", event => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) $("chat-form").requestSubmit(); });
+      const CHAT_ERRORS = { 403: "Tu n'as pas accès à l'assistant.", 413: "Trop de texte d'un coup.", 429: "Trop de questions d'affilée : attends une minute.", 503: "L'assistant n'est pas encore relié (clé ANTHROPIC_API_KEY du serveur)." };
+      $("chat-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const question = $("chat-input").value.trim();
+        if (!question) return;
+        chat.push({ role: "user", content: question });
+        $("chat-input").value = "";
+        renderChat();
+        $("chat-send").disabled = true;
+        status("Claude réfléchit…");
+        try {
+          const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chat.map(({ role, content }) => ({ role, content })), context: chatContext() }) });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(CHAT_ERRORS[response.status] || (response.status === 401 ? "Code expiré : reconnecte-toi." : "L'assistant ne répond pas pour le moment."));
+          chat.push({ role: "assistant", content: data.reply || "(pas de réponse)", banner: data.banner });
+          status("", "");
+        } catch (error) {
+          chat.pop();
+          $("chat-input").value = question;
+          status(error.message, "bad");
+        } finally {
+          $("chat-send").disabled = false;
+          renderChat();
+        }
+      });
+      renderChat();
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
       const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
       function simplePage(kind, title, text, url = "") {
@@ -3943,8 +4062,18 @@ var qrcode = function() {
       });
       $("menu-toggle").addEventListener("click", () => setMenu(!$("side").classList.contains("open")));
       $("side").addEventListener("click", event => { if (event.target.closest("a[href]") && !event.defaultPrevented) setMenu(false); });
-      document.addEventListener("click", event => { if ($("side").classList.contains("open") && !event.target.closest("#side, #menu-toggle, .tabbar")) setMenu(false); });
-      document.addEventListener("keydown", event => { if (event.key === "Escape") setMenu(false); });
+      document.addEventListener("click", event => { if ($("side").classList.contains("open") && !event.target.closest("#side, #menu-toggle, .tabbar, #assist")) setMenu(false); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape") { setMenu(false); if (!$("assist").hidden && $("assist").contains(document.activeElement)) setAssist(false); } });
+      function setAssist(open) {
+        open = open && can("assistant");
+        $("assist").hidden = !open;
+        document.body.classList.toggle("assist-open", open);
+        for (const id of ["nav-assistant", "assist-toggle", "tab-assist"]) $(id).setAttribute("aria-expanded", String(open));
+        try { localStorage.setItem("jz-admin-assist", open ? "1" : ""); } catch { /* storage blocked */ }
+        if (open) { setMenu(false); $("chat-input").focus(); }
+      }
+      for (const id of ["nav-assistant", "assist-toggle", "tab-assist"]) $(id).addEventListener("click", event => { event.preventDefault(); setAssist($("assist").hidden); });
+      $("assist-close").addEventListener("click", () => setAssist(false));
       window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
       window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
       // Owner: the code (and the app code once it is on) is exchanged for a 12-hour session; accounts sign in directly.
