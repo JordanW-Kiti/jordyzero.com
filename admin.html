@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3Q7R9j3bw6FHcwje3ZIjZ5dRb8INbNxlQi7UA8MtDEc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xXthr5Luv4k6bz3EwdgLAe52A3lVrFx1L1E5Xg+RoGY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -78,7 +78,7 @@
     @media (prefers-reduced-motion: reduce) { .hello-title .w > span, .hello-bar, .news { animation: none; transform: none; opacity: 1; } }
     .brand { text-decoration: none; color: inherit; }
     .mbar { display: none; }
-    body.viewer [data-owner] { display: none !important; }
+    body.viewer [data-owner], body.not-owner [data-admin] { display: none !important; }
     .access-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
     .access-grid .card { display: grid; gap: 10px; align-content: start; }
     .rights { display: grid; gap: 8px; }
@@ -129,6 +129,16 @@
     .otp-key { font: 700 18px/1.4 ui-monospace, monospace; letter-spacing: .08em; word-break: break-all; }
     .assist { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; display: flex; flex-direction: column; width: min(var(--assist-w, 420px), 100vw); border-left: 1px solid var(--line); background: var(--bg); box-shadow: -18px 0 40px rgb(0 0 0 / .25); }
     .assist[hidden] { display: none; }
+    .assist:not([hidden]) { animation: assist-in .28s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes assist-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+    .assist-fab { position: fixed; right: 32px; bottom: 32px; z-index: 34; display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid var(--ink); color: var(--bg); background: var(--ink); box-shadow: 0 10px 30px rgb(0 0 0 / .35); cursor: pointer; transition: transform .28s cubic-bezier(.2, .8, .2, 1), opacity .2s ease; }
+    .assist-fab svg { width: 26px; height: 26px; transition: transform .28s ease; }
+    .assist-fab:hover svg { transform: rotate(18deg) scale(1.08); }
+    .assist-fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .assist-fab.gone { opacity: 0; transform: scale(.3) rotate(90deg); pointer-events: none; }
+    body:not(.signed-in) .assist-fab { display: none; }
+    @media (max-width: 900px) { .assist-fab { right: 20px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; } }
+    @media (prefers-reduced-motion: reduce) { .assist:not([hidden]), .assist-fab, .assist-fab svg { animation: none; transition: none; } }
     .assist-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
     .assist-close { width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
     .assist-close:hover { color: var(--bg); background: var(--ink); }
@@ -191,7 +201,11 @@
     @media (max-width: 900px) { .acc-row { grid-template-columns: minmax(0, 1fr); } }
     .row.pf-langs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 900px) { .row.pf-langs { grid-template-columns: minmax(0, 1fr); } }
-    .doc-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .doc-add { max-width: 760px; margin-top: 18px; }
+    .doc-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .doc-kind { display: grid; gap: 12px; margin-top: 18px; }
+    .doc-kind[hidden] { display: none; }
+    .doc-kind .button { justify-self: start; }
     .doc-add .card { display: grid; gap: 10px; align-content: start; }
     .main { min-width: 0; padding: 0 32px 60px; }
     .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0 14px; border-bottom: 2px solid var(--ink); background: var(--bg); }
@@ -395,7 +409,6 @@
     <aside class="side" id="side" aria-label="Menu">
       <a class="brand" href="#home">JORDY ZERO <span>ADMIN</span></a>
       <button class="nav" id="finder-open" type="button">Rechercher <kbd>Ctrl K</kbd></button>
-      <button class="nav" type="button" id="nav-assistant" aria-controls="assist" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Assistant</button>
       <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-shop">Boutique<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-shop" hidden>
@@ -412,8 +425,8 @@
       </div>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-projects">Projets<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-projects" hidden></div>
-      <button class="group" type="button" aria-expanded="false" aria-controls="group-access" data-owner>Accès<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      <div class="group-body" id="group-access" data-owner hidden>
+      <button class="group" type="button" aria-expanded="false" aria-controls="group-access" data-admin>Accès<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-access" data-admin hidden>
       <a class="nav" href="#access" data-view="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11l2 2 4-4"/></svg>Qui voit l'admin</a>
       </div>
       <div class="side-foot"><button class="nav" id="theme" type="button">Thème : automatique</button><button class="nav" id="logout" type="button">Se déconnecter</button></div>
@@ -425,7 +438,6 @@
         <h2 id="view-title">Vue d'ensemble</h2>
         <div class="save-zone">
           <span class="status" id="status" role="status"></span>
-          <button class="button ghost" id="assist-toggle" type="button" aria-controls="assist" aria-expanded="false">Assistant</button>
           <button class="button ghost" id="refresh" type="button">Actualiser</button>
           <button class="button" id="save" type="button" disabled data-owner>Enregistrer</button>
         </div>
@@ -562,14 +574,14 @@
           <form id="comment-form" autocomplete="off"><label class="label" style="width: 100%">Ta remarque sur cette page<textarea class="field" name="text" rows="3" maxlength="1000" required></textarea></label><button class="button" type="submit">Envoyer</button></form>
         </div>
         <div class="doc-add" id="doc-add" hidden>
-          <div class="card"><h3>Page</h3><p class="hint">Un fichier .html déjà fait : une étude, un plan, une maquette (par exemple préparé par Claude).</p><label class="button doc-file"><input type="file" id="doc-import" accept=".html,.htm,text/html"><span>Choisir un fichier .html</span></label></div>
-          <form class="card form" id="doc-note" autocomplete="off"><h3 id="doc-note-title">Note</h3><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Texte<textarea class="field" name="text" rows="9" required></textarea></label><button class="button" type="submit">Enregistrer la note</button></form>
-          <form class="card form" id="doc-link" autocomplete="off"><h3>Lien</h3><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Adresse<input class="field" name="url" type="url" placeholder="https://" required></label><label class="label">Pourquoi ce lien (facultatif)<textarea class="field" name="text" rows="3"></textarea></label><button class="button" type="submit">Ajouter le lien</button></form>
+          <div class="doc-kinds" role="group" aria-label="Que veux-tu ajouter ?"><button class="seg" type="button" data-kind="note" aria-pressed="true">Note</button><button class="seg" type="button" data-kind="link" aria-pressed="false">Lien</button><button class="seg" type="button" data-kind="page" aria-pressed="false">Page (.html)</button></div>
+          <div class="doc-kind" data-kind="page" hidden><p class="hint">Un fichier .html déjà fait : une étude, un plan, une maquette (par exemple préparé par Claude).</p><label class="button doc-file"><input type="file" id="doc-import" accept=".html,.htm,text/html"><span>Choisir un fichier .html</span></label></div>
+          <form class="form doc-kind" data-kind="note" id="doc-note" autocomplete="off"><h3 id="doc-note-title" hidden>Modifier la note</h3><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Texte<textarea class="field" name="text" rows="9" required></textarea></label><button class="button" type="submit">Enregistrer la note</button></form>
+          <form class="form doc-kind" data-kind="link" id="doc-link" autocomplete="off" hidden><label class="label">Titre<input class="field" name="title" maxlength="120" required></label><label class="label">Adresse<input class="field" name="url" type="url" placeholder="https://" required></label><label class="label">Pourquoi ce lien (facultatif)<textarea class="field" name="text" rows="3"></textarea></label><button class="button" type="submit">Ajouter le lien</button></form>
         </div>
       </section>
 
       <section data-panel="access" hidden>
-        <p class="hint">Les personnes ajoutées ici voient l'admin sans rien pouvoir modifier. Toi seul crées, changes ou supprimes un accès.</p>
         <h3 class="acc-title">Personnes qui ont accès</h3>
         <div id="access-list"></div>
         <form class="acc-row" id="access-new" autocomplete="off">
@@ -583,7 +595,6 @@
       </section>
 
       <section data-panel="pftexts" hidden>
-        <p class="hint">portfolio.jordyzero.com · un champ vide garde le texte d'origine (en gris). Enregistrer en haut à droite ; en ligne d'ici 30 secondes.</p>
         <div id="pf-texts"></div>
       </section>
 
@@ -602,6 +613,7 @@
         </div>
       </section>
     </main>
+    <button class="assist-fab" type="button" id="assist-fab" aria-controls="assist" aria-expanded="false" aria-label="Ouvrir l'assistant Claude" title="Assistant Claude"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18 14l.95 2.55L21.5 17.5l-2.55.95L18 21l-.95-2.55L14.5 17.5l2.55-.95z"/></svg></button>
     <aside class="assist" id="assist" aria-label="Assistant Claude" hidden>
       <div class="assist-grip" id="assist-grip" role="separator" aria-orientation="vertical" aria-label="Largeur de l'assistant (flèches gauche et droite)" tabindex="0"></div>
       <div class="assist-head"><b>Assistant</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
@@ -628,7 +640,6 @@
     <nav class="tabbar" aria-label="Raccourcis">
       <a href="#home" id="tab-home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</a>
       <button type="button" id="tab-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>Projets</button>
-      <button type="button" id="tab-assist" aria-controls="assist" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Assistant</button>
       <button type="button" id="tab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher</button>
       <button type="button" id="tab-menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
@@ -2985,8 +2996,9 @@ var qrcode = function() {
       const isoDay = date => date.toISOString().slice(0, 10);
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
       let me = { owner: true }, lastView = "";
-      const can = section => me.owner || (me.sections || []).includes(section);
-      const canShop = () => me.owner || me.shop === true;
+      const canEdit = () => me.owner || (me.sections || []).includes("edit");
+      const can = section => canEdit() || (me.sections || []).includes(section);
+      const canShop = () => canEdit() || me.shop === true;
       const SECTION_LABELS = [["visits", "Visites du site"], ["answers", "Réponses aux pop-ups"], ["sales", "Ventes Gumroad"], ["previews", "Aperçus du site"]];
       let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
@@ -3002,10 +3014,10 @@ var qrcode = function() {
       function showView(hash) {
         let [name, sub = ""] = hash.split("/");
         if (name === "overview") name = "home";
-        if (!VIEWS[name] || (!me.owner && (OWNER_VIEWS.includes(name) || (!canShop() && SHOP_VIEWS.includes(name))))) name = "home";
+        if (!VIEWS[name] || (name === "access" && !me.owner) || (!canEdit() && (OWNER_VIEWS.includes(name) || (!canShop() && SHOP_VIEWS.includes(name))))) name = "home";
         if (name === "sources" && !SUBS.sources[sub] && !can("visits")) sub = "answers";
         if (name !== "creation" && name !== "project" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
-        if (!me.owner && ((name === "sources" && !can(sub)) || (name === "sales" && !can("sales")) || (name === "previews" && !can("previews")))) { name = "home"; sub = ""; }
+        if (!canEdit() && ((name === "sources" && !can(sub)) || (name === "sales" && !can("sales")) || (name === "previews" && !can("previews")))) { name = "home"; sub = ""; }
         if (current.name === "creation" && name !== "creation" && draft?.changed) {
           if (!confirm("Quitter sans enregistrer les changements de la création ?")) { history.replaceState(null, "", "#creation/" + draft.key); return; }
           draft = null;
@@ -3044,7 +3056,9 @@ var qrcode = function() {
         if (!response.ok) { $("login-error").textContent = "Erreur du serveur (" + response.status + ")."; return; }
         me = await response.json();
         store.set(code);
-        document.body.classList.toggle("viewer", !me.owner);
+        document.body.classList.toggle("viewer", !canEdit());
+        document.body.classList.toggle("not-owner", !me.owner);
+        document.body.classList.add("signed-in");
         document.body.classList.toggle("no-shop", !canShop());
         if (!me.owner) {
           const hide = (selector, allowed) => { if (!allowed) document.querySelectorAll(selector).forEach(node => { node.style.display = "none"; }); };
@@ -3053,9 +3067,7 @@ var qrcode = function() {
           hide('.nav[data-view="sources"]:not([data-sub])', can("visits") || can("answers"));
           hide('.nav[data-view="sales"]', can("sales"));
           hide('.nav[data-view="previews"]', can("previews"));
-          hide("#nav-assistant", can("assistant"));
-          hide("#assist-toggle", can("assistant"));
-          hide("#tab-assist", can("assistant"));
+          hide("#assist-fab", can("assistant"));
         }
         const who = me.owner ? "Jordan" : me.name.charAt(0).toUpperCase() + me.name.slice(1);
         $("logout").replaceChildren(el("b", { textContent: who }), el("span", { className: "hint", textContent: " · Se déconnecter" }));
@@ -3599,7 +3611,7 @@ var qrcode = function() {
       async function loadProjects() {
         const response = await api("/v1/projects").catch(() => null);
         projects = response?.ok ? (await response.json()).projects : [];
-        if (!projects.length && me.owner) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
+        if (!projects.length && canEdit()) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
         renderProjectsNav();
       }
       async function saveProjects(next, message) {
@@ -3622,7 +3634,7 @@ var qrcode = function() {
           const open = current.name === "project" && current.sub === project.id;
           parent.classList.toggle("open", open);
           const pages = project.pages.map(page => { const link = el("a", { className: "nav sub", href: "#project/" + project.id + "/" + page.id, textContent: page.title }); link.dataset.page = project.id + "/" + page.id; return link; });
-          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, [...pages, ...(me.owner ? [el("a", { className: "nav sub add", href: "#project/" + project.id + "/add", textContent: "+ Ajouter" })] : [])])];
+          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, [...pages, ...(canEdit() ? [el("a", { className: "nav sub add", href: "#project/" + project.id + "/add", textContent: "+ Ajouter" })] : [])])];
         });
         const add = el("button", { className: "nav add", type: "button", textContent: "+ Nouveau projet" });
         add.addEventListener("click", async () => {
@@ -3632,13 +3644,13 @@ var qrcode = function() {
           while (projects.some(project => project.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
           if (await saveProjects([...projects, { id, name, pages: [] }], "Projet créé.")) location.hash = "#project/" + id;
         });
-        $("group-projects").replaceChildren(...links, ...(me.owner ? [add] : []));
+        $("group-projects").replaceChildren(...links, ...(canEdit() ? [add] : []));
         if (current.name === "project") renderProject(current.sub, location.hash.split("/")[2] || "");
       }
       function renderProject(projectId, pageId) {
         const project = projects.find(entry => entry.id === projectId) || projects[0];
         if (!project) return;
-        const adding = me.owner && (pageId === "add" || !project.pages.length);
+        const adding = canEdit() && (pageId === "add" || !project.pages.length);
         const page = adding ? null : project.pages.find(entry => entry.id === pageId) || project.pages[0];
         $("view-title").textContent = page ? page.title : adding ? "Ajouter à « " + project.name + " »" : project.name;
         $("doc-project").textContent = "Projets · " + project.name;
@@ -3648,7 +3660,8 @@ var qrcode = function() {
         $("doc-add-link").hidden = adding;
         $("doc-print").hidden = $("doc-delete").hidden = !page;
         $("doc-edit").hidden = !page || !page.html.includes('<meta name="jz-kind" content="note">');
-        if (adding && !$("doc-note").dataset.edit) $("doc-note-title").textContent = "Note";
+        $("doc-note-title").hidden = !$("doc-note").dataset.edit;
+        if (adding && $("doc-note").dataset.edit) setDocKind("note");
         if (!page) $("doc-frame").dataset.page = "";
         $("doc-comments").hidden = !page;
         if (page && $("doc-frame").dataset.page !== project.id + "/" + page.id) { $("doc-frame").srcdoc = page.html; $("doc-frame").dataset.page = project.id + "/" + page.id; loadComments(project.id, page.id); }
@@ -3659,6 +3672,7 @@ var qrcode = function() {
         document.querySelectorAll("#group-projects .subnav").forEach(box => box.classList.toggle("open", box.previousElementSibling.dataset.project === project.id));
       }
       function rightsBox(user = { sections: [], projects: [] }) {
+        // Off by default: the account only reads. On: it changes everything, except this access page.
         const sections = user.sections || [];
         const check = (label, value, checked) => el("label", { className: "check" }, [el("input", { type: "checkbox", value, checked }), el("span", { textContent: label })]);
         // The group box ticks or clears its whole list; it is half-ticked when only part of the list is.
@@ -3673,6 +3687,7 @@ var qrcode = function() {
           return el("div", { className: "rights-group" }, [head, list]);
         };
         return el("div", { className: "rights" }, [
+          check("Peut modifier (tout, sauf les accès)", "@edit", sections.includes("edit")),
           group("Boutique : tout", "@shop", SECTION_LABELS.map(([section, label]) => check(label, "@" + section, sections.includes(section)))),
           check("Assistant Claude : questions, textes, traductions", "@assistant", sections.includes("assistant")),
           group("Projets : tous, aussi les futurs", "*", projects.map(project => check(project.name, project.id, user.projects.includes("*") || user.projects.includes(project.id)))),
@@ -3755,7 +3770,7 @@ var qrcode = function() {
         $("access-list").replaceChildren(...(users.length ? users.map(user => {
           const rights = rightsBox(user);
           const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
-          return el("div", { className: "acc-row" }, [el("div", { className: "acc-who" }, [el("h3", { textContent: user.name }), seenLine(user), el("span", { className: "hint", textContent: "Créé le " + user.created + " · lecture seule" })]), rights, el("div", { className: "acc-actions" }, [
+          return el("div", { className: "acc-row" }, [el("div", { className: "acc-who" }, [el("h3", { textContent: user.name }), seenLine(user), el("span", { className: "hint", textContent: "Créé le " + user.created + (user.sections?.includes("edit") ? " · peut modifier" : " · lecture seule") })]), rights, el("div", { className: "acc-actions" }, [
             button("Enregistrer les droits", async () => {
               const saved = await api("/v1/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: user.name, ...readRights(rights) }) });
               status(saved.ok ? "Droits de " + user.name + " enregistrés." : ACCESS_ERRORS[saved.status] || "Échec de l'enregistrement.", saved.ok ? "ok" : "bad");
@@ -3795,7 +3810,7 @@ var qrcode = function() {
         const list = all.filter(comment => comment.page === pageId);
         $("comment-list").replaceChildren(...(list.length ? list.map(comment => {
           const who = el("div", { className: "who" }, [el("span", {}, [el("b", { textContent: comment.author === "jordan" ? "Jordan" : comment.author }), " · " + new Date(comment.at).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })])]);
-          if (me.owner) {
+          if (canEdit()) {
             const remove = el("button", { type: "button", textContent: "Supprimer" });
             remove.addEventListener("click", async () => {
               if (!confirm("Supprimer ce commentaire ?")) return;
@@ -3859,7 +3874,7 @@ var qrcode = function() {
         if (lastStats && can("answers")) parts.push("Réponses aux pop-ups (12 mois) : " + lastStats.total + " au total. Par source : " + JSON.stringify(lastStats.bySource) + ". Boutique : " + JSON.stringify(lastStats.sites?.shop?.bySource || {}) + ". Stickyverse : " + JSON.stringify(lastStats.sites?.stickyverse?.bySource || {}) + ". Textes « Autre » : " + JSON.stringify(lastStats.others.slice(0, 20)) + ". Par jour : " + JSON.stringify(lastStats.byDay));
         if (lastStats?.visits && can("visits")) parts.push("Visites (12 mois) : " + JSON.stringify(lastStats.visits.totals) + ". Origine : " + JSON.stringify(lastStats.visits.bySource) + ". Pages : " + JSON.stringify(lastStats.visits.byPage) + ". Langues : " + JSON.stringify(lastStats.visits.byLang) + ". Appareils : " + JSON.stringify(lastStats.visits.byDevice) + ". Par jour : " + JSON.stringify(lastStats.visits.byDay));
         if (products.length && can("sales")) parts.push("Produits Gumroad : " + JSON.stringify(products.map(product => ({ nom: product.name, prix: product.price, ventes: product.sales, revenu_usd: product.revenueCents / 100, publie: product.published }))));
-        if (me.owner && config) {
+        if (canEdit() && config) {
           parts.push("Réglages en ligne : bandeau " + (config.banner?.enabled ? "« " + (config.banner.text.fr || config.banner.text.en) + " »" : "caché") + ", maintenance " + (config.maintenance?.enabled ? "activée" : "désactivée") + ".");
           parts.push("Textes du site modifiables (clé [où] : français / anglais) :\n" + Object.entries(TEXT_LABELS).map(([key, label]) => key + " [" + label + "] : " + (config.texts?.[key]?.fr || TEXT_DEFAULTS[key]?.fr || "") + " / " + (config.texts?.[key]?.en || TEXT_DEFAULTS[key]?.en || "")).join("\n"));
         }
@@ -3872,7 +3887,7 @@ var qrcode = function() {
       }
       // Claude's changes, applied in one save; Undo puts the previous settings back (new notes stay, they can be deleted).
       async function applyActions(actions) {
-        if (!me.owner || !actions?.length) return null;
+        if (!canEdit() || !actions?.length) return null;
         if (dirty) return { done: [], error: "Rien changé : enregistre ou annule d'abord tes modifications en cours, puis redemande." };
         const before = structuredClone(config), done = [];
         const settings = actions.filter(action => action.kind !== "note");
@@ -3910,7 +3925,7 @@ var qrcode = function() {
           return line;
         }));
         if (thinking) $("chat-log").append(el("div", { className: "msg thinking", textContent: "Claude réfléchit" }));
-        if (!chat.length && !thinking) $("chat-log").append(el("p", { className: "empty", textContent: me.owner ? "Pose une question sur tes chiffres, colle un texte à corriger ou à traduire, ou demande une modification (bandeau, textes du site, note de projet)." : "Pose une question, ou colle un texte à corriger ou à traduire." }));
+        if (!chat.length && !thinking) $("chat-log").append(el("p", { className: "empty", textContent: canEdit() ? "Pose une question sur tes chiffres, colle un texte à corriger ou à traduire, ou demande une modification (bandeau, textes du site, note de projet)." : "Pose une question, ou colle un texte à corriger ou à traduire." }));
         $("chat-log").scrollTop = $("chat-log").scrollHeight;
       }
       const QUICK = [
@@ -3985,6 +4000,12 @@ var qrcode = function() {
         if (event.key === "ArrowRight") { event.preventDefault(); setAssistWidth(width - 30); }
       });
       renderChat();
+      // Add page: one kind at a time (note, link, .html page), chosen with the buttons on top.
+      function setDocKind(kind) {
+        document.querySelectorAll(".doc-kinds [data-kind]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.kind === kind)));
+        document.querySelectorAll(".doc-kind").forEach(box => { box.hidden = box.dataset.kind !== kind; });
+      }
+      document.querySelectorAll(".doc-kinds [data-kind]").forEach(button => button.addEventListener("click", () => setDocKind(button.dataset.kind)));
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
       const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
       function simplePage(kind, title, text, url = "") {
@@ -4029,7 +4050,8 @@ var qrcode = function() {
         $("doc-note").elements.title.value = page.title;
         $("doc-note").elements.text.value = doc.getElementById("note")?.textContent || "";
         $("doc-note").dataset.edit = page.id;
-        $("doc-note-title").textContent = "Modifier la note";
+        $("doc-note-title").hidden = false;
+        setDocKind("note");
         location.hash = "#project/" + project.id + "/add";
       });
       $("doc-import").addEventListener("change", async () => {
@@ -4215,7 +4237,7 @@ var qrcode = function() {
       }
       // Search: every menu entry the account can open, matched word by word without accents.
       function finderItems() {
-        return [...document.querySelectorAll("#side a.nav[href]")].filter(link => me.owner || !link.closest("[data-owner]")).map(link => {
+        return [...document.querySelectorAll("#side a.nav[href]")].filter(link => (me.owner || !link.closest("[data-admin]")) && (canEdit() || !link.closest("[data-owner]"))).map(link => {
           const holder = link.closest(".subnav")?.previousElementSibling;
           return { label: link.textContent.trim(), where: holder ? holder.textContent.trim() : link.closest(".group-body")?.previousElementSibling?.textContent.trim() || "", href: link.getAttribute("href") };
         });
@@ -4261,11 +4283,12 @@ var qrcode = function() {
         open = open && can("assistant");
         $("assist").hidden = !open;
         document.body.classList.toggle("assist-open", open);
-        for (const id of ["nav-assistant", "assist-toggle", "tab-assist"]) $(id).setAttribute("aria-expanded", String(open));
+        $("assist-fab").setAttribute("aria-expanded", String(open));
+        $("assist-fab").classList.toggle("gone", open);
         try { localStorage.setItem("jz-admin-assist", open ? "1" : ""); } catch { /* storage blocked */ }
         if (open) { setMenu(false); $("chat-input").focus(); if (!chats) loadChats(); }
       }
-      for (const id of ["nav-assistant", "assist-toggle", "tab-assist"]) $(id).addEventListener("click", event => { event.preventDefault(); setAssist($("assist").hidden); });
+      $("assist-fab").addEventListener("click", () => setAssist(true));
       $("assist-close").addEventListener("click", () => setAssist(false));
       window.addEventListener("hashchange", () => showView(location.hash.slice(1)));
       window.addEventListener("beforeunload", event => { if (dirty) event.preventDefault(); });
