@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-c70Ut+TIEz6yi8+IwsEAHCIo8NRIxcOlm7I0tL+Io7U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5X3l8CjARyQQuxIVVWXZBlKPMPJDZdNb9710xgauUXg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -214,6 +214,14 @@
     @media (max-width: 900px) { .acc-row { grid-template-columns: minmax(0, 1fr); } }
     .row.pf-langs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 900px) { .row.pf-langs { grid-template-columns: minmax(0, 1fr); } }
+    .ask-dialog { width: min(440px, calc(100vw - 32px)); padding: 26px; border: 1px solid var(--ink); color: var(--ink); background: var(--panel); box-shadow: 0 24px 60px rgb(0 0 0 / .45); }
+    .ask-dialog[open] { animation: ask-pop .2s cubic-bezier(.2, .8, .2, 1) both; }
+    .ask-dialog::backdrop { background: rgb(0 0 0 / .55); }
+    .ask-dialog p { margin: 0 0 16px; font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .ask-dialog .field { width: 100%; margin-bottom: 16px; }
+    .ask-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    @keyframes ask-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .ask-dialog[open] { animation: none; } }
     .doc-add { max-width: 760px; margin-top: 18px; }
     .doc-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
     .doc-kind { display: grid; gap: 12px; margin-top: 18px; }
@@ -658,6 +666,13 @@
       <button type="button" id="tab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher</button>
       <button type="button" id="tab-menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
+    <dialog class="ask-dialog" id="ask-dialog" aria-labelledby="ask-text">
+      <form method="dialog">
+        <p id="ask-text"></p>
+        <input class="field" id="ask-input" autocomplete="off" maxlength="80" hidden>
+        <div class="ask-actions"><button class="button ghost" value="cancel">Annuler</button><button class="button" value="ok" id="ask-ok">OK</button></div>
+      </form>
+    </dialog>
     <dialog class="finder" id="finder" aria-label="Rechercher dans l'admin">
       <input class="field" id="finder-q" placeholder="Aller à : page, projet, réglage…" autocomplete="off" aria-label="Rechercher">
       <div class="finder-list" id="finder-list"></div>
@@ -3034,8 +3049,10 @@ var qrcode = function() {
         if (name !== "creation" && name !== "project" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
         if (!canEdit() && ((name === "sources" && !can(sub)) || (name === "sales" && !can("sales")) || (name === "previews" && !can("previews")))) { name = "home"; sub = ""; }
         if (current.name === "creation" && name !== "creation" && draft?.changed) {
-          if (!confirm("Quitter sans enregistrer les changements de la création ?")) { history.replaceState(null, "", "#creation/" + draft.key); return; }
-          draft = null;
+          const target = hash;
+          history.replaceState(null, "", "#creation/" + draft.key);
+          askConfirm("Quitter sans enregistrer les changements de la création ?", "Quitter").then(leave => { if (leave) { draft = null; location.hash = target; } });
+          return;
         }
         current = { name, sub };
         document.querySelectorAll("[data-panel]").forEach(panel => { panel.hidden = panel.dataset.panel !== name; });
@@ -3161,7 +3178,7 @@ var qrcode = function() {
             button("Modifier", () => { location.hash = "#creation/" + item.id; }),
             button(item.hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, added: portfolio.added.map(entry => (entry.id === item.id ? { ...entry, hidden: !entry.hidden } : entry)) }, "Portfolio mis à jour."), true),
             button("Supprimer", async () => {
-              if (!confirm("Supprimer définitivement « " + french(item.title) + " » et ses images ?")) return;
+              if (!(await askConfirm("Supprimer définitivement « " + french(item.title) + " » et ses images ?"))) return;
               if (await savePortfolio({ ...portfolio, added: portfolio.added.filter(entry => entry.id !== item.id) }, "Création supprimée.")) await dropMedia(item.images);
             }, true),
           ] }));
@@ -3172,7 +3189,7 @@ var qrcode = function() {
             ? [button("Restaurer", () => savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, false) }, "Création restaurée."))]
             : [button("Modifier", () => { location.hash = "#creation/" + project.slug; }),
                button(hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, hidden: toggle(portfolio.hidden, project.slug, !hidden) }, "Portfolio mis à jour."), true),
-               button("Supprimer", () => confirm("Retirer « " + title + " » du portfolio ? (restaurable ici)") && savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, true), hidden: toggle(portfolio.hidden, project.slug, false) }, "Création retirée."), true)] });
+               button("Supprimer", async () => (await askConfirm("Retirer « " + title + " » du portfolio ? (restaurable ici)")) && savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, true), hidden: toggle(portfolio.hidden, project.slug, false) }, "Création retirée."), true)] });
         });
         const add = el("button", { className: "pf-new", type: "button" }, [el("b", { textContent: "+", ariaHidden: "true" }), el("span", { textContent: "Nouvelle création" })]);
         add.addEventListener("click", () => { location.hash = "#creation/new"; });
@@ -3653,7 +3670,7 @@ var qrcode = function() {
         });
         const add = el("button", { className: "nav add", type: "button", textContent: "+ Nouveau projet" });
         add.addEventListener("click", async () => {
-          const name = (prompt("Nom du projet ?") || "").trim();
+          const name = ((await askText("Nom du projet ?")) || "").trim();
           if (!name) return;
           let id = slugify(name, "projet");
           while (projects.some(project => project.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
@@ -3754,7 +3771,7 @@ var qrcode = function() {
         if (enabled) {
           const field = codeField();
           $("otp-card").replaceChildren(el("h3", { textContent: "Double authentification : activée" }), el("p", { className: "hint", textContent: "Ton compte demande le code de ton application à chaque connexion." }),
-            el("div", { className: "lib-actions" }, [field, button("Désactiver", () => { if (confirm("Désactiver la double authentification ?")) send({ action: "disable", otp: field.value.trim() }, () => { status("Double authentification désactivée.", "ok"); renderOtp(); }); }, true)]));
+            el("div", { className: "lib-actions" }, [field, button("Désactiver", async () => { if ((await askConfirm("Désactiver la double authentification ?"))) send({ action: "disable", otp: field.value.trim() }, () => { status("Double authentification désactivée.", "ok"); renderOtp(); }); }, true)]));
           return;
         }
         $("otp-card").replaceChildren(el("h3", { textContent: "Double authentification : désactivée" }),
@@ -3791,7 +3808,7 @@ var qrcode = function() {
               status(saved.ok ? "Droits de " + user.name + " enregistrés." : ACCESS_ERRORS[saved.status] || "Échec de l'enregistrement.", saved.ok ? "ok" : "bad");
             }),
             button("Supprimer l'accès", async () => {
-              if (!confirm("Supprimer l'accès de « " + user.name + " » ? Son code ne marchera plus.")) return;
+              if (!(await askConfirm("Supprimer l'accès de « " + user.name + " » ? Son code ne marchera plus."))) return;
               const gone = await api("/v1/users?name=" + encodeURIComponent(user.name), { method: "DELETE" });
               status(gone.ok ? "Accès supprimé." : "Échec de la suppression.", gone.ok ? "ok" : "bad");
               renderAccess();
@@ -3828,7 +3845,7 @@ var qrcode = function() {
           if (canEdit()) {
             const remove = el("button", { type: "button", textContent: "Supprimer" });
             remove.addEventListener("click", async () => {
-              if (!confirm("Supprimer ce commentaire ?")) return;
+              if (!(await askConfirm("Supprimer ce commentaire ?"))) return;
               const response = await api("/v1/comments?project=" + projectId + "&id=" + encodeURIComponent(comment.id), { method: "DELETE" });
               if (response.ok) showComments((await response.json()).comments, projectId, pageId);
             });
@@ -3877,7 +3894,7 @@ var qrcode = function() {
           const remove = el("button", { type: "button", textContent: "×", title: "Supprimer cette conversation" });
           remove.setAttribute("aria-label", "Supprimer « " + saved.title + " »");
           remove.addEventListener("click", async () => {
-            if (!confirm("Supprimer la conversation « " + saved.title + " » ?")) return;
+            if (!(await askConfirm("Supprimer la conversation « " + saved.title + " » ?"))) return;
             const response = await api("/v1/chats?id=" + encodeURIComponent(saved.id), { method: "DELETE" }).catch(() => null);
             if (response?.ok) { chats = (await response.json()).chats; if (chatId === saved.id) { chatId = null; chat = []; renderChat(); } renderHistory(); }
           });
@@ -4021,6 +4038,26 @@ var qrcode = function() {
         document.querySelectorAll(".doc-kind").forEach(box => { box.hidden = box.dataset.kind !== kind; });
       }
       document.querySelectorAll(".doc-kinds [data-kind]").forEach(button => button.addEventListener("click", () => setDocKind(button.dataset.kind)));
+      // Questions in a panel in the middle of the screen instead of the browser's own boxes.
+      function askDialog(message, { value = null, ok = "OK" } = {}) {
+        return new Promise(resolve => {
+          const dialog = $("ask-dialog"), input = $("ask-input");
+          $("ask-text").textContent = message;
+          input.hidden = value === null;
+          input.value = value ?? "";
+          $("ask-ok").textContent = ok;
+          dialog.returnValue = "";
+          dialog.addEventListener("close", () => {
+            const yes = dialog.returnValue === "ok";
+            resolve(value === null ? yes : yes ? input.value : null);
+          }, { once: true });
+          dialog.showModal();
+          if (value === null) $("ask-ok").focus(); else { input.focus(); input.select(); }
+        });
+      }
+      $("ask-input").addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); $("ask-dialog").close("ok"); } });
+      const askConfirm = (message, ok) => askDialog(message, { ok: ok || (/^(Supprimer|Retirer)/.test(message) ? "Supprimer" : /^Désactiver/.test(message) ? "Désactiver" : "OK") });
+      const askText = (message, value = "") => askDialog(message, { value });
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
       const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
       function simplePage(kind, title, text, url = "") {
@@ -4087,13 +4124,13 @@ var qrcode = function() {
         const project = currentProject();
         const pageId = $("doc-frame").dataset.page?.split("/")[1];
         const page = project?.pages.find(entry => entry.id === pageId);
-        if (!page || !confirm("Supprimer la page « " + page.title + " » ?")) return;
+        if (!page || !(await askConfirm("Supprimer la page « " + page.title + " » ?"))) return;
         $("doc-frame").dataset.page = "";
         if (await saveProjects(projects.map(entry => (entry.id === project.id ? { ...entry, pages: entry.pages.filter(item => item.id !== page.id) } : entry)), "Page supprimée.")) location.hash = "#project/" + project.id;
       });
       $("doc-rename").addEventListener("click", async () => {
         const project = currentProject();
-        const name = (prompt("Nouveau nom du projet ?", project?.name || "") || "").trim();
+        const name = ((await askText("Nouveau nom du projet ?", project?.name || "")) || "").trim();
         if (!project || !name) return;
         if (await saveProjects(projects.map(entry => (entry.id === project.id ? { ...entry, name } : entry)), "Projet renommé.")) renderProject(project.id, "");
       });
@@ -4158,7 +4195,7 @@ var qrcode = function() {
           return card(on, lib.title(item), lib.detail(item), lib.image?.(item), [
             on ? button("Retirer du site", () => saveLibrary(lib.hide, "Retiré du site.")) : button("Afficher sur le site", () => saveLibrary(c => lib.show(c, item), "En ligne d'ici 30 secondes."), false),
             button("Modifier", () => { libEdit = { kind, index }; renderLibrary(kind); }),
-            button("Supprimer", () => confirm("Supprimer « " + lib.title(item) + " » de la liste ?") && saveLibrary(c => { if (on) lib.hide(c); c.saved[lib.key] = c.saved[lib.key].filter((_, i) => i !== index); }, "Supprimé.")),
+            button("Supprimer", async () => (await askConfirm("Supprimer « " + lib.title(item) + " » de la liste ?")) && saveLibrary(c => { if (on) lib.hide(c); c.saved[lib.key] = c.saved[lib.key].filter((_, i) => i !== index); }, "Supprimé.")),
           ]);
         });
         const add = el("button", { className: "lib-new", type: "button" }, [el("b", { textContent: "+", ariaHidden: "true" }), el("span", { textContent: "Créer" })]);
@@ -4217,7 +4254,7 @@ var qrcode = function() {
         }
       });
       $("refresh").addEventListener("click", async () => {
-        if (dirty && !confirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?")) return;
+        if (dirty && !(await askConfirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?"))) return;
         if (canShop()) {
           const response = await api("/v1/source/stats");
           if (response.ok) renderStats(await response.json());
