@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-onlU6JsVmZVOBW4v7sDqO+yUUzxoZ2r7/rjMZJ2lPoc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3Q7R9j3bw6FHcwje3ZIjZ5dRb8INbNxlQi7UA8MtDEc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -127,7 +127,7 @@
     .rights-group > .check span { font-weight: 700; }
     .rights-children { display: grid; gap: 6px; padding-left: 26px; }
     .otp-key { font: 700 18px/1.4 ui-monospace, monospace; letter-spacing: .08em; word-break: break-all; }
-    .assist { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; display: flex; flex-direction: column; width: min(420px, 100vw); border-left: 1px solid var(--line); background: var(--bg); box-shadow: -18px 0 40px rgb(0 0 0 / .25); }
+    .assist { position: fixed; top: 0; right: 0; bottom: 0; z-index: 35; display: flex; flex-direction: column; width: min(var(--assist-w, 420px), 100vw); border-left: 1px solid var(--line); background: var(--bg); box-shadow: -18px 0 40px rgb(0 0 0 / .25); }
     .assist[hidden] { display: none; }
     .assist-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
     .assist-close { width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
@@ -136,7 +136,41 @@
     .chat { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); }
     .chat-log { display: grid; gap: 10px; align-content: start; flex: 1; min-height: 0; overflow-y: auto; }
     .chat-quick .seg { min-height: 30px; padding: 4px 10px; font-size: 12px; }
-    @media (min-width: 1200px) { body.assist-open .main { padding-right: 440px; } }
+    @media (min-width: 1200px) { body.assist-open .main { padding-right: calc(var(--assist-w, 420px) + 20px); } }
+    .assist-grip { position: absolute; top: 0; bottom: 0; left: -5px; width: 10px; cursor: ew-resize; touch-action: none; }
+    .assist-grip:hover, .assist-grip:focus-visible { background: color-mix(in srgb, var(--ink) 25%, transparent); outline: none; }
+    .chat-form { position: relative; display: grid; gap: 0; border: 1px solid var(--line); background: var(--panel); }
+    .chat-form:focus-within { border-color: var(--ink); }
+    .chat-form textarea { width: 100%; min-height: 72px; max-height: 40vh; resize: none; overflow-y: auto; padding: 12px 14px 4px; border: 0; color: var(--ink); background: transparent; font: inherit; outline: none; }
+    .chat-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px; }
+    .chat-flag { color: var(--muted); font-size: 12px; }
+    .chat-icon, .chat-send { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; color: var(--ink); background: transparent; cursor: pointer; }
+    .chat-icon:hover, .chat-icon[aria-expanded="true"] { border-color: var(--line); background: var(--soft); }
+    .chat-icon svg, .chat-send svg { width: 18px; height: 18px; }
+    .chat-send { margin-left: auto; color: var(--bg); background: var(--ink); }
+    .chat-send:disabled { opacity: .35; cursor: default; }
+    .chat-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; max-height: 60vh; overflow-y: auto; padding: 6px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
+    .chat-menu[hidden] { display: none; }
+    .chat-menu button { padding: 9px 10px; border: 0; color: var(--ink); background: transparent; text-align: left; cursor: pointer; font: inherit; }
+    .chat-menu button:hover, .chat-menu button:focus-visible { background: var(--soft); outline: none; }
+    .chat-menu-check { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; cursor: pointer; }
+    .chat-menu-check input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--ink); }
+    .chat-menu-check small { display: block; color: var(--muted); font-size: 12px; }
+    .chat-menu-title { padding: 10px 10px 4px; border-top: 1px solid var(--line); margin-top: 4px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    #chat-quick, #chat-history { display: grid; }
+    .chat-history-row { display: flex; align-items: center; }
+    .chat-history-row > button:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-history-row small { margin-left: 6px; color: var(--muted); font-size: 11px; }
+    .chat-history-row > button:last-child { color: var(--muted); }
+    .chat-history-row.current > button:first-child { font-weight: 700; }
+    .msg { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .msg .who { display: block; margin-bottom: 2px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .msg.me { color: var(--muted); }
+    .msg-done { margin-top: 6px; color: var(--ok); font-size: 13px; white-space: normal; }
+    .msg-done button { margin-left: 8px; border: 0; padding: 0; background: none; color: var(--ink); text-decoration: underline; cursor: pointer; font: inherit; }
+    .thinking { color: var(--muted); }
+    .thinking::after { content: ""; animation: thinking-dots 1.2s steps(4) infinite; }
+    @keyframes thinking-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
     .bubble { padding: 14px 16px; border: 1px solid var(--line); background: var(--panel); white-space: pre-wrap; overflow-wrap: anywhere; }
     .bubble.me { justify-self: end; max-width: 85%; color: var(--bg); background: var(--ink); border-color: var(--ink); }
     .bubble .who { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: normal; }
@@ -146,6 +180,17 @@
     .chat-form { display: grid; gap: 8px; }
     .chat-form textarea { width: 100%; min-height: 96px; }
     .chat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .acc-title { margin: 30px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .acc-row { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr) auto; gap: 16px 40px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .acc-row .rights { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 32px; align-items: start; }
+    .acc-who { display: grid; gap: 6px; align-content: start; }
+    .acc-who h3 { margin: 0; }
+    .acc-actions { display: grid; gap: 6px; }
+    .acc-plain { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .acc-plain h3 { margin-top: 0; }
+    @media (max-width: 900px) { .acc-row { grid-template-columns: minmax(0, 1fr); } }
+    .row.pf-langs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 900px) { .row.pf-langs { grid-template-columns: minmax(0, 1fr); } }
     .doc-add { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
     .doc-add .card { display: grid; gap: 10px; align-content: start; }
     .main { min-width: 0; padding: 0 32px 60px; }
@@ -318,6 +363,19 @@
       .tabbar svg { width: 22px; height: 22px; }
       .tabbar [aria-current="page"], .tabbar [aria-expanded="true"] { color: var(--ink); font-weight: 700; }
     }
+
+    /* Every checkbox of the dashboard is a switch; choice buttons (radios) show only the pill, not the dot. */
+    input[type="checkbox"] { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 38px; height: 22px; margin: 0; border: 1px solid var(--ink); border-radius: 0; background: var(--bg); cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+    input[type="checkbox"]::before { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 0; background: var(--ink); transition: transform .18s ease, background .18s ease; }
+    input[type="checkbox"]:checked { border-color: var(--ink); background: var(--ink); }
+    input[type="checkbox"]:checked::before { transform: translateX(16px); background: var(--bg); }
+    input[type="checkbox"]:indeterminate { border-color: var(--ink); }
+    input[type="checkbox"]:indeterminate::before { transform: translateX(8px); background: var(--ink); }
+    input[type="checkbox"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    input[type="checkbox"]:disabled { opacity: .4; cursor: default; }
+    @media (prefers-reduced-motion: reduce) { input[type="checkbox"], input[type="checkbox"]::before { transition: none; } }
+    .choice input[type="radio"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .choice label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -338,15 +396,19 @@
       <a class="brand" href="#home">JORDY ZERO <span>ADMIN</span></a>
       <button class="nav" id="finder-open" type="button">Rechercher <kbd>Ctrl K</kbd></button>
       <button class="nav" type="button" id="nav-assistant" aria-controls="assist" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Assistant</button>
+      <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-shop">Boutique<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-shop" hidden>
       <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
       <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
       <a class="nav" href="#settings" data-view="settings" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
       <a class="nav" href="#texts" data-view="texts" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
-      <a class="nav" href="#portfolio" data-view="portfolio" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Portfolio</a>
-      <a class="nav" href="#previews" data-view="previews"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14"/><path d="M8 21h8"/></svg>Aperçus</a>
       <a class="nav" href="#tools" data-view="tools" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
+      </div>
+      <button class="group" type="button" aria-expanded="false" aria-controls="group-portfolio" data-owner>Portfolio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-portfolio" data-owner hidden>
+      <a class="nav" href="#portfolio" data-view="portfolio" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Créations</a>
+      <a class="nav" href="#pftexts" data-view="pftexts" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
       </div>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-projects">Projets<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-projects" hidden></div>
@@ -508,13 +570,21 @@
 
       <section data-panel="access" hidden>
         <p class="hint">Les personnes ajoutées ici voient l'admin sans rien pouvoir modifier. Toi seul crées, changes ou supprimes un accès.</p>
-        <div class="access-grid">
-          <form class="card form" id="access-new" autocomplete="off"><h3>Nouvel accès</h3><label class="label">Nom d'utilisateur<input class="field" name="name" maxlength="30" pattern="[A-Za-z0-9\-]{2,30}" required placeholder="oncle" autocapitalize="none"></label><p class="hint">Lettres, chiffres et tirets. Ce qu'il peut voir :</p><div id="access-rights"></div><button class="button" type="submit">Créer l'accès</button></form>
-          <div class="card access-code" id="access-code" role="status" hidden></div>
-        </div>
-        <div class="card" id="otp-card" style="margin-top: 12px"></div>
-        <div class="access-grid" id="access-list"></div>
-        <div class="card" style="margin-top: 12px"><h3>Activité récente</h3><span class="mono">Pages ouvertes par les accès · 200 dernières</span><table class="activity"><tbody id="activity"></tbody></table></div>
+        <h3 class="acc-title">Personnes qui ont accès</h3>
+        <div id="access-list"></div>
+        <form class="acc-row" id="access-new" autocomplete="off">
+          <div class="acc-who"><h3>Nouvel accès</h3><label class="label">Nom d'utilisateur<input class="field" name="name" maxlength="30" pattern="[A-Za-z0-9\-]{2,30}" required placeholder="oncle" autocapitalize="none"></label><span class="hint">Lettres, chiffres et tirets.</span></div>
+          <div id="access-rights"></div>
+          <div class="acc-actions"><button class="button" type="submit">Créer l'accès</button></div>
+        </form>
+        <div class="card access-code" id="access-code" role="status" hidden></div>
+        <div class="acc-plain" id="otp-card"></div>
+        <div class="acc-plain"><h3>Activité récente</h3><span class="mono">Pages ouvertes par les accès · 200 dernières</span><table class="activity"><tbody id="activity"></tbody></table></div>
+      </section>
+
+      <section data-panel="pftexts" hidden>
+        <p class="hint">portfolio.jordyzero.com · un champ vide garde le texte d'origine (en gris). Enregistrer en haut à droite ; en ligne d'ici 30 secondes.</p>
+        <div id="pf-texts"></div>
       </section>
 
       <section data-panel="previews" hidden>
@@ -533,16 +603,24 @@
       </section>
     </main>
     <aside class="assist" id="assist" aria-label="Assistant Claude" hidden>
+      <div class="assist-grip" id="assist-grip" role="separator" aria-orientation="vertical" aria-label="Largeur de l'assistant (flèches gauche et droite)" tabindex="0"></div>
       <div class="assist-head"><b>Assistant</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
-      <p class="hint assist-hint">Claude répond à partir de ce que tu peux voir ici : chiffres, ventes, réglages, projets. Il ne change rien tout seul. Chaque question coûte quelques centimes.</p>
       <div class="chat">
-          <div class="chat-quick" id="chat-quick"></div>
           <div class="chat-log" id="chat-log" aria-live="polite"></div>
           <form class="chat-form" id="chat-form" autocomplete="off">
-            <textarea class="field" id="chat-input" maxlength="12000" placeholder="Pose ta question, ou colle un texte à corriger ou à traduire…" aria-label="Ta question"></textarea>
+            <textarea id="chat-input" rows="3" maxlength="12000" placeholder="Demande, corrige, traduis ou fais modifier…" aria-label="Ta question (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
             <div class="chat-bar">
-              <label class="check"><input type="checkbox" id="chat-projects"><span>Joindre mes pages projet</span></label>
-              <span><button class="button ghost" type="button" id="chat-new">Nouvelle conversation</button> <button class="button" type="submit" id="chat-send">Envoyer</button></span>
+              <button class="chat-icon" type="button" id="chat-more" aria-haspopup="menu" aria-expanded="false" aria-controls="chat-menu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <span class="chat-flag" id="chat-flag" hidden>Pages projet jointes</span>
+              <button class="chat-send" type="submit" id="chat-send" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+            </div>
+            <div class="chat-menu" id="chat-menu" role="menu" hidden>
+              <button type="button" role="menuitem" id="chat-new">Nouvelle conversation</button>
+              <label class="chat-menu-check"><input type="checkbox" id="chat-projects"><span>Joindre mes pages projet<small>Claude lit aussi le texte de tes études et notes (un peu plus cher)</small></span></label>
+              <span class="chat-menu-title">Raccourcis</span>
+              <div id="chat-quick"></div>
+              <span class="chat-menu-title">Anciennes conversations</span>
+              <div id="chat-history"></div>
             </div>
           </form>
         </div>
@@ -575,9 +653,12 @@
         texts: { hero: "Accueil · Hero", about: "Accueil · À propos" },
         portfolio: { added: "Ajoutées ici", built: "Créations du site" },
       };
-      const VIEWS = { home: "Accueil", overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils", access: "Qui voit l'admin" };
+      const VIEWS = { home: "Accueil", overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils", access: "Qui voit l'admin", pftexts: "Textes du portfolio" };
+      const PORTFOLIO_TEXT_DEFAULTS = {"eyebrow":{"fr":"PORTFOLIO / 2026","nl":"PORTFOLIO / 2026","en":"PORTFOLIO / 2026"},"role":{"fr":"Designer graphique.","nl":"Grafisch ontwerper.","en":"Graphic designer."},"about":{"fr":"Étudiant en design graphique à Howest, en Belgique, je suis passionné par le branding, le motion design et les visuels créatifs. J'apprends à créer des designs forts, comme un professionnel, tout en développant mon propre style.","nl":"Ik studeer Grafisch Ontwerp aan Howest in België en heb een passie voor branding, motion design en creatieve beelden. Als student leer ik krachtige ontwerpen maken zoals een professional en ontwikkel ik mijn eigen stijl.","en":"I'm a Graphic Design student at Howest in Belgium, with a passion for branding, motion design and creative visuals. As a student designer, I'm learning to create impactful designs as a professional and to develop my own style."},"workTitle":{"fr":"Créations","nl":"Creaties","en":"Creations"},"aboutTitle":{"fr":"À propos","nl":"Over mij","en":"About"},"workButton":{"fr":"Voir les créations","nl":"Bekijk de creaties","en":"See the creations"},"storeButton":{"fr":"JORDY ZERO SHOP","nl":"JORDY ZERO SHOP","en":"JORDY ZERO SHOP"},"contactTitle":{"fr":"Travaillons ensemble.","nl":"Laten we samenwerken.","en":"Let's work together."},"contactText":{"fr":"Une idée, une collaboration ou une question ? Écris-moi sur mes réseaux, juste en dessous.","nl":"Een idee, een samenwerking of een vraag? Stuur me een bericht via mijn sociale media, hieronder.","en":"An idea, a collaboration or a question? Send me a message on my socials, just below."}};
+      const PF_TEXT_LABELS = { eyebrow: "Accueil · petite ligne du haut", role: "Métier (sous le nom)", workButton: "Accueil · bouton des créations", storeButton: "Lien vers la boutique",
+        aboutTitle: "À propos · petite ligne", about: "À propos · paragraphe", workTitle: "Page des créations · titre", contactTitle: "Contact · titre", contactText: "Contact · texte" };
       // Read-only accounts never open these; without shop rights they only see their projects.
-      const OWNER_VIEWS = ["settings", "texts", "portfolio", "creation", "tools", "access"], SHOP_VIEWS = ["overview", "sources", "sales", "previews"];
+      const OWNER_VIEWS = ["settings", "texts", "portfolio", "pftexts", "creation", "tools", "access"], SHOP_VIEWS = ["overview", "sources", "sales", "previews"];
       const PORTFOLIO_PROJECTS = [{"slug":"stickyverse","title":{"fr":"Stickyverse","nl":"Stickyverse","en":"Stickyverse"},"category":{"fr":"Application / UI","nl":"App / UI","en":"App / UI"},"description":{"fr":"Stickyverse transforme ton bureau Windows ou macOS en un mur de Post-it. Notes, tâches, rappels et projets restent sous les yeux pendant que tu travailles. J'en ai fait le design, l'interface et le développement.","nl":"Stickyverse verandert je Windows- of macOS-bureaublad in een muur vol sticky notes. Notities, taken, herinneringen en projecten blijven in zicht terwijl je werkt. Het design, de interface en de ontwikkeling heb ik zelf gedaan.","en":"Stickyverse turns your Windows or macOS desktop into a wall of sticky notes. Notes, tasks, reminders and projects stay in sight while you work. I did the design, the interface and the development."},"cover":"https://portfolio.jordyzero.com/media/stickyverse/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/stickyverse/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/stickyverse/video-01.webp"},{"type":"row","urls":[],"text":"Télécharger Stickyver e gratuitement · Me  autre  création"}]},{"slug":"starry-tako","title":{"fr":"Starry Tako","nl":"Starry Tako","en":"Starry Tako"},"category":{"fr":"Packaging / mascotte / web","nl":"Packaging / mascotte / web","en":"Packaging / mascot / web"},"description":{"fr":"Starry Tako est mon concept d'emballage de biscuits coloré pour OOGBITES. J'ai créé la mascotte, le packaging et le site web, pour des enfants fascinés par l'espace et la technologie.","nl":"Starry Tako is mijn kleurrijke verpakkingsconcept voor koekjes van OOGBITES. Ik ontwierp de mascotte, de verpakking en de website voor kinderen die gefascineerd zijn door de ruimte en technologie.","en":"Starry Tako is my colourful cookie packaging concept for OOGBITES, where I designed the mascot, packaging and the website for kids who are fascinated by space and technology."},"cover":"https://portfolio.jordyzero.com/media/starry-tako/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/07.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/starry-tako/08.webp"},{"type":"video"}]},{"slug":"imers","title":{"fr":"IMERS","nl":"IMERS","en":"IMERS"},"category":{"fr":"Branding / motion / web","nl":"Branding / motion / web","en":"Branding / motion / web"},"description":{"fr":"IMERS est un projet de branding fictif pour le musée MSK de Gand, qui fait découvrir l'art classique aux jeunes créatifs de façon contemporaine. Le but : une marque créative et immersive, inspirée des peintures médiévales du musée, qui prend vie dans des affiches, des animations et un site web.","nl":"IMERS is een fictief brandingproject voor het MSK Gent dat jonge creatievelingen op een eigentijdse manier kennis laat maken met klassieke kunst. Het doel: een creatief, meeslepend merk, geïnspireerd op de middeleeuwse schilderijen van het museum, dat tot leven komt in affiches, animaties en webdesign.","en":"IMERS is a fictional branding project for MSK Ghent museum that introduces young creatives to classical art in a contemporary way. The goal is to create a creative, immersive brand inspired by the museum's medieval paintings, brought to life through posters, animations and web design."},"cover":"https://portfolio.jordyzero.com/media/imers/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/imers/06.webp"},{"type":"video"},{"type":"video"}]},{"slug":"para-ti","title":{"fr":"Para Ti","nl":"Para Ti","en":"Para Ti"},"category":{"fr":"Identité visuelle","nl":"Visuele identiteit","en":"Visual identity"},"description":{"fr":"Para Ti est une petite épicerie de quartier automatisée où l'on achète des produits frais et locaux. Pour donner un coup d'éclat à la marque, j'ai créé une toute nouvelle identité visuelle : logo, palette de couleurs, carte de visite, typographie et visuels pour les réseaux sociaux, en gardant l'ambiance chaleureuse et conviviale de leurs magasins.","nl":"Para Ti is een kleine geautomatiseerde buurtwinkel waar je verse, lokale producten koopt. Om het merk een glow-up te geven, ontwierp ik een volledig nieuwe visuele identiteit: logo, kleurenpalet, visitekaartje, typografie en socialemedia-visuals, die de warme buurtsfeer rond hun winkels blijft uitstralen.","en":"Para Ti is a small automated neighbourhood store where you can buy fresh, local food. To give their brand a glow up, I created a completely new visual identity, from logo, colour palette, business card and typography to social media assets, that still reflects the warm community atmosphere around their shops."},"cover":"https://portfolio.jordyzero.com/media/para-ti/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/04.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/para-ti/07.webp"},{"type":"video"}]},{"slug":"portfolio-2026","title":{"fr":"Portfolio 2026","nl":"Portfolio 2026","en":"Portfolio 2026"},"category":{"fr":"Portfolio / motion","nl":"Portfolio / motion","en":"Portfolio / motion"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/portfolio-2026/cover.webp","modules":[{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/01.webp"},{"type":"video"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/02.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/04.webp"},{"type":"video"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/05.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/06.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/07.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/08.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/09.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/10.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/11.webp"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/12.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/13.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"image","url":"https://portfolio.jordyzero.com/media/portfolio-2026/14.webp"},{"type":"video"},{"type":"button","text":"Voir  ur In tagram"},{"type":"marquee","text":"PORTFOLIO + JORDY + ZERO"},{"type":"video"}]},{"slug":"alisa-liu-edit","title":{"fr":"Alisa Liu edit","nl":"Alisa Liu edit","en":"Alisa Liu edit"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/alisa-liu-edit/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/alisa-liu-edit/video-01.webp"}]},{"slug":"new-jeans","title":{"fr":"New Jeans","nl":"New Jeans","en":"New Jeans"},"category":{"fr":"Montage vidéo","nl":"Video-edit","en":"Video edit"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/new-jeans/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/new-jeans/01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/new-jeans/video-01.webp"}]},{"slug":"animations","title":{"fr":"Animations","nl":"Animaties","en":"Animations"},"category":{"fr":"Motion design","nl":"Motion design","en":"Motion design"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/animations/cover.webp","modules":[{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-01.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-02.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-03.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-04.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-05.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-06.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-07.webp"},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/animations/video-08.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-09.webp","https://portfolio.jordyzero.com/media/animations/video-10.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/animations/video-11.webp","https://portfolio.jordyzero.com/media/animations/video-12.webp"],"text":""}]},{"slug":"photography","title":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"category":{"fr":"Photographie","nl":"Fotografie","en":"Photography"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/photography/cover.webp","modules":[{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/01.webp","https://portfolio.jordyzero.com/media/photography/02.webp","https://portfolio.jordyzero.com/media/photography/03.webp","https://portfolio.jordyzero.com/media/photography/04.webp","https://portfolio.jordyzero.com/media/photography/05.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/06.webp","https://portfolio.jordyzero.com/media/photography/07.webp","https://portfolio.jordyzero.com/media/photography/08.webp","https://portfolio.jordyzero.com/media/photography/09.webp","https://portfolio.jordyzero.com/media/photography/10.webp","https://portfolio.jordyzero.com/media/photography/11.webp","https://portfolio.jordyzero.com/media/photography/12.webp","https://portfolio.jordyzero.com/media/photography/13.webp","https://portfolio.jordyzero.com/media/photography/14.webp","https://portfolio.jordyzero.com/media/photography/15.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/16.webp","https://portfolio.jordyzero.com/media/photography/17.webp","https://portfolio.jordyzero.com/media/photography/18.webp","https://portfolio.jordyzero.com/media/photography/19.webp"]},{"type":"gallery","urls":["https://portfolio.jordyzero.com/media/photography/20.webp","https://portfolio.jordyzero.com/media/photography/21.webp"]},{"type":"row","urls":["https://portfolio.jordyzero.com/media/photography/22.webp","https://portfolio.jordyzero.com/media/photography/23.webp"],"text":""}]},{"slug":"illustrations","title":{"fr":"Illustrations","nl":"Illustraties","en":"Illustrations"},"category":{"fr":"Illustration","nl":"Illustratie","en":"Illustration"},"description":{"fr":"Voici une sélection de mes illustrations préférées, réalisées sur Procreate pendant mon temps libre. J’aime donner un nom à chaque personnage, qu’il soit inspiré d’une photo ou sorti tout droit de mon imagination.","nl":"Hier vind je een selectie van mijn favoriete illustraties, gemaakt in Procreate in mijn vrije tijd. Ik geef elk personage graag een naam, of het nu geïnspireerd is op een foto of helemaal uit mijn verbeelding komt.","en":"Here you can find a selection of my favourite illustrations created in Procreate in my free time. I love giving each character a name, whether they are inspired by a photo or come entirely from my imagination."},"cover":"https://portfolio.jordyzero.com/media/illustrations/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/02.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/03.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/04.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/illustrations/05.webp","https://portfolio.jordyzero.com/media/illustrations/06.webp"],"text":""},{"type":"image","url":"https://portfolio.jordyzero.com/media/illustrations/07.webp"}]},{"slug":"natuurcentrum","title":{"fr":"Natuurcentrum","nl":"Natuurcentrum","en":"Natuurcentrum"},"category":{"fr":"Affiche / identité","nl":"Affiche / identiteit","en":"Poster / identity"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/natuurcentrum/cover.webp","modules":[{"type":"row","urls":["https://portfolio.jordyzero.com/media/natuurcentrum/01.webp","https://portfolio.jordyzero.com/media/natuurcentrum/02.webp"],"text":""}]},{"slug":"rewicleaning","title":{"fr":"Rewicleaning","nl":"Rewicleaning","en":"Rewicleaning"},"category":{"fr":"Réseaux sociaux / illustration","nl":"Sociale media / illustratie","en":"Social media / illustration"},"description":{"fr":"","nl":"","en":""},"cover":"https://portfolio.jordyzero.com/media/rewicleaning/cover.webp","modules":[{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/01.webp"},{"type":"image","url":"https://portfolio.jordyzero.com/media/rewicleaning/02.webp"},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/03.webp","https://portfolio.jordyzero.com/media/rewicleaning/04.webp"],"text":""},{"type":"row","urls":["https://portfolio.jordyzero.com/media/rewicleaning/05.webp","https://portfolio.jordyzero.com/media/rewicleaning/06.webp"],"text":""},{"type":"file-video","url":"https://portfolio.jordyzero.com/media/rewicleaning/video-01.webp"}]}];
       const LOGO_SVG = "\n        \u003cpath d=\"M55.15,96.87c1.51-11.66,5.04-22.22,10.34-31.81l-7,.03-3.31,10.41-1.71-5.17,5.2-15.77-9.86,2.51,1.93.21-4.37,13.28c5.32,5.95,7.18,15.98,8.78,26.32Z\"/>\n        \u003cpolygon points=\"65.93 63.74 58.9 63.74 59.79 61.15 57.95 61.15 59.95 55 68.82 54.98 65.93 63.74\"/>\n        \u003cpath d=\"M96.32,55c-11.34.92-21.35,3.11-28.06,8.5l-1.9,3.26,4.33-13.12h-8.41l3.15-9.39c8.78,6.69,19.33,9.75,30.89,10.75Z\"/>\n        \u003cpath d=\"M54.85,13.13c-1.51,11.66-5.04,22.22-10.34,31.81l7-.03,3.31-10.41,1.71,5.17-5.2,15.77,9.86-2.51-1.93-.21,4.37-13.28c-5.32-5.95-7.18-15.98-8.78-26.32Z\"/>\n        \u003cpolygon points=\"44.07 46.26 51.1 46.26 50.21 48.85 52.05 48.85 50.05 55 41.18 55.02 44.07 46.26\"/>\n        \u003cpath d=\"M13.68,55c11.34-.92,21.35-3.11,28.06-8.5l1.9-3.26-4.33,13.12h8.41l-3.15,9.39c-8.78-6.69-19.33-9.75-30.89-10.75Z\"/>\n      ";
       //---------------------------------------------------------------------
@@ -3003,7 +3084,25 @@ var qrcode = function() {
         const response = await fetch(API + "/v1/portfolio", { cache: "no-store" });
         if (response.ok) portfolio = await response.json();
         renderPortfolio();
+        renderPfTexts();
       }
+      function renderPfTexts() {
+        const langs = [["fr", "Français"], ["nl", "Néerlandais"], ["en", "Anglais"]];
+        $("pf-texts").replaceChildren(...Object.entries(PF_TEXT_LABELS).map(([key, label]) => {
+          const long = (PORTFOLIO_TEXT_DEFAULTS[key]?.fr || "").length > 70;
+          const field = ([lang, name]) => {
+            const input = el(long ? "textarea" : "input", { className: "field", value: portfolio.texts?.[key]?.[lang] || "", placeholder: PORTFOLIO_TEXT_DEFAULTS[key]?.[lang] || "", maxLength: 600 });
+            input.dataset.pfKey = key; input.dataset.lang = lang;
+            return el("label", { className: "label", textContent: name }, [input]);
+          };
+          return el("div", { className: "text-item" }, [el("b", { textContent: label }), el("div", { className: "row pf-langs" }, langs.map(field))]);
+        }));
+      }
+      const readPfTexts = () => {
+        const texts = {};
+        document.querySelectorAll("[data-pf-key]").forEach(input => { texts[input.dataset.pfKey] = texts[input.dataset.pfKey] || { fr: "", nl: "", en: "" }; texts[input.dataset.pfKey][input.dataset.lang] = input.value.trim(); });
+        return Object.fromEntries(Object.entries(texts).filter(([, value]) => value.fr || value.nl || value.en));
+      };
       async function savePortfolio(next, message) {
         const response = await api("/v1/portfolio", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
         if (!response.ok) { status(response.status === 401 ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement du portfolio.", "bad"); return false; }
@@ -3656,7 +3755,7 @@ var qrcode = function() {
         $("access-list").replaceChildren(...(users.length ? users.map(user => {
           const rights = rightsBox(user);
           const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
-          return el("div", { className: "card" }, [el("h3", { textContent: user.name }), seenLine(user), el("p", { className: "hint", textContent: "Créé le " + user.created + " · lecture seule" }), rights, el("div", { className: "lib-actions" }, [
+          return el("div", { className: "acc-row" }, [el("div", { className: "acc-who" }, [el("h3", { textContent: user.name }), seenLine(user), el("span", { className: "hint", textContent: "Créé le " + user.created + " · lecture seule" })]), rights, el("div", { className: "acc-actions" }, [
             button("Enregistrer les droits", async () => {
               const saved = await api("/v1/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: user.name, ...readRights(rights) }) });
               status(saved.ok ? "Droits de " + user.name + " enregistrés." : ACCESS_ERRORS[saved.status] || "Échec de l'enregistrement.", saved.ok ? "ok" : "bad");
@@ -3718,81 +3817,172 @@ var qrcode = function() {
         $("comment-form").reset();
         showComments((await response.json()).comments, projectId, pageId);
       });
-      let chat = [];
-      const QUICK = [
-        ["Résumer mes chiffres", "Résume mes chiffres : visites, réponses aux pop-ups et ventes. Qu'est-ce qui marche, qu'est-ce qui ne marche pas ?"],
-        ["Corriger les fautes", "Corrige les fautes d'orthographe et de grammaire de ce texte, sans changer le style :\n\n"],
-        ["Traduire en anglais", "Traduis ce texte en anglais naturel :\n\n"],
-        ["Traduire en français", "Traduis ce texte en français naturel (vouvoiement pour les visiteurs) :\n\n"],
-        ["Idée de bandeau", "Propose un bandeau d'annonce pour le site, en français et en anglais, à propos de : "],
-      ];
+      let chat = [], thinking = false, chatId = null, chats = null;
+      // Conversations kept on the server (30 most recent per person), listed in the + menu.
+      async function loadChats() {
+        const response = await api("/v1/chats").catch(() => null);
+        chats = response?.ok ? (await response.json()).chats : [];
+        renderHistory();
+      }
+      async function saveChat() {
+        if (!chat.length) return;
+        chatId = chatId || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+        const title = chat.find(entry => entry.role === "user")?.content.replace(/\s+/g, " ").slice(0, 80) || "Conversation";
+        const messages = chat.map(entry => ({ role: entry.role, content: entry.content, done: entry.result?.done?.length ? entry.result.done.join(" · ") + (entry.undone ? " (annulé)" : "") : "" }));
+        const response = await api("/v1/chats", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: chatId, title, messages }) }).catch(() => null);
+        if (response?.ok) { chats = (await response.json()).chats; renderHistory(); }
+      }
+      function renderHistory() {
+        const list = chats || [];
+        $("chat-history").replaceChildren(...(list.length ? list.map(saved => {
+          const open = el("button", { type: "button", title: saved.title }, [saved.title, el("small", { textContent: new Date(saved.at).toLocaleDateString("fr-BE", { day: "numeric", month: "short" }) })]);
+          open.setAttribute("role", "menuitem");
+          open.addEventListener("click", () => {
+            chatId = saved.id;
+            chat = saved.messages.map(message => ({ role: message.role, content: message.content, result: message.done ? { done: [message.done] } : null }));
+            setChatMenu(false);
+            renderChat();
+            renderHistory();
+          });
+          const remove = el("button", { type: "button", textContent: "×", title: "Supprimer cette conversation" });
+          remove.setAttribute("aria-label", "Supprimer « " + saved.title + " »");
+          remove.addEventListener("click", async () => {
+            if (!confirm("Supprimer la conversation « " + saved.title + " » ?")) return;
+            const response = await api("/v1/chats?id=" + encodeURIComponent(saved.id), { method: "DELETE" }).catch(() => null);
+            if (response?.ok) { chats = (await response.json()).chats; if (chatId === saved.id) { chatId = null; chat = []; renderChat(); } renderHistory(); }
+          });
+          return el("div", { className: "chat-history-row" + (saved.id === chatId ? " current" : "") }, [open, remove]);
+        }) : [el("span", { className: "hint", style: "padding: 6px 10px", textContent: chats ? "Aucune pour le moment." : "Chargement…" })]));
+      }
       function chatContext() {
         const parts = [];
         if (lastStats && can("answers")) parts.push("Réponses aux pop-ups (12 mois) : " + lastStats.total + " au total. Par source : " + JSON.stringify(lastStats.bySource) + ". Boutique : " + JSON.stringify(lastStats.sites?.shop?.bySource || {}) + ". Stickyverse : " + JSON.stringify(lastStats.sites?.stickyverse?.bySource || {}) + ". Textes « Autre » : " + JSON.stringify(lastStats.others.slice(0, 20)) + ". Par jour : " + JSON.stringify(lastStats.byDay));
         if (lastStats?.visits && can("visits")) parts.push("Visites (12 mois) : " + JSON.stringify(lastStats.visits.totals) + ". Origine : " + JSON.stringify(lastStats.visits.bySource) + ". Pages : " + JSON.stringify(lastStats.visits.byPage) + ". Langues : " + JSON.stringify(lastStats.visits.byLang) + ". Appareils : " + JSON.stringify(lastStats.visits.byDevice) + ". Par jour : " + JSON.stringify(lastStats.visits.byDay));
         if (products.length && can("sales")) parts.push("Produits Gumroad : " + JSON.stringify(products.map(product => ({ nom: product.name, prix: product.price, ventes: product.sales, revenu_usd: product.revenueCents / 100, publie: product.published }))));
-        if (me.owner && config) parts.push("Réglages en ligne : bandeau " + (config.banner?.enabled ? "« " + (config.banner.text.fr || config.banner.text.en) + " »" : "caché") + ", maintenance " + (config.maintenance?.enabled ? "activée" : "désactivée") + ".");
-        if (projects.length) parts.push("Projets : " + projects.map(project => project.name + " (pages : " + project.pages.map(page => page.title).join(", ") + ")").join(" ; "));
+        if (me.owner && config) {
+          parts.push("Réglages en ligne : bandeau " + (config.banner?.enabled ? "« " + (config.banner.text.fr || config.banner.text.en) + " »" : "caché") + ", maintenance " + (config.maintenance?.enabled ? "activée" : "désactivée") + ".");
+          parts.push("Textes du site modifiables (clé [où] : français / anglais) :\n" + Object.entries(TEXT_LABELS).map(([key, label]) => key + " [" + label + "] : " + (config.texts?.[key]?.fr || TEXT_DEFAULTS[key]?.fr || "") + " / " + (config.texts?.[key]?.en || TEXT_DEFAULTS[key]?.en || "")).join("\n"));
+        }
+        if (projects.length) parts.push("Projets (identifiant : nom, pages) : " + projects.map(project => project.id + " : " + project.name + " (" + project.pages.map(page => page.title).join(", ") + ")").join(" ; "));
         if ($("chat-projects").checked) for (const project of projects) for (const page of project.pages) {
           const text = (new DOMParser().parseFromString(page.html, "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30000);
           parts.push("Page « " + page.title + " » du projet « " + project.name + " » :\n" + text);
         }
         return parts.join("\n\n");
       }
+      // Claude's changes, applied in one save; Undo puts the previous settings back (new notes stay, they can be deleted).
+      async function applyActions(actions) {
+        if (!me.owner || !actions?.length) return null;
+        if (dirty) return { done: [], error: "Rien changé : enregistre ou annule d'abord tes modifications en cours, puis redemande." };
+        const before = structuredClone(config), done = [];
+        const settings = actions.filter(action => action.kind !== "note");
+        if (settings.length) {
+          const ok = await saveLibrary(next => {
+            for (const action of settings) {
+              if (action.kind === "banner" && (action.fr || action.en)) { const item = pack(LIBS.banner, { text: { fr: action.fr.slice(0, 160), en: action.en.slice(0, 160) }, link: "" }); next.saved.banners.unshift(item); LIBS.banner.show(next, item); done.push("Bandeau mis en ligne"); }
+              else if (action.kind === "banner_off") { LIBS.banner.hide(next); done.push("Bandeau caché"); }
+              else if (action.kind === "maintenance" && (action.fr || action.en)) { const item = pack(LIBS.maintenance, { text: { fr: action.fr.slice(0, 300), en: action.en.slice(0, 300) } }); next.saved.maintenance.unshift(item); LIBS.maintenance.show(next, item); done.push("Maintenance activée"); }
+              else if (action.kind === "maintenance_off") { LIBS.maintenance.hide(next); done.push("Maintenance désactivée"); }
+              else if (action.kind === "text" && TEXT_LABELS[action.key]) { next.texts[action.key] = { fr: action.fr.slice(0, 600), en: action.en.slice(0, 600) }; done.push("Texte modifié : " + TEXT_LABELS[action.key]); }
+            }
+          }, "Modifié par l'assistant : en ligne d'ici 30 secondes.");
+          if (!ok) return { done: [], error: "La modification n'a pas pu être enregistrée." };
+        }
+        for (const action of actions.filter(action => action.kind === "note")) {
+          const project = projects.find(entry => entry.id === action.project);
+          if (project && action.key && action.fr) { await addPage(project, action.key.slice(0, 120), simplePage("note", action.key.slice(0, 120), action.fr)); done.push("Note ajoutée : " + action.key.slice(0, 60)); }
+        }
+        return { done, undo: settings.length ? () => saveLibrary(next => { Object.assign(next, structuredClone(before)); }, "Modification annulée.") : null };
+      }
       function renderChat() {
         $("chat-log").replaceChildren(...chat.map(entry => {
-          const bubble = el("div", { className: "bubble" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "Claude" }), entry.content]);
-          if (entry.role === "assistant") {
-            const actions = el("div", { className: "lib-actions" });
-            const copy = el("button", { className: "button ghost", type: "button", textContent: "Copier" });
-            copy.addEventListener("click", () => navigator.clipboard.writeText(entry.content).then(() => status("Copié.", "ok"), () => status("Copie impossible.", "bad")));
-            actions.append(copy);
-            if (entry.banner && me.owner) {
-              const put = el("button", { className: "button", type: "button", textContent: "Mettre ce bandeau en ligne" });
-              put.addEventListener("click", () => {
-                if (!confirm("Mettre en ligne ce bandeau ?\n\nFR : " + entry.banner.fr + "\nEN : " + entry.banner.en)) return;
-                const item = pack(LIBS.banner, { text: { fr: entry.banner.fr, en: entry.banner.en }, link: "" });
-                saveLibrary(next => { next.saved.banners.unshift(item); LIBS.banner.show(next, item); }, "Bandeau en ligne d'ici 30 secondes.");
-              });
-              actions.append(put);
-            }
-            bubble.append(actions);
+          const line = el("div", { className: "msg" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "Claude" }), entry.content]);
+          if (entry.result?.error) line.append(el("div", { className: "msg-done", style: "color: var(--bad)", textContent: entry.result.error }));
+          else if (entry.result?.done.length) {
+            const done = el("div", { className: "msg-done", textContent: "✓ " + entry.result.done.join(" · ") });
+            if (entry.result.undo && !entry.undone) {
+              const undo = el("button", { type: "button", textContent: "Annuler" });
+              undo.addEventListener("click", async () => { if (await entry.result.undo()) { entry.undone = true; renderChat(); saveChat(); } });
+              done.append(undo);
+            } else if (entry.undone) done.append(" (annulé)");
+            line.append(done);
           }
-          return bubble;
+          return line;
         }));
-        if (!chat.length) $("chat-log").append(el("p", { className: "empty", textContent: "Choisis un raccourci au-dessus ou écris ta question." }));
+        if (thinking) $("chat-log").append(el("div", { className: "msg thinking", textContent: "Claude réfléchit" }));
+        if (!chat.length && !thinking) $("chat-log").append(el("p", { className: "empty", textContent: me.owner ? "Pose une question sur tes chiffres, colle un texte à corriger ou à traduire, ou demande une modification (bandeau, textes du site, note de projet)." : "Pose une question, ou colle un texte à corriger ou à traduire." }));
+        $("chat-log").scrollTop = $("chat-log").scrollHeight;
       }
+      const QUICK = [
+        ["Résumer mes chiffres", "Résume mes chiffres : visites, réponses aux pop-ups et ventes. Qu'est-ce qui marche, qu'est-ce qui ne marche pas ?"],
+        ["Corriger les fautes", "Corrige les fautes d'orthographe et de grammaire de ce texte, sans changer le style :\n\n"],
+        ["Traduire en anglais", "Traduis ce texte en anglais naturel :\n\n"],
+        ["Traduire en français", "Traduis ce texte en français naturel (vouvoiement pour les visiteurs) :\n\n"],
+        ["Idée de bandeau", "Propose un bandeau d'annonce pour le site, en français et en anglais, et mets-le en ligne, à propos de : "],
+      ];
+      const setChatMenu = open => { $("chat-menu").hidden = !open; $("chat-more").setAttribute("aria-expanded", String(open)); };
+      $("chat-more").addEventListener("click", () => setChatMenu($("chat-menu").hidden));
+      document.addEventListener("click", event => { if (!$("chat-menu").hidden && !event.target.closest("#chat-menu, #chat-more")) setChatMenu(false); });
+      $("chat-menu").addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); setChatMenu(false); $("chat-more").focus(); } });
       $("chat-quick").replaceChildren(...QUICK.map(([label, text]) => {
-        const button = el("button", { className: "seg", type: "button", textContent: label });
-        button.addEventListener("click", () => { $("chat-input").value = text; $("chat-input").focus(); });
+        const button = el("button", { type: "button", textContent: label });
+        button.setAttribute("role", "menuitem");
+        button.addEventListener("click", () => { setChatMenu(false); $("chat-input").value = text; $("chat-input").focus(); });
         return button;
       }));
-      $("chat-new").addEventListener("click", () => { chat = []; renderChat(); });
-      $("chat-input").addEventListener("keydown", event => { if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) $("chat-form").requestSubmit(); });
+      $("chat-projects").addEventListener("change", () => { $("chat-flag").hidden = !$("chat-projects").checked; });
+      $("chat-new").addEventListener("click", () => { chat = []; chatId = null; setChatMenu(false); renderChat(); renderHistory(); $("chat-input").focus(); });
+      // The field grows with the text (up to 40% of the screen) instead of a resize handle.
+      const fitChatInput = () => { $("chat-input").style.height = "auto"; $("chat-input").style.height = $("chat-input").scrollHeight + "px"; };
+      $("chat-input").addEventListener("input", fitChatInput);
+      $("chat-form").addEventListener("submit", () => setTimeout(fitChatInput));
+      $("chat-input").addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); $("chat-form").requestSubmit(); } });
       const CHAT_ERRORS = { 403: "Tu n'as pas accès à l'assistant.", 413: "Trop de texte d'un coup.", 429: "Trop de questions d'affilée : attends une minute.", 503: "L'assistant n'est pas encore relié (clé ANTHROPIC_API_KEY du serveur)." };
       $("chat-form").addEventListener("submit", async event => {
         event.preventDefault();
         const question = $("chat-input").value.trim();
-        if (!question) return;
+        if (!question || thinking) return;
         chat.push({ role: "user", content: question });
         $("chat-input").value = "";
-        renderChat();
+        thinking = true;
         $("chat-send").disabled = true;
-        status("Claude réfléchit…");
+        renderChat();
         try {
           const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chat.map(({ role, content }) => ({ role, content })), context: chatContext() }) });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(CHAT_ERRORS[response.status] || (response.status === 401 ? "Code expiré : reconnecte-toi." : "L'assistant ne répond pas pour le moment."));
-          chat.push({ role: "assistant", content: data.reply || "(pas de réponse)", banner: data.banner });
-          status("", "");
+          const entry = { role: "assistant", content: data.reply || "(pas de réponse)" };
+          chat.push(entry);
+          entry.result = await applyActions(data.actions);
+          saveChat();
         } catch (error) {
           chat.pop();
           $("chat-input").value = question;
           status(error.message, "bad");
         } finally {
+          thinking = false;
           $("chat-send").disabled = false;
           renderChat();
         }
+      });
+      // Width: drag the left edge (or arrow keys on it); kept in this browser.
+      const setAssistWidth = width => {
+        const clamped = Math.round(Math.min(Math.max(width, 300), Math.max(320, innerWidth * 0.75)));
+        document.documentElement.style.setProperty("--assist-w", clamped + "px");
+        try { localStorage.setItem("jz-admin-assist-w", String(clamped)); } catch { /* storage blocked */ }
+      };
+      try { const saved = Number(localStorage.getItem("jz-admin-assist-w")); if (saved) document.documentElement.style.setProperty("--assist-w", saved + "px"); } catch { /* storage blocked */ }
+      $("assist-grip").addEventListener("pointerdown", event => {
+        event.preventDefault();
+        $("assist-grip").setPointerCapture(event.pointerId);
+        const move = moveEvent => setAssistWidth(innerWidth - moveEvent.clientX);
+        $("assist-grip").addEventListener("pointermove", move);
+        $("assist-grip").addEventListener("pointerup", () => $("assist-grip").removeEventListener("pointermove", move), { once: true });
+      });
+      $("assist-grip").addEventListener("keydown", event => {
+        const width = $("assist").getBoundingClientRect().width;
+        if (event.key === "ArrowLeft") { event.preventDefault(); setAssistWidth(width + 30); }
+        if (event.key === "ArrowRight") { event.preventDefault(); setAssistWidth(width - 30); }
       });
       renderChat();
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
@@ -3885,7 +4075,7 @@ var qrcode = function() {
       }
 
       const markDirty = () => { dirty = true; $("save").disabled = false; status("Modifications non enregistrées"); };
-      const editsSettings = event => event.target.closest("#settings-form, #texts") && !event.target.closest(".lib");
+      const editsSettings = event => event.target.closest("#settings-form, #texts, #pf-texts") && !event.target.closest(".lib");
       document.addEventListener("input", event => { if (editsSettings(event)) markDirty(); });
       document.addEventListener("change", event => { if (editsSettings(event)) markDirty(); });
       // Libraries: banners, maintenance messages and featured creations made here, kept to reuse. One is live at a time.
@@ -3977,6 +4167,9 @@ var qrcode = function() {
           const response = await api("/v1/site/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readSettings()) });
           if (!response.ok) throw new Error(String(response.status));
           config = await response.json();
+          const pfTexts = readPfTexts();
+          if (JSON.stringify(pfTexts) !== JSON.stringify(portfolio.texts || {}) && !(await savePortfolio({ ...portfolio, texts: pfTexts }, "Textes du portfolio enregistrés."))) throw new Error("portfolio");
+          renderPfTexts();
           dirty = false;
           fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned();
           $("previews").replaceChildren();
@@ -4070,7 +4263,7 @@ var qrcode = function() {
         document.body.classList.toggle("assist-open", open);
         for (const id of ["nav-assistant", "assist-toggle", "tab-assist"]) $(id).setAttribute("aria-expanded", String(open));
         try { localStorage.setItem("jz-admin-assist", open ? "1" : ""); } catch { /* storage blocked */ }
-        if (open) { setMenu(false); $("chat-input").focus(); }
+        if (open) { setMenu(false); $("chat-input").focus(); if (!chats) loadChats(); }
       }
       for (const id of ["nav-assistant", "assist-toggle", "tab-assist"]) $(id).addEventListener("click", event => { event.preventDefault(); setAssist($("assist").hidden); });
       $("assist-close").addEventListener("click", () => setAssist(false));
