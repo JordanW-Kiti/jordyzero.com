@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5X3l8CjARyQQuxIVVWXZBlKPMPJDZdNb9710xgauUXg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eyWXLbk0GxH9GxE2x/I3X1VVtve168jhSB3GgyIRCPg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -91,7 +91,8 @@
     @media (prefers-reduced-motion: reduce) { .hello-title .w > span, .hello-bar, .news { animation: none; transform: none; opacity: 1; } }
     .brand { text-decoration: none; color: inherit; }
     .mbar { display: none; }
-    body.viewer [data-owner], body.not-owner [data-admin] { display: none !important; }
+    body.viewer [data-owner], body.not-owner [data-admin], body.no-edit-settings [data-edit="settings"], body.no-edit-texts [data-edit="texts"],
+    body.no-edit-portfolio [data-edit="portfolio"], body.no-edit-projects [data-edit="projects"], body.no-edit-save [data-edit="save"] { display: none !important; }
     .access-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
     .access-grid .card { display: grid; gap: 10px; align-content: start; }
     .rights { display: grid; gap: 8px; }
@@ -222,6 +223,71 @@
     .ask-actions { display: flex; justify-content: flex-end; gap: 8px; }
     @keyframes ask-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .ask-dialog[open] { animation: none; } }
+    .schedule { margin: 4px 0 6px; }
+    .hist-row { display: grid; grid-template-columns: 130px 120px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    @media (max-width: 900px) { .hist-row { grid-template-columns: minmax(0, 1fr) auto; } .hist-row > :nth-child(3) { grid-column: 1 / -1; } }
+    .ig-profile { display: flex; align-items: center; gap: 16px; margin: 18px 0; }
+    .ig-profile img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+    .ig-profile b { display: block; font-size: 20px; }
+    .ig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
+    .ig-tile { position: relative; padding: 0; border: 1px solid var(--line); background: var(--panel); color: inherit; cursor: pointer; aspect-ratio: 4 / 5; overflow: hidden; }
+    .ig-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ig-tile span { position: absolute; inset: auto 0 0 0; padding: 6px 8px; font-size: 12px; color: #fff; background: linear-gradient(transparent, rgb(0 0 0 / .75)); text-align: left; }
+    .ig-tile:hover, .ig-tile:focus-visible { border-color: var(--ink); outline: none; }
+    a.ig-tile { display: block; }
+    #tt-media .ig-tile { aspect-ratio: 9 / 16; }
+    .post-nets { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ig-dialog { width: min(760px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; }
+    .ig-post { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; margin-bottom: 16px; }
+    .ig-post > img { width: 100%; }
+    .ig-dialog p, .post-dialog .post-fields p { margin: 4px 0; font-size: 14px; font-weight: 400; line-height: 1.5; }
+    .ig-comment { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .ig-comment p { margin: 4px 0; white-space: pre-line; }
+    .ig-comment .lib-actions { margin-top: 6px; }
+    .ig-comment .reply { margin-left: 16px; color: var(--muted); }
+    .cal-bar { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; }
+    .cal-bar .spacer { flex: 1; }
+    .cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-head span { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px; }
+    .cal-day { min-height: 96px; padding: 6px; border: 1px solid var(--line); background: var(--panel); display: grid; align-content: start; gap: 4px; text-align: left; color: inherit; font: inherit; }
+    .cal-day.out { opacity: .35; }
+    .cal-day.today { border-color: var(--ink); }
+    .cal-day > b { font-size: 12px; }
+    .cal-post { display: flex; gap: 6px; align-items: center; padding: 3px; border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-size: 11px; text-align: left; cursor: pointer; min-width: 0; }
+    .cal-post img { width: 24px; height: 24px; object-fit: cover; flex: none; }
+    .cal-post span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cal-post.failed { border-color: var(--bad); }
+    .cal-post.published { opacity: .6; }
+    .post-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .post-row img { width: 56px; height: 56px; object-fit: cover; background: var(--soft); }
+    .post-row p { margin: 2px 0 0; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .post-dialog { width: min(820px, calc(100vw - 32px)); }
+    .post-body { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 18px; margin-bottom: 16px; }
+    .post-media { display: grid; gap: 8px; align-content: start; }
+    .post-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .post-thumb { position: relative; aspect-ratio: 4 / 5; border: 1px solid var(--line); background: var(--soft); overflow: hidden; }
+    .post-thumb img, .post-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .post-thumb button { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; padding: 0; border: 0; color: #fff; background: rgb(0 0 0 / .65); cursor: pointer; }
+    .post-thumb span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; font-size: 10px; color: #fff; background: rgb(0 0 0 / .65); }
+    .post-add { position: relative; justify-self: start; }
+    .post-add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .media-play { display: grid; place-items: center; width: 100%; height: 100%; color: var(--muted); font-size: 18px; }
+    .rules-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end; margin-top: 10px; }
+    .rule-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .rule-row p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .post-image { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; border: 1px dashed var(--line); cursor: pointer; overflow: hidden; color: var(--muted); }
+    .post-image input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .post-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .post-image img:not([src]), .post-image img[src=""] { display: none; }
+    .post-fields { display: grid; gap: 10px; align-content: start; }
+    .post-dialog .ask-actions { flex-wrap: wrap; }
+    .post-dialog .spacer { flex: 1; }
+    @media (max-width: 900px) {
+      .post-body, .ig-post { grid-template-columns: minmax(0, 1fr); }
+      .cal-day { min-height: 54px; padding: 3px; }
+      .cal-post span { display: none; }
+      .cal-post img { width: 18px; height: 18px; }
+    }
     .doc-add { max-width: 760px; margin-top: 18px; }
     .doc-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
     .doc-kind { display: grid; gap: 12px; margin-top: 18px; }
@@ -436,19 +502,26 @@
       <div class="group-body" id="group-shop" hidden>
       <a class="nav" href="#sources" data-view="sources"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sources</a>
       <a class="nav" href="#sales" data-view="sales"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h2l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Ventes</a>
-      <a class="nav" href="#settings" data-view="settings" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
-      <a class="nav" href="#texts" data-view="texts" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
+      <a class="nav" href="#settings" data-view="settings" data-edit="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages du site</a>
+      <a class="nav" href="#texts" data-view="texts" data-edit="texts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
       <a class="nav" href="#tools" data-view="tools" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4l6 6-10 10H4v-6z"/></svg>Outils</a>
       </div>
-      <button class="group" type="button" aria-expanded="false" aria-controls="group-portfolio" data-owner>Portfolio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      <div class="group-body" id="group-portfolio" data-owner hidden>
-      <a class="nav" href="#portfolio" data-view="portfolio" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Créations</a>
-      <a class="nav" href="#pftexts" data-view="pftexts" data-owner><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
+      <button class="group" type="button" aria-expanded="false" aria-controls="group-portfolio" data-edit="portfolio">Portfolio<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-portfolio" data-edit="portfolio" hidden>
+      <a class="nav" href="#portfolio" data-view="portfolio" data-edit="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Créations</a>
+      <a class="nav" href="#pftexts" data-view="pftexts" data-edit="portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14"/></svg>Textes</a>
+      </div>
+      <button class="group" type="button" aria-expanded="false" aria-controls="group-social" data-social>Réseaux<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <div class="group-body" id="group-social" data-social hidden>
+      <a class="nav" href="#instagram" data-view="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Instagram</a>
+      <a class="nav" href="#tiktok" data-view="tiktok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4"/><path d="M14 3c0 3 2 5 5 5"/></svg>TikTok</a>
+      <a class="nav" href="#calendar" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</a>
       </div>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-projects">Projets<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-projects" hidden></div>
       <button class="group" type="button" aria-expanded="false" aria-controls="group-access" data-admin>Accès<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <div class="group-body" id="group-access" data-admin hidden>
+      <a class="nav" href="#history" data-view="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Historique</a>
       <a class="nav" href="#access" data-view="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 11l2 2 4-4"/></svg>Qui voit l'admin</a>
       </div>
       <div class="side-foot"><button class="nav" id="theme" type="button">Thème : automatique</button><button class="nav" id="logout" type="button">Se déconnecter</button></div>
@@ -461,7 +534,7 @@
         <div class="save-zone">
           <span class="status" id="status" role="status"></span>
           <button class="button ghost" id="refresh" type="button">Actualiser</button>
-          <button class="button" id="save" type="button" disabled data-owner>Enregistrer</button>
+          <button class="button" id="save" type="button" disabled data-edit="save">Enregistrer</button>
         </div>
       </div>
 
@@ -534,10 +607,12 @@
         <form class="grid cols-2" id="settings-form" autocomplete="off">
           <div class="card form span-all" data-sub="banner">
             <div><h3>Bandeau d'annonce</h3><p class="hint">Message en haut du shop et de la page Stickyverse. Un seul est affiché ; les autres restent ici pour plus tard.</p></div>
+            <div class="row schedule"><label class="label">Début (facultatif)<input class="field" type="datetime-local" name="banner.from"></label><label class="label">Fin (facultatif)<input class="field" type="datetime-local" name="banner.until"></label></div>
             <div class="lib" id="lib-banner"></div>
           </div>
           <div class="card form span-all" data-sub="maintenance">
             <div><h3>Mode maintenance</h3><p class="hint">Cache les pages derrière un message, sans rien supprimer. « Afficher sur le site » active la maintenance avec ce message.</p></div>
+            <div class="row schedule"><label class="label">Début (facultatif)<input class="field" type="datetime-local" name="maintenance.from"></label><label class="label">Fin (facultatif)<input class="field" type="datetime-local" name="maintenance.until"></label></div>
             <div class="lib" id="lib-maintenance"></div>
           </div>
           <div class="card form" data-sub="popup">
@@ -583,11 +658,11 @@
         <div class="doc-bar">
           <span class="mono" id="doc-project"></span>
           <span class="spacer"></span>
-          <a class="button" id="doc-add-link" href="#" data-owner>+ Ajouter</a>
-          <button class="button ghost" type="button" id="doc-edit" data-owner>Modifier la note</button>
+          <a class="button" id="doc-add-link" href="#" data-edit="projects">+ Ajouter</a>
+          <button class="button ghost" type="button" id="doc-edit" data-edit="projects">Modifier la note</button>
           <button class="button ghost" type="button" id="doc-print">Imprimer</button>
-          <button class="button ghost" type="button" id="doc-delete" data-owner>Supprimer la page</button>
-          <button class="button ghost" type="button" id="doc-rename" data-owner>Renommer le projet</button>
+          <button class="button ghost" type="button" id="doc-delete" data-edit="projects">Supprimer la page</button>
+          <button class="button ghost" type="button" id="doc-rename" data-edit="projects">Renommer le projet</button>
         </div>
         <iframe class="doc" id="doc-frame" title="Page du projet" sandbox="allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"></iframe>
         <div class="comments" id="doc-comments" hidden>
@@ -620,6 +695,57 @@
         <div id="pf-texts"></div>
       </section>
 
+      <section data-panel="history" hidden>
+        <div id="history-list"></div>
+      </section>
+
+      <section data-panel="instagram" hidden>
+        <div class="ig-profile" id="ig-profile"></div>
+        <div class="grid cols-4" id="ig-figures"></div>
+        <h3 class="acc-title">Dernières publications</h3>
+        <div class="ig-grid" id="ig-media"></div>
+        <h3 class="acc-title">Réponses automatiques</h3>
+        <p class="hint">Quand quelqu'un écrit le mot-clé en commentaire (7 jours maximum après la publication), il reçoit une fois ce message en privé. Vérifié toutes les 5 minutes.</p>
+        <form class="rules-form" id="rule-form" data-edit="social" autocomplete="off">
+          <label class="label">Mot-clé<input class="field" name="keyword" maxlength="40" placeholder="info" required></label>
+          <label class="label">Message privé<textarea class="field" name="message" rows="2" maxlength="1000" placeholder="Voici le lien : https://jordyzero.com" required></textarea></label>
+          <label class="label">Réponse publique (facultatif)<input class="field" name="publicReply" maxlength="300" placeholder="Je t'ai écrit en privé !"></label>
+          <label class="label">Publication<select class="field" name="media" id="rule-media"><option value="">Toutes</option></select></label>
+          <button class="button" type="submit">Ajouter</button>
+        </form>
+        <div id="rule-list"></div>
+        <h3 class="acc-title">Derniers messages envoyés</h3>
+        <div id="rule-log"></div>
+      </section>
+
+      <section data-panel="tiktok" hidden>
+        <div class="ig-profile" id="tt-profile"></div>
+        <div class="cal-bar" data-edit="social">
+          <button class="button" type="button" id="tt-connect">Connecter TikTok</button>
+          <button class="button ghost" type="button" id="tt-disconnect" hidden>Déconnecter</button>
+        </div>
+        <p class="hint">Tant que TikTok n'a pas validé l'application, les vidéos publiées depuis l'admin arrivent en privé (« Moi uniquement ») : passe-les en public dans l'appli TikTok.</p>
+        <div class="grid cols-4" id="tt-figures"></div>
+        <h3 class="acc-title">Dernières vidéos</h3>
+        <div class="ig-grid" id="tt-media"></div>
+      </section>
+
+      <section data-panel="calendar" hidden>
+        <div class="cal-bar">
+          <button class="seg" type="button" id="cal-prev" aria-label="Mois précédent">‹</button>
+          <b id="cal-month"></b>
+          <button class="seg" type="button" id="cal-next" aria-label="Mois suivant">›</button>
+          <span class="spacer"></span>
+          <button class="button" type="button" id="cal-new" data-edit="social">+ Nouvelle publication</button>
+        </div>
+        <div class="cal-head"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <h3 class="acc-title">À venir</h3>
+        <div id="cal-next-list"></div>
+        <h3 class="acc-title">Brouillons et idées</h3>
+        <div id="cal-drafts"></div>
+      </section>
+
       <section data-panel="previews" hidden>
         <div class="grid previews" id="previews"></div>
       </section>
@@ -635,11 +761,11 @@
         </div>
       </section>
     </main>
-    <button class="assist-fab" type="button" id="assist-fab" aria-controls="assist" aria-expanded="false" aria-label="Ouvrir l'assistant Claude" title="Assistant Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18 14l.95 2.55L21.5 17.5l-2.55.95L18 21l-.95-2.55L14.5 17.5l2.55-.95z"/></svg></button>
+    <button class="assist-fab" type="button" id="assist-fab" aria-controls="assist" aria-expanded="false" aria-label="Ouvrir l'assistant ZERO" title="ZERO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/><path d="M18 14l.95 2.55L21.5 17.5l-2.55.95L18 21l-.95-2.55L14.5 17.5l2.55-.95z"/></svg></button>
     <button class="side-open" type="button" id="side-open" aria-label="Ouvrir le menu" title="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg></button>
-    <aside class="assist" id="assist" aria-label="Assistant Claude" hidden>
+    <aside class="assist" id="assist" aria-label="Assistant ZERO" hidden>
       <div class="assist-grip" id="assist-grip" role="separator" aria-orientation="vertical" aria-label="Largeur de l'assistant (flèches gauche et droite)" tabindex="0"></div>
-      <div class="assist-head"><b>Assistant</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
+      <div class="assist-head"><b>ZERO</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
       <div class="chat">
           <div class="chat-log" id="chat-log" aria-live="polite"></div>
           <form class="chat-form" id="chat-form" autocomplete="off">
@@ -651,7 +777,7 @@
             </div>
             <div class="chat-menu" id="chat-menu" role="menu" hidden>
               <button type="button" role="menuitem" id="chat-new">Nouvelle conversation</button>
-              <label class="chat-menu-check"><input type="checkbox" id="chat-projects"><span>Joindre mes pages projet<small>Claude lit aussi le texte de tes études et notes (un peu plus cher)</small></span></label>
+              <label class="chat-menu-check"><input type="checkbox" id="chat-projects"><span>Joindre mes pages projet<small>ZERO lit aussi le texte de tes études et notes (un peu plus cher)</small></span></label>
               <span class="chat-menu-title">Raccourcis</span>
               <div id="chat-quick"></div>
               <span class="chat-menu-title">Anciennes conversations</span>
@@ -666,6 +792,42 @@
       <button type="button" id="tab-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher</button>
       <button type="button" id="tab-menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     </nav>
+    <dialog class="ask-dialog post-dialog" id="post-dialog" aria-label="Publication">
+      <form method="dialog" id="post-form">
+        <p id="post-title">Nouvelle publication</p>
+        <div class="post-body">
+          <div class="post-media">
+            <div class="post-list" id="post-list"></div>
+            <label class="button ghost post-add" id="post-add"><input type="file" id="post-file" accept="image/*,video/mp4,video/quicktime" multiple>+ Photo ou vidéo</label>
+            <span class="hint" id="post-kind">Une photo, une vidéo (Reel) ou jusqu'à 10 éléments (carrousel). Vidéo : MP4 ou MOV, 25 Mo au plus.</span>
+          </div>
+          <div class="post-fields">
+            <label class="label">Légende<textarea class="field" id="post-caption" rows="8" maxlength="2200"></textarea></label>
+            <span class="hint" id="post-count">0 / 2200</span>
+            <div class="post-nets" role="group" aria-label="Publier sur">
+              <label class="switch"><span>Instagram</span><input type="checkbox" id="post-ig" checked></label>
+              <label class="switch"><span>TikTok <span class="hint">· une vidéo seule, en privé</span></span><input type="checkbox" id="post-tt"></label>
+            </div>
+            <label class="label">Date de publication (vide = brouillon)<input class="field" type="datetime-local" id="post-at"></label>
+            <p class="hint" id="post-error" style="white-space: pre-line"></p>
+          </div>
+        </div>
+        <div class="ask-actions">
+          <button class="button ghost" type="button" id="post-zero">Améliorer avec ZERO</button>
+          <button class="button ghost" type="button" id="post-delete">Supprimer</button>
+          <span class="spacer"></span>
+          <button class="button ghost" value="cancel">Fermer</button>
+          <button class="button ghost" type="button" id="post-now">Publier maintenant</button>
+          <button class="button" type="button" id="post-save">Enregistrer</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog class="ask-dialog ig-dialog" id="ig-dialog" aria-label="Publication et commentaires">
+      <form method="dialog">
+        <div class="ig-post" id="ig-post"></div>
+        <div class="ask-actions"><button class="button" value="close">Fermer</button></div>
+      </form>
+    </dialog>
     <dialog class="ask-dialog" id="ask-dialog" aria-labelledby="ask-text">
       <form method="dialog">
         <p id="ask-text"></p>
@@ -694,7 +856,7 @@
         texts: { hero: "Accueil · Hero", about: "Accueil · À propos" },
         portfolio: { added: "Ajoutées ici", built: "Créations du site" },
       };
-      const VIEWS = { home: "Accueil", overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils", access: "Qui voit l'admin", pftexts: "Textes du portfolio" };
+      const VIEWS = { home: "Accueil", overview: "Vue d'ensemble", sources: "Sources", sales: "Ventes", settings: "Réglages du site", texts: "Textes", portfolio: "Portfolio", creation: "Création", project: "Projet", previews: "Aperçus", tools: "Outils", access: "Qui voit l'admin", pftexts: "Textes du portfolio", history: "Historique", instagram: "Instagram", tiktok: "TikTok", calendar: "Calendrier" };
       const PORTFOLIO_TEXT_DEFAULTS = {"eyebrow":{"fr":"PORTFOLIO / 2026","nl":"PORTFOLIO / 2026","en":"PORTFOLIO / 2026"},"role":{"fr":"Designer graphique.","nl":"Grafisch ontwerper.","en":"Graphic designer."},"about":{"fr":"Étudiant en design graphique à Howest, en Belgique, je suis passionné par le branding, le motion design et les visuels créatifs. J'apprends à créer des designs forts, comme un professionnel, tout en développant mon propre style.","nl":"Ik studeer Grafisch Ontwerp aan Howest in België en heb een passie voor branding, motion design en creatieve beelden. Als student leer ik krachtige ontwerpen maken zoals een professional en ontwikkel ik mijn eigen stijl.","en":"I'm a Graphic Design student at Howest in Belgium, with a passion for branding, motion design and creative visuals. As a student designer, I'm learning to create impactful designs as a professional and to develop my own style."},"workTitle":{"fr":"Créations","nl":"Creaties","en":"Creations"},"aboutTitle":{"fr":"À propos","nl":"Over mij","en":"About"},"workButton":{"fr":"Voir les créations","nl":"Bekijk de creaties","en":"See the creations"},"storeButton":{"fr":"JORDY ZERO SHOP","nl":"JORDY ZERO SHOP","en":"JORDY ZERO SHOP"},"contactTitle":{"fr":"Travaillons ensemble.","nl":"Laten we samenwerken.","en":"Let's work together."},"contactText":{"fr":"Une idée, une collaboration ou une question ? Écris-moi sur mes réseaux, juste en dessous.","nl":"Een idee, een samenwerking of een vraag? Stuur me een bericht via mijn sociale media, hieronder.","en":"An idea, a collaboration or a question? Send me a message on my socials, just below."}};
       const PF_TEXT_LABELS = { eyebrow: "Accueil · petite ligne du haut", role: "Métier (sous le nom)", workButton: "Accueil · bouton des créations", storeButton: "Lien vers la boutique",
         aboutTitle: "À propos · petite ligne", about: "À propos · paragraphe", workTitle: "Page des créations · titre", contactTitle: "Contact · titre", contactText: "Contact · texte" };
@@ -3026,9 +3188,14 @@ var qrcode = function() {
       const isoDay = date => date.toISOString().slice(0, 10);
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
       let me = { owner: true }, lastView = "";
-      const canEdit = () => me.owner || (me.sections || []).includes("edit");
-      const can = section => canEdit() || (me.sections || []).includes(section);
-      const canShop = () => canEdit() || me.shop === true;
+      const EDIT_AREAS = [["settings", "Réglages du site"], ["texts", "Textes du shop"], ["portfolio", "Portfolio"], ["projects", "Projets"], ["social", "Réseaux sociaux"]];
+      const canSeeSocial = () => canEdit("social") || (me.sections || []).includes("social");
+      const fullEdit = () => me.owner || (me.sections || []).includes("edit");
+      // canEdit(area): may change that area; canEdit(): may change at least one area.
+      const canEdit = area => fullEdit() || (area ? (me.sections || []).includes("edit-" + area) : EDIT_AREAS.some(([key]) => (me.sections || []).includes("edit-" + key)));
+      const can = section => fullEdit() || (me.sections || []).includes(section);
+      const canShop = () => fullEdit() || me.shop === true;
+      const VIEW_AREA = { settings: "settings", texts: "texts", portfolio: "portfolio", creation: "portfolio", pftexts: "portfolio" };
       const SECTION_LABELS = [["visits", "Visites du site"], ["answers", "Réponses aux pop-ups"], ["sales", "Ventes Gumroad"], ["previews", "Aperçus du site"]];
       let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
@@ -3044,10 +3211,10 @@ var qrcode = function() {
       function showView(hash) {
         let [name, sub = ""] = hash.split("/");
         if (name === "overview") name = "home";
-        if (!VIEWS[name] || (name === "access" && !me.owner) || (!canEdit() && (OWNER_VIEWS.includes(name) || (!canShop() && SHOP_VIEWS.includes(name))))) name = "home";
+        if (!VIEWS[name] || ((name === "access" || name === "history") && !me.owner) || (OWNER_VIEWS.includes(name) && !(VIEW_AREA[name] ? canEdit(VIEW_AREA[name]) : fullEdit())) || (!canShop() && SHOP_VIEWS.includes(name))) name = "home";
         if (name === "sources" && !SUBS.sources[sub] && !can("visits")) sub = "answers";
         if (name !== "creation" && name !== "project" && !SUBS[name]?.[sub]) sub = SUBS[name] && name !== "portfolio" ? Object.keys(SUBS[name])[0] : "";
-        if (!canEdit() && ((name === "sources" && !can(sub)) || (name === "sales" && !can("sales")) || (name === "previews" && !can("previews")))) { name = "home"; sub = ""; }
+        if (!fullEdit() && ((name === "sources" && !can(sub)) || (name === "sales" && !can("sales")) || (name === "previews" && !can("previews")))) { name = "home"; sub = ""; }
         if (current.name === "creation" && name !== "creation" && draft?.changed) {
           const target = hash;
           history.replaceState(null, "", "#creation/" + draft.key);
@@ -3063,7 +3230,7 @@ var qrcode = function() {
         });
         $("view-title").textContent = SUBS[name]?.[sub] || VIEWS[name];
         applySub();
-        $("save").hidden = ["creation", "home", "project", "access"].includes(name);
+        $("save").hidden = ["creation", "home", "project", "access", "history", "instagram", "tiktok", "calendar"].includes(name);
         if (name !== "access") $("access-code").hidden = true;
         if (name === "access") renderAccess();
         $("refresh").hidden = name === "creation";
@@ -3071,6 +3238,11 @@ var qrcode = function() {
         const holder = name === "project" ? $("group-projects") : document.querySelector('.nav[data-view="' + (name === "creation" ? "portfolio" : name) + '"]')?.closest(".group-body");
         if (holder?.hidden) { holder.hidden = false; document.querySelector('[aria-controls="' + holder.id + '"]').setAttribute("aria-expanded", "true"); }
         if (name === "home") renderHome();
+        if (name === "history") renderHistoryLog();
+        if (["instagram", "tiktok", "calendar"].includes(name) && !canSeeSocial()) { location.hash = "#home"; return; }
+        if (name === "instagram") renderInstagram();
+        if (name === "tiktok") renderTikTok();
+        if (name === "calendar") renderCalendar();
         if (!me.owner && code) { const view = [name, sub, name === "project" ? hash.split("/")[2] || "" : ""].filter(Boolean).join("/"); if (view !== lastView) { lastView = view; api("/v1/me?view=" + encodeURIComponent(view)).catch(() => null); } }
         if (name === "home") $("tab-home").setAttribute("aria-current", "page"); else $("tab-home").removeAttribute("aria-current");
         if (name === "creation") { if (draft?.key === sub) renderDraft(); else openDraft(sub || "new"); }
@@ -3088,7 +3260,9 @@ var qrcode = function() {
         if (!response.ok) { $("login-error").textContent = "Erreur du serveur (" + response.status + ")."; return; }
         me = await response.json();
         store.set(code);
-        document.body.classList.toggle("viewer", !canEdit());
+        document.body.classList.toggle("viewer", !fullEdit());
+        for (const [area] of EDIT_AREAS) document.body.classList.toggle("no-edit-" + area, !canEdit(area));
+        document.body.classList.toggle("no-edit-save", !["settings", "texts", "portfolio"].some(area => canEdit(area)));
         document.body.classList.toggle("not-owner", !me.owner);
         document.body.classList.add("signed-in");
         document.body.classList.toggle("no-shop", !canShop());
@@ -3100,10 +3274,11 @@ var qrcode = function() {
           hide('.nav[data-view="sales"]', can("sales"));
           hide('.nav[data-view="previews"]', can("previews"));
           hide("#assist-fab", can("assistant"));
+          hide("[data-social]", canSeeSocial());
         }
         const who = me.owner ? "Jordan" : me.name.charAt(0).toUpperCase() + me.name.slice(1);
         $("logout").replaceChildren(el("b", { textContent: who }), el("span", { className: "hint", textContent: " · Se déconnecter" }));
-        if (!canShop()) { document.querySelector('[aria-controls="group-shop"]').remove(); $("group-shop").remove(); }
+        if (!canShop() && !canEdit("settings") && !canEdit("texts")) { document.querySelector('[aria-controls="group-shop"]').remove(); $("group-shop").remove(); }
         if (!me.owner) {
           const name = me.name.charAt(0).toUpperCase() + me.name.slice(1);
           document.querySelector(".hello-title").setAttribute("aria-label", "Bonjour " + name + ", quoi de neuf ?");
@@ -3111,13 +3286,19 @@ var qrcode = function() {
         }
         $("login-screen").hidden = true;
         $("app").hidden = false;
+        // Back from TikTok's consent page (the server adds ?tiktok=<result>).
+        const ttBack = new URLSearchParams(location.search).get("tiktok");
+        if (ttBack) {
+          history.replaceState(null, "", location.pathname + location.hash);
+          status({ ok: "TikTok est connecté.", refused: "Connexion TikTok annulée.", expired: "Lien TikTok expiré : recommence." }[ttBack] || "TikTok a refusé la connexion : recommence.", ttBack === "ok" ? "ok" : "bad");
+        }
         if (canShop()) {
           const stats = await api("/v1/source/stats");
           if (stats.ok) renderStats(await stats.json());
           await Promise.all([loadConfig(), can("sales") ? loadProducts() : null]);
           setupPins();
           rememberVisit();
-        }
+        } else if (canEdit("settings") || canEdit("texts")) await loadConfig();
         await Promise.all([loadPortfolio(), loadProjects()]);
         showView(location.hash.slice(1));
         try { if (localStorage.getItem("jz-admin-assist") === "1") setAssist(true); } catch { /* storage blocked */ }
@@ -3493,7 +3674,8 @@ var qrcode = function() {
         for (const [index, section] of [[2, "sales"], [1, "answers"], [0, "visits"]]) if (!can(section)) cards.splice(index, 1);
         const alerts = [];
         if (config?.maintenance?.enabled) alerts.push(["Maintenance activée", "Le site est caché derrière un message", "#settings/maintenance", "alert"]);
-        if (config?.banner?.enabled) alerts.push(["Bandeau en ligne", config.banner.text.fr || config.banner.text.en, "#settings/banner", "live"]);
+        if (isLive(config?.banner)) alerts.push(["Bandeau en ligne", config.banner.text.fr || config.banner.text.en, "#settings/banner", "live"]);
+        else if (config?.banner?.enabled && config.banner.from && new Date(config.banner.from) > new Date()) alerts.push(["Bandeau programmé", "À partir du " + new Date(config.banner.from).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }), "#settings/banner", "live"]);
         $("hello-news").replaceChildren(
           ...alerts.map(([title, text, href, kind], i) => { const card = el("a", { className: "news " + kind, href }, [el("b", { textContent: title }), el("span", { textContent: text })]); card.style.setProperty("--i", i); return card; }),
           ...cards.map(([value, text, href], i) => { const card = el("a", { className: "news", href }, [el("b", { textContent: String(value) }), el("span", { textContent: text })]); card.style.setProperty("--i", alerts.length + i); return card; }),
@@ -3601,12 +3783,16 @@ var qrcode = function() {
       const form = () => $("settings-form");
       const getPath = (object, path) => path.split(".").reduce((value, key) => (value == null ? value : value[key]), object);
       function setPath(object, path, value) { const keys = path.split("."); const last = keys.pop(); let target = object; for (const key of keys) target = target[key] = target[key] || {}; target[last] = value; }
+      // ISO date (server) to the "YYYY-MM-DDTHH:MM" local value of a datetime-local field.
+      const localInput = iso => { const date = new Date(iso); return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+      const isLive = item => item?.enabled && (!item.from || new Date(item.from) <= new Date()) && (!item.until || new Date() < new Date(item.until));
       function fillSettings() {
         for (const input of form().elements) {
           if (!input.name) continue;
           const value = getPath(config, input.name);
           if (input.type === "checkbox") input.checked = Boolean(value);
           else if (input.type === "radio") input.checked = input.value === value;
+          else if (input.type === "datetime-local") input.value = value ? localInput(value) : "";
           else input.value = value ?? "";
         }
         for (const kind of Object.keys(LIBS)) renderLibrary(kind);
@@ -3617,6 +3803,7 @@ var qrcode = function() {
           if (!input.name) continue;
           if (input.type === "checkbox") setPath(next, input.name, input.checked);
           else if (input.type === "radio") { if (input.checked) setPath(next, input.name, input.value); }
+          else if (input.type === "datetime-local") setPath(next, input.name, input.value ? new Date(input.value).toISOString() : "");
           else setPath(next, input.name, input.type === "number" ? Number(input.value) : input.value.trim());
         }
         next.texts = {};
@@ -3643,7 +3830,7 @@ var qrcode = function() {
       async function loadProjects() {
         const response = await api("/v1/projects").catch(() => null);
         projects = response?.ok ? (await response.json()).projects : [];
-        if (!projects.length && canEdit()) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
+        if (!projects.length && canEdit("projects")) projects = [{ id: "application-meubles", name: "Application de meubles", pages: [] }];
         renderProjectsNav();
       }
       async function saveProjects(next, message) {
@@ -3666,7 +3853,7 @@ var qrcode = function() {
           const open = current.name === "project" && current.sub === project.id;
           parent.classList.toggle("open", open);
           const pages = project.pages.map(page => { const link = el("a", { className: "nav sub", href: "#project/" + project.id + "/" + page.id, textContent: page.title }); link.dataset.page = project.id + "/" + page.id; return link; });
-          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, [...pages, ...(canEdit() ? [el("a", { className: "nav sub add", href: "#project/" + project.id + "/add", textContent: "+ Ajouter" })] : [])])];
+          return [parent, el("div", { className: "subnav" + (open ? " open" : "") }, [...pages, ...(canEdit("projects") ? [el("a", { className: "nav sub add", href: "#project/" + project.id + "/add", textContent: "+ Ajouter" })] : [])])];
         });
         const add = el("button", { className: "nav add", type: "button", textContent: "+ Nouveau projet" });
         add.addEventListener("click", async () => {
@@ -3676,13 +3863,13 @@ var qrcode = function() {
           while (projects.some(project => project.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
           if (await saveProjects([...projects, { id, name, pages: [] }], "Projet créé.")) location.hash = "#project/" + id;
         });
-        $("group-projects").replaceChildren(...links, ...(canEdit() ? [add] : []));
+        $("group-projects").replaceChildren(...links, ...(canEdit("projects") ? [add] : []));
         if (current.name === "project") renderProject(current.sub, location.hash.split("/")[2] || "");
       }
       function renderProject(projectId, pageId) {
         const project = projects.find(entry => entry.id === projectId) || projects[0];
         if (!project) return;
-        const adding = canEdit() && (pageId === "add" || !project.pages.length);
+        const adding = canEdit("projects") && (pageId === "add" || !project.pages.length);
         const page = adding ? null : project.pages.find(entry => entry.id === pageId) || project.pages[0];
         $("view-title").textContent = page ? page.title : adding ? "Ajouter à « " + project.name + " »" : project.name;
         $("doc-project").textContent = "Projets · " + project.name;
@@ -3719,9 +3906,10 @@ var qrcode = function() {
           return el("div", { className: "rights-group" }, [head, list]);
         };
         return el("div", { className: "rights" }, [
-          check("Peut modifier (tout, sauf les accès)", "@edit", sections.includes("edit")),
+          group("Peut modifier : tout (sauf les accès)", "@edit", EDIT_AREAS.map(([area, label]) => check(label, "@edit-" + area, sections.includes("edit") || sections.includes("edit-" + area)))),
           group("Boutique : tout", "@shop", SECTION_LABELS.map(([section, label]) => check(label, "@" + section, sections.includes(section)))),
-          check("Assistant Claude : questions, textes, traductions", "@assistant", sections.includes("assistant")),
+          check("Réseaux sociaux : voir les statistiques et le calendrier", "@social", sections.includes("social")),
+          check("Assistant ZERO : questions, textes, traductions", "@assistant", sections.includes("assistant")),
           group("Projets : tous, aussi les futurs", "*", projects.map(project => check(project.name, project.id, user.projects.includes("*") || user.projects.includes(project.id)))),
         ]);
       }
@@ -3802,7 +3990,7 @@ var qrcode = function() {
         $("access-list").replaceChildren(...(users.length ? users.map(user => {
           const rights = rightsBox(user);
           const button = (label, action, ghost) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
-          return el("div", { className: "acc-row" }, [el("div", { className: "acc-who" }, [el("h3", { textContent: user.name }), seenLine(user), el("span", { className: "hint", textContent: "Créé le " + user.created + (user.sections?.includes("edit") ? " · peut modifier" : " · lecture seule") })]), rights, el("div", { className: "acc-actions" }, [
+          return el("div", { className: "acc-row" }, [el("div", { className: "acc-who" }, [el("h3", { textContent: user.name }), seenLine(user), el("span", { className: "hint", textContent: "Créé le " + user.created + (user.sections?.includes("edit") ? " · peut tout modifier" : user.sections?.some(section => section.startsWith("edit-")) ? " · peut modifier une partie" : " · lecture seule") })]), rights, el("div", { className: "acc-actions" }, [
             button("Enregistrer les droits", async () => {
               const saved = await api("/v1/users", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: user.name, ...readRights(rights) }) });
               status(saved.ok ? "Droits de " + user.name + " enregistrés." : ACCESS_ERRORS[saved.status] || "Échec de l'enregistrement.", saved.ok ? "ok" : "bad");
@@ -3842,7 +4030,7 @@ var qrcode = function() {
         const list = all.filter(comment => comment.page === pageId);
         $("comment-list").replaceChildren(...(list.length ? list.map(comment => {
           const who = el("div", { className: "who" }, [el("span", {}, [el("b", { textContent: comment.author === "jordan" ? "Jordan" : comment.author }), " · " + new Date(comment.at).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })])]);
-          if (canEdit()) {
+          if (canEdit("projects")) {
             const remove = el("button", { type: "button", textContent: "Supprimer" });
             remove.addEventListener("click", async () => {
               if (!(await askConfirm("Supprimer ce commentaire ?"))) return;
@@ -3906,7 +4094,7 @@ var qrcode = function() {
         if (lastStats && can("answers")) parts.push("Réponses aux pop-ups (12 mois) : " + lastStats.total + " au total. Par source : " + JSON.stringify(lastStats.bySource) + ". Boutique : " + JSON.stringify(lastStats.sites?.shop?.bySource || {}) + ". Stickyverse : " + JSON.stringify(lastStats.sites?.stickyverse?.bySource || {}) + ". Textes « Autre » : " + JSON.stringify(lastStats.others.slice(0, 20)) + ". Par jour : " + JSON.stringify(lastStats.byDay));
         if (lastStats?.visits && can("visits")) parts.push("Visites (12 mois) : " + JSON.stringify(lastStats.visits.totals) + ". Origine : " + JSON.stringify(lastStats.visits.bySource) + ". Pages : " + JSON.stringify(lastStats.visits.byPage) + ". Langues : " + JSON.stringify(lastStats.visits.byLang) + ". Appareils : " + JSON.stringify(lastStats.visits.byDevice) + ". Par jour : " + JSON.stringify(lastStats.visits.byDay));
         if (products.length && can("sales")) parts.push("Produits Gumroad : " + JSON.stringify(products.map(product => ({ nom: product.name, prix: product.price, ventes: product.sales, revenu_usd: product.revenueCents / 100, publie: product.published }))));
-        if (canEdit() && config) {
+        if ((canEdit("settings") || canEdit("texts")) && config) {
           parts.push("Réglages en ligne : bandeau " + (config.banner?.enabled ? "« " + (config.banner.text.fr || config.banner.text.en) + " »" : "caché") + ", maintenance " + (config.maintenance?.enabled ? "activée" : "désactivée") + ".");
           parts.push("Textes du site modifiables (clé [où] : français / anglais) :\n" + Object.entries(TEXT_LABELS).map(([key, label]) => key + " [" + label + "] : " + (config.texts?.[key]?.fr || TEXT_DEFAULTS[key]?.fr || "") + " / " + (config.texts?.[key]?.en || TEXT_DEFAULTS[key]?.en || "")).join("\n"));
         }
@@ -3943,7 +4131,7 @@ var qrcode = function() {
       }
       function renderChat() {
         $("chat-log").replaceChildren(...chat.map(entry => {
-          const line = el("div", { className: "msg" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "Claude" }), entry.content]);
+          const line = el("div", { className: "msg" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "ZERO" }), entry.content]);
           if (entry.result?.error) line.append(el("div", { className: "msg-done", style: "color: var(--bad)", textContent: entry.result.error }));
           else if (entry.result?.done.length) {
             const done = el("div", { className: "msg-done", textContent: "✓ " + entry.result.done.join(" · ") });
@@ -3956,7 +4144,7 @@ var qrcode = function() {
           }
           return line;
         }));
-        if (thinking) $("chat-log").append(el("div", { className: "msg thinking", textContent: "Claude réfléchit" }));
+        if (thinking) $("chat-log").append(el("div", { className: "msg thinking", textContent: "ZERO réfléchit" }));
         if (!chat.length && !thinking) $("chat-log").append(el("p", { className: "empty", textContent: canEdit() ? "Pose une question sur tes chiffres, colle un texte à corriger ou à traduire, ou demande une modification (bandeau, textes du site, note de projet)." : "Pose une question, ou colle un texte à corriger ou à traduire." }));
         $("chat-log").scrollTop = $("chat-log").scrollHeight;
       }
@@ -4058,6 +4246,313 @@ var qrcode = function() {
       $("ask-input").addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); $("ask-dialog").close("ok"); } });
       const askConfirm = (message, ok) => askDialog(message, { ok: ok || (/^(Supprimer|Retirer)/.test(message) ? "Supprimer" : /^Désactiver/.test(message) ? "Désactiver" : "OK") });
       const askText = (message, value = "") => askDialog(message, { value });
+      const HISTORY_KINDS = { site: "Réglages et textes", portfolio: "Portfolio", projects: "Projets", users: "Accès" };
+      async function renderHistoryLog() {
+        const response = await api("/v1/history").catch(() => null);
+        const log = response?.ok ? (await response.json()).history : null;
+        if (!log) { $("history-list").replaceChildren(el("p", { className: "empty", textContent: "Historique indisponible." })); return; }
+        $("history-list").replaceChildren(...(log.length ? log.map(entry => {
+          const row = el("div", { className: "hist-row" }, [
+            el("span", { className: "mono", textContent: new Date(entry.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) }),
+            el("b", { textContent: entry.who === "jordan" ? "Jordan" : entry.who }),
+            el("span", {}, [el("span", { className: "hint", textContent: (HISTORY_KINDS[entry.kind] || entry.kind) + " · " }), entry.what]),
+          ]);
+          if (entry.undo) {
+            const back = el("button", { className: "button ghost", type: "button", textContent: "Revenir à avant" });
+            back.addEventListener("click", async () => {
+              if (!(await askConfirm("Remettre la version d'avant ce changement ? (" + entry.what + ")", "Revenir à avant"))) return;
+              const done = await api("/v1/history", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: entry.id }) });
+              if (!done.ok) { status("Impossible de revenir à cette version.", "bad"); return; }
+              await Promise.all([loadConfig(), loadPortfolio(), loadProjects()]);
+              status("Version d'avant remise. En ligne d'ici 30 secondes.", "ok");
+              renderHistoryLog();
+            });
+            row.append(back);
+          } else row.append(el("span"));
+          return row;
+        }) : [el("p", { className: "empty", textContent: "Aucun changement pour le moment." })]));
+      }
+      // Instagram: figures of the last 7 days, last posts, comments (reply, hide, delete).
+      const IG_FIGURES = [["reach", "comptes touchés · 7 jours"], ["views", "vues · 7 jours"], ["total_interactions", "interactions · 7 jours"], ["accounts_engaged", "comptes engagés · 7 jours"]];
+      const socialError = (response, data) => (response.status === 503 ? "Instagram n'est pas encore relié au serveur." : String(data?.error || "Instagram ne répond pas.").replace(/^instagram: /, "Instagram : "));
+      async function renderInstagram() {
+        $("ig-media").replaceChildren(el("p", { className: "empty", textContent: "Chargement…" }));
+        const response = await api("/v1/social/instagram").catch(() => null);
+        const data = response ? await response.json().catch(() => ({})) : {};
+        if (!response?.ok) { $("ig-profile").replaceChildren(); $("ig-figures").replaceChildren(); $("ig-media").replaceChildren(el("p", { className: "empty", textContent: response ? socialError(response, data) : "Le serveur ne répond pas." })); return; }
+        const profile = data.profile || {};
+        $("ig-profile").replaceChildren(...(profile.profile_picture_url ? [el("img", { src: profile.profile_picture_url, alt: "" })] : []), el("div", {}, [el("b", { textContent: "@" + (profile.username || "") }), el("span", { className: "hint", textContent: (profile.followers_count ?? "?") + " abonnés · " + (profile.follows_count ?? "?") + " abonnements · " + (profile.media_count ?? "?") + " publications" })]));
+        $("ig-figures").replaceChildren(...IG_FIGURES.map(([key, label]) => el("div", { className: "card tile" }, [el("span", { className: "mono", textContent: label }), el("b", { textContent: data.figures?.[key] ?? "–" })])));
+        $("rule-media").replaceChildren(el("option", { value: "", textContent: "Toutes" }), ...(data.media || []).slice(0, 10).map(item => el("option", { value: item.id, textContent: new Date(item.timestamp).toLocaleDateString("fr-BE", { day: "numeric", month: "short" }) + " · " + (item.caption || "sans légende").slice(0, 40) })));
+        renderRules(data.media || []);
+        $("ig-media").replaceChildren(...(data.media || []).map(item => {
+          const tile = el("button", { className: "ig-tile", type: "button", title: item.caption || "" }, [el("img", { src: item.thumbnail_url || item.media_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "♥ " + (item.like_count ?? 0) + "  💬 " + (item.comments_count ?? 0) })]);
+          tile.addEventListener("click", () => openInstagramPost(item));
+          return tile;
+        }));
+      }
+      async function renderRules(media) {
+        const response = await api("/v1/social/rules").catch(() => null);
+        const data = response?.ok ? await response.json() : { rules: [], log: [] };
+        const captionOf = id => { const item = media.find(entry => entry.id === id); return item ? (item.caption || "sans légende").slice(0, 30) : "une publication"; };
+        $("rule-list").replaceChildren(...(data.rules.length ? data.rules.map(rule => {
+          const toggle = el("input", { type: "checkbox", checked: rule.active, disabled: !canEdit("social"), title: "Active" });
+          toggle.addEventListener("change", async () => { await api("/v1/social/rules", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...rule, active: toggle.checked }) }); status(toggle.checked ? "Réponse activée." : "Réponse en pause.", "ok"); });
+          const row = el("div", { className: "rule-row" }, [toggle, el("div", {}, [el("b", { textContent: "« " + rule.keyword + " » · " + (rule.media ? captionOf(rule.media) : "toutes les publications") }), el("p", { textContent: "Privé : " + rule.message + (rule.publicReply ? " · Public : " + rule.publicReply : "") })])]);
+          if (canEdit("social")) {
+            const remove = el("button", { className: "button ghost", type: "button", textContent: "Supprimer" });
+            remove.addEventListener("click", async () => { if (!(await askConfirm("Supprimer la réponse automatique « " + rule.keyword + " » ?"))) return; await api("/v1/social/rules?id=" + encodeURIComponent(rule.id), { method: "DELETE" }); renderRules(media); });
+            row.append(remove);
+          } else row.append(el("span"));
+          return row;
+        }) : [el("p", { className: "empty", textContent: "Aucune réponse automatique." })]));
+        $("rule-log").replaceChildren(...(data.log.length ? data.log.slice(0, 20).map(entry => el("div", { className: "rule-row" }, [el("span", { textContent: entry.ok ? "✓" : "✕" }), el("div", {}, [el("b", { textContent: "@" + entry.username + " · « " + entry.keyword + " »" }), el("p", { textContent: entry.ok ? entry.text : "Échec : " + entry.error })]), el("span", { className: "hint", textContent: new Date(entry.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })])) : [el("p", { className: "empty", textContent: "Rien envoyé pour le moment." })]));
+      }
+      $("rule-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = new FormData($("rule-form"));
+        const response = await api("/v1/social/rules", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(form)) });
+        if (!response.ok) { status("Mot-clé et message privé sont obligatoires.", "bad"); return; }
+        $("rule-form").reset();
+        status("Réponse automatique ajoutée.", "ok");
+        renderInstagram();
+      });
+      async function openInstagramPost(item) {
+        const list = el("div", {}, [el("p", { className: "empty", textContent: "Chargement des commentaires…" })]);
+        $("ig-post").replaceChildren(el("img", { src: item.thumbnail_url || item.media_url || "", alt: "" }), el("div", {}, [
+          el("p", { style: "white-space: pre-line; margin-top: 0", textContent: item.caption || "" }),
+          el("p", { className: "hint", textContent: new Date(item.timestamp).toLocaleString("fr-BE") + " · ♥ " + (item.like_count ?? 0) + " · 💬 " + (item.comments_count ?? 0) }),
+          ...(item.permalink ? [el("a", { href: item.permalink, target: "_blank", rel: "noopener", textContent: "Ouvrir sur Instagram" })] : []),
+          el("h3", { textContent: "Commentaires" }), list,
+        ]));
+        $("ig-dialog").showModal();
+        const load = async () => {
+          const response = await api("/v1/social/instagram/comments?media=" + encodeURIComponent(item.id)).catch(() => null);
+          const data = response ? await response.json().catch(() => ({})) : {};
+          if (!response?.ok) { list.replaceChildren(el("p", { className: "empty", textContent: response ? socialError(response, data) : "Le serveur ne répond pas." })); return; }
+          const act = async (body, message) => {
+            const done = await api("/v1/social/instagram/comments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            const result = await done.json().catch(() => ({}));
+            status(done.ok ? message : socialError(done, result), done.ok ? "ok" : "bad");
+            if (done.ok) load();
+          };
+          list.replaceChildren(...((data.comments || []).length ? data.comments.map(comment => {
+            const box = el("div", { className: "ig-comment" }, [el("b", { textContent: "@" + comment.username }), el("span", { className: "hint", textContent: " · " + new Date(comment.timestamp).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + (comment.hidden ? " · masqué" : "") }), el("p", { textContent: comment.text })]);
+            for (const reply of comment.replies?.data || []) box.append(el("p", { className: "reply", textContent: "↳ @" + reply.username + " : " + reply.text }));
+            if (canEdit("social")) {
+              const field = el("input", { className: "field", placeholder: "Répondre…", maxLength: 2000 });
+              const button = (label, action, ghost = true) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
+              field.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); if (field.value.trim()) act({ action: "reply", id: comment.id, message: field.value.trim() }, "Réponse publiée."); } });
+              box.append(el("div", { className: "lib-actions" }, [field,
+                button("Répondre", () => field.value.trim() && act({ action: "reply", id: comment.id, message: field.value.trim() }, "Réponse publiée."), false),
+                button(comment.hidden ? "Réafficher" : "Masquer", () => act({ action: comment.hidden ? "unhide" : "hide", id: comment.id }, comment.hidden ? "Commentaire réaffiché." : "Commentaire masqué.")),
+                button("Supprimer", async () => { if (await askConfirm("Supprimer ce commentaire de @" + comment.username + " ?")) act({ action: "delete", id: comment.id }, "Commentaire supprimé."); }),
+              ]));
+            }
+            return box;
+          }) : [el("p", { className: "empty", textContent: "Pas de commentaire." })]));
+        };
+        load();
+      }
+
+      // TikTok: account figures and last public videos. Connecting goes through TikTok's consent page; the server keeps the token.
+      const ttError = (response, data) => (response?.status === 503 ? "TikTok n'est pas encore relié au serveur." : String(data?.error || "TikTok ne répond pas.").replace(/^tiktok: /, "TikTok : "));
+      async function renderTikTok() {
+        $("tt-media").replaceChildren(el("p", { className: "empty", textContent: "Chargement…" }));
+        const response = await api("/v1/social/tiktok").catch(() => null);
+        const data = response ? await response.json().catch(() => ({})) : {};
+        $("tt-connect").textContent = data.connected ? "Changer de compte" : "Connecter TikTok";
+        $("tt-disconnect").hidden = !data.connected;
+        if (!response?.ok || !data.connected) {
+          $("tt-profile").replaceChildren(); $("tt-figures").replaceChildren();
+          $("tt-media").replaceChildren(el("p", { className: "empty", textContent: !response ? "Le serveur ne répond pas." : response.ok ? "Aucun compte TikTok connecté." : ttError(response, data) }));
+          return;
+        }
+        const user = data.user || {};
+        $("tt-profile").replaceChildren(...(user.avatar_url ? [el("img", { src: user.avatar_url, alt: "" })] : []), el("div", {}, [el("b", { textContent: user.display_name || "TikTok" }), el("span", { className: "hint", textContent: "Compte connecté" })]));
+        $("tt-figures").replaceChildren(...[["follower_count", "abonnés"], ["likes_count", "j'aime reçus"], ["video_count", "vidéos"], ["following_count", "abonnements"]].map(([key, label]) => el("div", { className: "card tile" }, [el("span", { className: "mono", textContent: label }), el("b", { textContent: user[key] ?? "–" })])));
+        $("tt-media").replaceChildren(...((data.videos || []).length ? data.videos.map(item => el("a", { className: "ig-tile", href: item.share_url || "https://www.tiktok.com/", target: "_blank", rel: "noopener", title: item.title || "" }, [el("img", { src: item.cover_image_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "▶ " + (item.view_count ?? 0) + "  ♥ " + (item.like_count ?? 0) + "  💬 " + (item.comment_count ?? 0) })]))
+          : [el("p", { className: "empty", textContent: data.videoError ? ttError(null, { error: data.videoError }) : "Pas encore de vidéo publique." })]));
+      }
+      $("tt-connect").addEventListener("click", async () => {
+        const response = await api("/v1/social/tiktok", { method: "POST" }).catch(() => null);
+        const data = response ? await response.json().catch(() => ({})) : {};
+        if (!response?.ok || !data.url) { status(response ? ttError(response, data) : "Le serveur ne répond pas.", "bad"); return; }
+        location.href = data.url;
+      });
+      $("tt-disconnect").addEventListener("click", async () => {
+        if (!(await askConfirm("Déconnecter le compte TikTok de l'admin ?", "Déconnecter"))) return;
+        await api("/v1/social/tiktok", { method: "DELETE" }).catch(() => null);
+        status("Compte TikTok déconnecté.", "ok");
+        renderTikTok();
+      });
+
+      // Calendar: drafts (no date), scheduled posts (published by the server at their time), published and failed ones.
+      let queue = [], calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1), editingPost = null;
+      const POST_STATUS = { draft: "Brouillon", scheduled: "Programmé", processing: "En préparation", published: "Publié", failed: "Échec" };
+      const mediaOf = post => (post.media?.length ? post.media : post.image ? [{ url: post.image, type: "image" }] : []);
+      const thumbOf = post => { const first = mediaOf(post)[0]; return first?.type === "image" ? el("img", { src: first.url, alt: "" }) : el("span", { className: "media-play", textContent: first ? "▶" : "" }); };
+      const kindOf = media => (media.length > 1 ? "Carrousel de " + media.length : media[0]?.type === "video" ? "Reel" : media.length ? "Photo" : "");
+      function renderPostMedia(readOnly) {
+        const media = editingPost.media;
+        $("post-list").replaceChildren(...media.map((item, index) => {
+          const box = el("div", { className: "post-thumb" }, [item.type === "video" ? el("video", { src: item.url, muted: true, preload: "metadata" }) : el("img", { src: item.url, alt: "" }), el("span", { textContent: item.type === "video" ? "Vidéo" : String(index + 1) })]);
+          if (!readOnly) { const remove = el("button", { type: "button", textContent: "×", title: "Retirer" }); remove.addEventListener("click", () => { editingPost.media.splice(index, 1); renderPostMedia(false); }); box.append(remove); }
+          return box;
+        }));
+        $("post-kind").textContent = media.length ? kindOf(media) + (media.length < 10 && !readOnly ? " · tu peux en ajouter jusqu'à 10" : "") : "Une photo, une vidéo (Reel) ou jusqu'à 10 éléments (carrousel). Vidéo : MP4 ou MOV, 25 Mo au plus.";
+        $("post-add").hidden = readOnly || media.length >= 10;
+      }
+      const dayKey = date => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+      async function loadQueue() {
+        const response = await api("/v1/social/queue").catch(() => null);
+        queue = response?.ok ? (await response.json()).queue : [];
+      }
+      async function renderCalendar() {
+        await loadQueue();
+        $("cal-month").textContent = calMonth.toLocaleDateString("fr-BE", { month: "long", year: "numeric" });
+        const first = new Date(calMonth), start = new Date(first);
+        start.setDate(1 - ((first.getDay() + 6) % 7));
+        const byDay = {};
+        for (const post of queue.filter(entry => entry.at)) (byDay[dayKey(new Date(post.at))] ||= []).push(post);
+        const cells = [];
+        for (let index = 0; index < 42; index++) {
+          const day = new Date(start); day.setDate(start.getDate() + index);
+          const cell = el("div", { className: "cal-day" + (day.getMonth() !== calMonth.getMonth() ? " out" : "") + (dayKey(day) === dayKey(new Date()) ? " today" : "") }, [el("b", { textContent: String(day.getDate()) })]);
+          for (const post of (byDay[dayKey(day)] || []).sort((a, b) => a.at.localeCompare(b.at))) cell.append(postChip(post));
+          if (canEdit("social") && day >= new Date(new Date().toDateString())) cell.addEventListener("dblclick", () => { const at = new Date(day); at.setHours(10, 0, 0, 0); openPost(null, at); });
+          cells.push(cell);
+        }
+        $("cal-grid").replaceChildren(...cells);
+        const row = post => {
+          const line = el("div", { className: "post-row" }, [thumbOf(post), el("div", {}, [el("b", { textContent: post.at ? new Date(post.at).toLocaleString("fr-BE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Sans date" }), el("p", { textContent: post.caption || "(sans légende)" })]), el("span", { className: "pill" + (post.status === "failed" ? " bad" : ""), textContent: POST_STATUS[post.status] || post.status })]);
+          line.addEventListener("click", () => openPost(post));
+          return line;
+        };
+        const upcoming = queue.filter(post => ["scheduled", "processing", "failed"].includes(post.status)).sort((a, b) => (a.at || "").localeCompare(b.at || ""));
+        $("cal-next-list").replaceChildren(...(upcoming.length ? upcoming.map(row) : [el("p", { className: "empty", textContent: "Rien de programmé." })]));
+        const drafts = queue.filter(post => post.status === "draft");
+        $("cal-drafts").replaceChildren(...(drafts.length ? drafts.map(row) : [el("p", { className: "empty", textContent: "Pas de brouillon. Une publication sans date reste ici." })]));
+      }
+      function postChip(post) {
+        const chip = el("button", { className: "cal-post " + post.status, type: "button", title: (POST_STATUS[post.status] || "") + " · " + (post.caption || "") }, [thumbOf(post), el("span", { textContent: new Date(post.at).toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" }) + " " + (post.caption || "") })]);
+        chip.addEventListener("click", event => { event.stopPropagation(); openPost(post); });
+        return chip;
+      }
+      // Instagram takes JPEG between 4:5 (portrait) and 1.91:1 (landscape): the image is cropped to fit, 1440 px wide at most.
+      async function prepareJpeg(file) {
+        const bitmap = await createImageBitmap(file);
+        let width = bitmap.width, height = bitmap.height, sx = 0, sy = 0;
+        if (width / height < 0.8) { const h = Math.round(width / 0.8); sy = Math.round((height - h) / 2); height = h; }
+        if (width / height > 1.91) { const w = Math.round(height * 1.91); sx = Math.round((width - w) / 2); width = w; }
+        const scale = Math.min(1, 1440 / width);
+        const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(width * scale), height: Math.round(height * scale) });
+        canvas.getContext("2d").drawImage(bitmap, sx, sy, width, height, 0, 0, canvas.width, canvas.height);
+        return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("encode"))), "image/jpeg", 0.9));
+      }
+      function openPost(post, date) {
+        editingPost = post ? { ...post, media: mediaOf(post).map(item => ({ ...item })) } : { id: "", caption: "", media: [], at: date ? date.toISOString() : "" };
+        const readOnly = !canEdit("social") || editingPost.status === "published" || editingPost.status === "processing";
+        $("post-title").textContent = post ? (POST_STATUS[post.status] || "Publication") + (post.by ? " · par " + post.by : "") : "Nouvelle publication";
+        $("post-caption").value = editingPost.caption;
+        $("post-caption").readOnly = readOnly;
+        $("post-count").textContent = editingPost.caption.length + " / 2200";
+        $("post-at").value = editingPost.at ? localInput(editingPost.at) : "";
+        $("post-at").disabled = readOnly;
+        const networks = editingPost.networks || ["instagram"];
+        $("post-ig").checked = networks.includes("instagram");
+        $("post-tt").checked = networks.includes("tiktok");
+        $("post-ig").disabled = $("post-tt").disabled = readOnly;
+        renderPostMedia(readOnly);
+        const perNetwork = Object.entries(post?.results || {}).map(([name, result]) => (name === "tiktok" ? "TikTok" : "Instagram") + " : " + (POST_STATUS[result.status] || result.status)).join(" · ");
+        $("post-error").textContent = [perNetwork, post?.error ? "Erreur : " + post.error : post?.status === "failed" ? "Dernier essai : échec" : "", post?.status === "published" ? "Publié le " + new Date(post.publishedAt).toLocaleString("fr-BE") : post?.status === "processing" ? "Vidéo en préparation : publication automatique dans quelques minutes." : ""].filter(Boolean).join("\n");
+        for (const id of ["post-save", "post-now", "post-delete", "post-zero"]) $(id).hidden = readOnly;
+        $("post-delete").hidden = readOnly || !post;
+        $("post-zero").hidden = readOnly || !can("assistant");
+        $("post-dialog").showModal();
+      }
+      $("post-caption").addEventListener("input", () => { $("post-count").textContent = $("post-caption").value.length + " / 2200"; });
+      // Photos become JPEG (cropped to Instagram's proportions); videos are sent as they are (MP4 / MOV, 25 MB at most).
+      $("post-file").addEventListener("change", async () => {
+        const files = [...$("post-file").files].slice(0, 10 - editingPost.media.length);
+        $("post-file").value = "";
+        for (const file of files) {
+          const video = file.type.startsWith("video/");
+          if (video && file.size > 25000000) { status("« " + file.name + " » est trop lourde (25 Mo au plus) : exporte-la en plus léger.", "bad"); continue; }
+          status((video ? "Envoi de la vidéo « " : "Préparation de « ") + file.name + " »…");
+          try {
+            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": video ? file.type || "video/mp4" : "image/jpeg" }, body: video ? file : await prepareJpeg(file) });
+            if (!response.ok) throw new Error(String(response.status));
+            editingPost.media.push({ url: (await response.json()).url, type: video ? "video" : "image" });
+            renderPostMedia(false);
+            status("Prêt.", "ok");
+          } catch { status("« " + file.name + " » n'a pas pu être envoyé.", "bad"); }
+        }
+      });
+      const chosenNetworks = () => [...($("post-ig").checked ? ["instagram"] : []), ...($("post-tt").checked ? ["tiktok"] : [])];
+      // Checks before saving with a date or publishing: at least one network, something to post, TikTok takes one video only.
+      function postProblem() {
+        if (!chosenNetworks().length) return "Choisis Instagram, TikTok ou les deux.";
+        if (!editingPost.media.length) return "Ajoute une photo ou une vidéo avant de publier.";
+        if ($("post-tt").checked && (editingPost.media.length !== 1 || editingPost.media[0].type !== "video")) return "TikTok prend une seule vidéo : retire les photos ou décoche TikTok.";
+        return "";
+      }
+      async function savePost() {
+        const at = $("post-at").value;
+        const response = await api("/v1/social/queue", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: editingPost.id, caption: $("post-caption").value, media: editingPost.media, networks: chosenNetworks(), at: at ? new Date(at).toISOString() : "" }) });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) { status(socialError(response, data), "bad"); return null; }
+        editingPost = data.post;
+        return data.post;
+      }
+      $("post-save").addEventListener("click", async () => {
+        if ($("post-at").value && new Date($("post-at").value) < new Date()) { status("Cette date est déjà passée.", "bad"); return; }
+        if ($("post-at").value && postProblem()) { status(postProblem(), "bad"); return; }
+        const post = await savePost();
+        if (!post) return;
+        $("post-dialog").close();
+        status(post.status === "scheduled" ? "Programmé pour le " + new Date(post.at).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "." : "Brouillon enregistré.", "ok");
+        renderCalendar();
+      });
+      $("post-now").addEventListener("click", async () => {
+        if (postProblem()) { status(postProblem(), "bad"); return; }
+        const where = chosenNetworks().map(name => (name === "tiktok" ? "TikTok" : "Instagram")).join(" et ");
+        if (!(await askConfirm("Publier maintenant sur " + where + " ?", "Publier"))) return;
+        $("post-at").value = "";
+        const post = await savePost();
+        if (!post) return;
+        status("Publication sur " + where + "…");
+        const response = await api("/v1/social/queue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: post.id }) });
+        const data = await response.json().catch(() => ({}));
+        const done = (data.queue || []).find(entry => entry.id === post.id);
+        $("post-dialog").close();
+        const note = done?.error ? " Erreur : " + done.error : "";
+        const doneOn = Object.entries(done?.results || {}).filter(([, result]) => result.status === "published").map(([name]) => (name === "tiktok" ? "TikTok" : "Instagram")).join(" et ") || where;
+        status(done?.status === "published" ? "Publié sur " + doneOn + "." + note : done?.status === "processing" ? "Vidéo en préparation : publication automatique dans quelques minutes." + note : "Échec : " + (done?.error || socialError(response, data)), done?.status === "failed" || note ? "bad" : "ok");
+        renderCalendar();
+      });
+      $("post-delete").addEventListener("click", async () => {
+        if (!editingPost.id || !(await askConfirm("Supprimer cette publication du calendrier ?"))) return;
+        await api("/v1/social/queue?id=" + encodeURIComponent(editingPost.id), { method: "DELETE" });
+        $("post-dialog").close();
+        status("Supprimé du calendrier.", "ok");
+        renderCalendar();
+      });
+      $("post-zero").addEventListener("click", async () => {
+        const caption = $("post-caption").value.trim();
+        $("post-zero").disabled = true;
+        status("ZERO réfléchit…");
+        const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: [{ role: "user", content: "Écris une légende Instagram pour JORDY ZERO (français, ton direct, quelques hashtags pertinents à la fin, 2200 caractères au plus). Réponds seulement avec la légende, sans commentaire." + (caption ? " Pars de ce texte : " + caption : "") }], context: "" }) }).catch(() => null);
+        const data = response ? await response.json().catch(() => ({})) : {};
+        $("post-zero").disabled = false;
+        if (!response?.ok || !data.reply) { status("ZERO ne répond pas pour le moment.", "bad"); return; }
+        $("post-caption").value = data.reply.slice(0, 2200);
+        $("post-count").textContent = $("post-caption").value.length + " / 2200";
+        status("Légende proposée par ZERO.", "ok");
+      });
+      $("cal-new").addEventListener("click", () => openPost(null));
+      $("cal-prev").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCalendar(); });
+      $("cal-next").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCalendar(); });
       const currentProject = () => projects.find(entry => entry.id === current.sub) || projects[0];
       const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
       function simplePage(kind, title, text, url = "") {
@@ -4156,10 +4651,10 @@ var qrcode = function() {
       const LIBS = {
         banner: { key: "banners", fields: [["text.fr", "Texte français", 160], ["text.en", "Texte anglais", 160], ["link", "Lien (facultatif, jordyzero.com ou Gumroad)", 300, "url"]],
           title: item => item.text.fr || item.text.en, detail: item => item.link,
-          live: c => (c.banner.enabled ? c.banner : null), show: (c, item) => { c.banner = { enabled: true, ...item }; }, hide: c => { c.banner.enabled = false; } },
+          live: c => (c.banner.enabled ? c.banner : null), show: (c, item) => { c.banner = { ...c.banner, enabled: true, ...item }; }, hide: c => { c.banner.enabled = false; } },
         maintenance: { key: "maintenance", fields: [["text.fr", "Message français", 300, "textarea"], ["text.en", "Message anglais", 300, "textarea"]],
           title: item => item.text.fr || item.text.en, detail: item => item.text.en,
-          live: c => (c.maintenance.enabled ? c.maintenance : null), show: (c, item) => { c.maintenance = { enabled: true, ...item }; }, hide: c => { c.maintenance.enabled = false; } },
+          live: c => (c.maintenance.enabled ? c.maintenance : null), show: (c, item) => { c.maintenance = { ...c.maintenance, enabled: true, ...item }; }, hide: c => { c.maintenance.enabled = false; } },
         hero: { key: "heroes", fields: [["title.fr", "Titre français", 80], ["title.en", "Titre anglais", 80], ["caption.fr", "Légende française", 60], ["caption.en", "Légende anglaise", 60],
             ["tag", "Étiquette (en haut à droite)", 40], ["link", "Lien", 300, "url"], ["image", "Image (adresse Gumroad public-files ou jordyzero.com)", 300, "url"]],
           title: item => item.title.fr || item.title.en, detail: item => item.caption.fr || item.tag, image: item => item.image,
@@ -4184,7 +4679,7 @@ var qrcode = function() {
         const lib = LIBS[kind], items = config.saved[lib.key], live = lib.live(config);
         const button = (label, action, ghost = true) => { const b = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); b.addEventListener("click", action); return b; };
         const card = (on, title, detail, image, actions) => el("article", { className: "lib-item" + (on ? " on" : "") }, [
-          el("div", {}, [...(image ? [el("img", { src: image, alt: "", loading: "lazy" })] : []), ...(on ? [el("span", { className: "pill on", textContent: "En ligne" })] : []),
+          el("div", {}, [...(image ? [el("img", { src: image, alt: "", loading: "lazy" })] : []), ...(on ? [el("span", { className: "pill on", textContent: kind === "hero" || isLive(lib.live(config)) ? "En ligne" : "Programmé" })] : []),
             el("b", { textContent: title }), ...(detail ? [el("p", { textContent: detail })] : [])]),
           el("div", { className: "lib-actions" }, actions),
         ]);
@@ -4238,14 +4733,16 @@ var qrcode = function() {
         $("save").disabled = true;
         status("Enregistrement…");
         try {
-          const response = await api("/v1/site/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readSettings()) });
-          if (!response.ok) throw new Error(String(response.status));
-          config = await response.json();
+          if (config && (canEdit("settings") || canEdit("texts"))) {
+            const response = await api("/v1/site/config", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(readSettings()) });
+            if (!response.ok) throw new Error(String(response.status));
+            config = await response.json();
+          }
           const pfTexts = readPfTexts();
-          if (JSON.stringify(pfTexts) !== JSON.stringify(portfolio.texts || {}) && !(await savePortfolio({ ...portfolio, texts: pfTexts }, "Textes du portfolio enregistrés."))) throw new Error("portfolio");
+          if (canEdit("portfolio") && JSON.stringify(pfTexts) !== JSON.stringify(portfolio.texts || {}) && !(await savePortfolio({ ...portfolio, texts: pfTexts }, "Textes du portfolio enregistrés."))) throw new Error("portfolio");
           renderPfTexts();
           dirty = false;
-          fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned();
+          if (config) { fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned(); }
           $("previews").replaceChildren();
           status("Enregistré. Visible sur le site d'ici 30 secondes environ.", "ok");
         } catch (error) {
@@ -4260,7 +4757,7 @@ var qrcode = function() {
           if (response.ok) renderStats(await response.json());
           await Promise.all([loadConfig(), can("sales") ? loadProducts() : null]);
           renderPinned();
-        }
+        } else if (canEdit("settings") || canEdit("texts")) await loadConfig();
         await Promise.all([loadPortfolio(), loadProjects()]);
         $("previews").replaceChildren();
         if (location.hash === "#previews") renderPreviews();
@@ -4280,6 +4777,7 @@ var qrcode = function() {
         });
         const subnav = el("div", { className: "subnav" });
         if (parent.hasAttribute("data-owner")) subnav.dataset.owner = "";
+        if (parent.dataset.edit) subnav.dataset.edit = parent.dataset.edit;
         parent.after(subnav);
         subnav.append(...Object.entries(subs).map(([sub, label]) => {
           const link = el("a", { className: "nav sub", href: "#" + view + "/" + sub, textContent: label });
@@ -4289,7 +4787,7 @@ var qrcode = function() {
       }
       // Search: every menu entry the account can open, matched word by word without accents.
       function finderItems() {
-        return [...document.querySelectorAll("#side a.nav[href]")].filter(link => (me.owner || !link.closest("[data-admin]")) && (canEdit() || !link.closest("[data-owner]"))).map(link => {
+        return [...document.querySelectorAll("#side a.nav[href]")].filter(link => (me.owner || !link.closest("[data-admin]")) && (fullEdit() || !link.closest("[data-owner]")) && (!link.closest("[data-edit]") || canEdit(link.closest("[data-edit]").dataset.edit))).map(link => {
           const holder = link.closest(".subnav")?.previousElementSibling;
           return { label: link.textContent.trim(), where: holder ? holder.textContent.trim() : link.closest(".group-body")?.previousElementSibling?.textContent.trim() || "", href: link.getAttribute("href") };
         });
