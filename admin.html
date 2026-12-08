@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-eyWXLbk0GxH9GxE2x/I3X1VVtve168jhSB3GgyIRCPg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wuBvbV/cRbu+L5Wq9xlg8y9QPHPMOthvHP21tBa66tc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -236,6 +236,7 @@
     .ig-tile:hover, .ig-tile:focus-visible { border-color: var(--ink); outline: none; }
     a.ig-tile { display: block; }
     #tt-media .ig-tile { aspect-ratio: 9 / 16; }
+    .tt-player { width: 100%; aspect-ratio: 9 / 16; max-height: 70vh; border: 0; background: #000; }
     .post-nets { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .ig-dialog { width: min(760px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; }
     .ig-post { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; margin-bottom: 16px; }
@@ -4371,9 +4372,24 @@ var qrcode = function() {
         const user = data.user || {};
         $("tt-profile").replaceChildren(...(user.avatar_url ? [el("img", { src: user.avatar_url, alt: "" })] : []), el("div", {}, [el("b", { textContent: user.display_name || "TikTok" }), el("span", { className: "hint", textContent: "Compte connecté" })]));
         $("tt-figures").replaceChildren(...[["follower_count", "abonnés"], ["likes_count", "j'aime reçus"], ["video_count", "vidéos"], ["following_count", "abonnements"]].map(([key, label]) => el("div", { className: "card tile" }, [el("span", { className: "mono", textContent: label }), el("b", { textContent: user[key] ?? "–" })])));
-        $("tt-media").replaceChildren(...((data.videos || []).length ? data.videos.map(item => el("a", { className: "ig-tile", href: item.share_url || "https://www.tiktok.com/", target: "_blank", rel: "noopener", title: item.title || "" }, [el("img", { src: item.cover_image_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "▶ " + (item.view_count ?? 0) + "  ♥ " + (item.like_count ?? 0) + "  💬 " + (item.comment_count ?? 0) })]))
+        $("tt-media").replaceChildren(...((data.videos || []).length ? data.videos.map(item => {
+            const tile = el("button", { className: "ig-tile", type: "button", title: item.title || "" }, [el("img", { src: item.cover_image_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "▶ " + (item.view_count ?? 0) + "  ♥ " + (item.like_count ?? 0) + "  💬 " + (item.comment_count ?? 0) })]);
+            tile.addEventListener("click", () => openTikTokVideo(item));
+            return tile;
+          })
           : [el("p", { className: "empty", textContent: data.videoError ? ttError(null, { error: data.videoError }) : "Pas encore de vidéo publique." })]));
       }
+      // TikTok's embed player plays the video inside the admin. TikTok's API gives no comment text to this kind of app, only the count.
+      function openTikTokVideo(item) {
+        $("ig-post").replaceChildren(el("iframe", { className: "tt-player", src: "https://www.tiktok.com/player/v1/" + encodeURIComponent(item.id), title: "Vidéo TikTok", allow: "fullscreen; encrypted-media", loading: "lazy" }), el("div", {}, [
+          el("p", { style: "white-space: pre-line; margin-top: 0", textContent: item.title || "" }),
+          el("p", { className: "hint", textContent: (item.create_time ? new Date(item.create_time * 1000).toLocaleString("fr-BE") + " · " : "") + "▶ " + (item.view_count ?? 0) + " · ♥ " + (item.like_count ?? 0) + " · 💬 " + (item.comment_count ?? 0) + " · ↗ " + (item.share_count ?? 0) }),
+          el("p", { className: "hint", textContent: "TikTok ne donne pas le texte des commentaires aux applications : lis-les et réponds dans l'appli TikTok." }),
+          ...(item.share_url ? [el("a", { href: item.share_url, target: "_blank", rel: "noopener", textContent: "Ouvrir sur TikTok" })] : []),
+        ]));
+        $("ig-dialog").showModal();
+      }
+      $("ig-dialog").addEventListener("close", () => $("ig-post").querySelector(".tt-player")?.remove());
       $("tt-connect").addEventListener("click", async () => {
         const response = await api("/v1/social/tiktok", { method: "POST" }).catch(() => null);
         const data = response ? await response.json().catch(() => ({})) : {};
