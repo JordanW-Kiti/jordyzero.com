@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GFah2TeuOTPT55vbGoudP387Q8Py9tNlsxYW8kL3hQA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V0lKYzoNRSZBO/LKkPUlb04ThWC1q8o2iJs8QxHjGFA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -3662,13 +3662,24 @@ var qrcode = function() {
           localStorage.setItem("jz-admin-last", JSON.stringify(now));
         } catch { sinceLast = null; }
       }
-      // Followers per network for the home card, read once per sign-in (each network on its own: one can be down).
-      let followers = null;
+      // Networks read once per sign-in (each on its own: one can be down): followers for the home card, the rest for ZERO.
+      let followers = null, social = null;
       async function loadFollowers() {
-        const read = async (path, pick) => { try { const response = await api(path); return response.ok ? pick(await response.json()) : null; } catch { return null; } };
-        const [instagram, tiktok] = await Promise.all([read("/v1/social/instagram", data => data.profile?.followers_count), read("/v1/social/tiktok", data => data.user?.follower_count)]);
-        followers = { Instagram: instagram, TikTok: tiktok };
+        const read = async path => { try { const response = await api(path); return response.ok ? await response.json() : null; } catch { return null; } };
+        const [instagram, tiktok] = await Promise.all([read("/v1/social/instagram"), read("/v1/social/tiktok"), loadQueue().catch(() => null)]);
+        social = { instagram, tiktok };
+        followers = { Instagram: instagram?.profile?.followers_count, TikTok: tiktok?.user?.follower_count };
         if (current.name === "home") renderHome();
+      }
+      const shortDay = value => (value ? new Date(value).toISOString().slice(0, 10) : "");
+      function socialContext() {
+        const parts = [], ig = social?.instagram, tt = social?.tiktok;
+        if (ig?.profile) parts.push("Instagram @" + ig.profile.username + " : " + ig.profile.followers_count + " abonnés, " + ig.profile.follows_count + " abonnements, " + ig.profile.media_count + " publications. 7 derniers jours : " + JSON.stringify(ig.figures || {}) + ".\nDernières publications (date | type | j'aime | commentaires | légende) :\n"
+          + (ig.media || []).map(item => [shortDay(item.timestamp), item.media_type, item.like_count ?? 0, item.comments_count ?? 0, (item.caption || "").replace(/\s+/g, " ").slice(0, 160)].join(" | ")).join("\n"));
+        if (tt?.connected && tt.user) parts.push("TikTok " + (tt.user.display_name || "") + " : " + tt.user.follower_count + " abonnés, " + tt.user.likes_count + " j'aime reçus, " + tt.user.video_count + " vidéos.\nDernières vidéos publiques (date | vues | j'aime | commentaires | partages | titre) :\n"
+          + (tt.videos || []).map(item => [item.create_time ? shortDay(item.create_time * 1000) : "", item.view_count ?? 0, item.like_count ?? 0, item.comment_count ?? 0, item.share_count ?? 0, (item.title || "").replace(/\s+/g, " ").slice(0, 160)].join(" | ")).join("\n"));
+        if (queue.length) parts.push("Calendrier des publications (statut | date | réseaux | légende) :\n" + queue.slice(0, 40).map(post => [post.status, post.at ? post.at.slice(0, 16) : "sans date", (post.networks || ["instagram"]).join("+"), (post.caption || "").replace(/\s+/g, " ").slice(0, 120)].join(" | ")).join("\n"));
+        return parts.join("\n\n");
       }
       // Home: what changed lately, each card opening the page that has the detail.
       function renderHome() {
@@ -4117,6 +4128,7 @@ var qrcode = function() {
           parts.push("Réglages en ligne : bandeau " + (config.banner?.enabled ? "« " + (config.banner.text.fr || config.banner.text.en) + " »" : "caché") + ", maintenance " + (config.maintenance?.enabled ? "activée" : "désactivée") + ".");
           parts.push("Textes du site modifiables (clé [où] : français / anglais) :\n" + Object.entries(TEXT_LABELS).map(([key, label]) => key + " [" + label + "] : " + (config.texts?.[key]?.fr || TEXT_DEFAULTS[key]?.fr || "") + " / " + (config.texts?.[key]?.en || TEXT_DEFAULTS[key]?.en || "")).join("\n"));
         }
+        if (canSeeSocial() && social) parts.push(socialContext());
         if (projects.length) parts.push("Projets (identifiant : nom, pages) : " + projects.map(project => project.id + " : " + project.name + " (" + project.pages.map(page => page.title).join(", ") + ")").join(" ; "));
         if ($("chat-projects").checked) for (const project of projects) for (const page of project.pages) {
           const text = (new DOMParser().parseFromString(page.html, "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30000);
