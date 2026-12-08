@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wuBvbV/cRbu+L5Wq9xlg8y9QPHPMOthvHP21tBa66tc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CswE0mg/VCTbkqfApdxfGVrY+sgglC/+u4IuhlSj97s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -238,13 +238,16 @@
     #tt-media .ig-tile { aspect-ratio: 9 / 16; }
     .tt-player { width: 100%; aspect-ratio: 9 / 16; max-height: 70vh; border: 0; background: #000; }
     .post-nets { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .ig-dialog { width: min(760px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; }
-    .ig-post { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 18px; margin-bottom: 16px; }
-    .ig-post > img { width: 100%; }
+    /* Post on the left stays in place, comments scroll on the right. */
+    .ig-dialog { width: min(1040px, calc(100vw - 32px)); max-height: 92vh; overflow: hidden; }
+    .ig-post { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; height: min(76vh, 760px); margin-bottom: 12px; }
+    .ig-post > img, .ig-post > video, .ig-post > .tt-player { width: 100%; height: 100%; max-height: none; object-fit: contain; background: #000; }
+    .ig-side { overflow-y: auto; padding-right: 8px; }
+    .ig-comment .lib-actions .field { flex: 1 1 180px; min-height: 32px; padding: 4px 10px; }
     .ig-dialog p, .post-dialog .post-fields p { margin: 4px 0; font-size: 14px; font-weight: 400; line-height: 1.5; }
     .ig-comment { padding: 10px 0; border-bottom: 1px solid var(--line); }
     .ig-comment p { margin: 4px 0; white-space: pre-line; }
-    .ig-comment .lib-actions { margin-top: 6px; }
+    .ig-comment .lib-actions { margin-top: 6px; align-items: center; }
     .ig-comment .reply { margin-left: 16px; color: var(--muted); }
     .cal-bar { display: flex; align-items: center; gap: 10px; margin: 16px 0 12px; }
     .cal-bar .spacer { flex: 1; }
@@ -285,6 +288,10 @@
     .post-dialog .spacer { flex: 1; }
     @media (max-width: 900px) {
       .post-body, .ig-post { grid-template-columns: minmax(0, 1fr); }
+      .ig-dialog { overflow-y: auto; }
+      .ig-post { height: auto; }
+      .ig-post > img, .ig-post > video, .ig-post > .tt-player { max-height: 45vh; }
+      .ig-side { overflow: visible; padding-right: 0; }
       .cal-day { min-height: 54px; padding: 3px; }
       .cal-post span { display: none; }
       .cal-post img { width: 18px; height: 18px; }
@@ -4320,7 +4327,8 @@ var qrcode = function() {
       });
       async function openInstagramPost(item) {
         const list = el("div", {}, [el("p", { className: "empty", textContent: "Chargement des commentaires…" })]);
-        $("ig-post").replaceChildren(el("img", { src: item.thumbnail_url || item.media_url || "", alt: "" }), el("div", {}, [
+        const visual = item.media_type === "VIDEO" && item.media_url ? el("video", { src: item.media_url, poster: item.thumbnail_url || "", controls: true, playsInline: true, preload: "metadata" }) : el("img", { src: item.thumbnail_url || item.media_url || "", alt: "" });
+        $("ig-post").replaceChildren(visual, el("div", { className: "ig-side" }, [
           el("p", { style: "white-space: pre-line; margin-top: 0", textContent: item.caption || "" }),
           el("p", { className: "hint", textContent: new Date(item.timestamp).toLocaleString("fr-BE") + " · ♥ " + (item.like_count ?? 0) + " · 💬 " + (item.comments_count ?? 0) }),
           ...(item.permalink ? [el("a", { href: item.permalink, target: "_blank", rel: "noopener", textContent: "Ouvrir sur Instagram" })] : []),
@@ -4381,7 +4389,7 @@ var qrcode = function() {
       }
       // TikTok's embed player plays the video inside the admin. TikTok's API gives no comment text to this kind of app, only the count.
       function openTikTokVideo(item) {
-        $("ig-post").replaceChildren(el("iframe", { className: "tt-player", src: "https://www.tiktok.com/player/v1/" + encodeURIComponent(item.id), title: "Vidéo TikTok", allow: "fullscreen; encrypted-media", loading: "lazy" }), el("div", {}, [
+        $("ig-post").replaceChildren(el("iframe", { className: "tt-player", src: "https://www.tiktok.com/player/v1/" + encodeURIComponent(item.id), title: "Vidéo TikTok", allow: "fullscreen; encrypted-media", loading: "lazy" }), el("div", { className: "ig-side" }, [
           el("p", { style: "white-space: pre-line; margin-top: 0", textContent: item.title || "" }),
           el("p", { className: "hint", textContent: (item.create_time ? new Date(item.create_time * 1000).toLocaleString("fr-BE") + " · " : "") + "▶ " + (item.view_count ?? 0) + " · ♥ " + (item.like_count ?? 0) + " · 💬 " + (item.comment_count ?? 0) + " · ↗ " + (item.share_count ?? 0) }),
           el("p", { className: "hint", textContent: "TikTok ne donne pas le texte des commentaires aux applications : lis-les et réponds dans l'appli TikTok." }),
@@ -4389,7 +4397,7 @@ var qrcode = function() {
         ]));
         $("ig-dialog").showModal();
       }
-      $("ig-dialog").addEventListener("close", () => $("ig-post").querySelector(".tt-player")?.remove());
+      $("ig-dialog").addEventListener("close", () => $("ig-post").querySelector(".tt-player, video")?.remove());
       $("tt-connect").addEventListener("click", async () => {
         const response = await api("/v1/social/tiktok", { method: "POST" }).catch(() => null);
         const data = response ? await response.json().catch(() => ({})) : {};
