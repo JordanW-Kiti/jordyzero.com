@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6UgKRsOAvlzNN1ajawqIwwOCEXJ9s4Ol4ONOFFsIlYY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MCvsUGJLeJpi9ZTGmdmQr4/KVFz9sNC1B10AaVps2zg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -784,11 +784,12 @@
             <textarea id="chat-input" rows="3" maxlength="12000" placeholder="Demande, corrige, traduis ou fais modifier…" aria-label="Ta question (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
             <div class="chat-bar">
               <button class="chat-icon" type="button" id="chat-more" aria-haspopup="menu" aria-expanded="false" aria-controls="chat-menu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-              <span class="chat-flag" id="chat-flag" hidden>Pages projet jointes</span>
+              <span class="chat-flag" id="chat-flag" hidden></span>
               <button class="chat-send" type="submit" id="chat-send" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
             </div>
             <div class="chat-menu" id="chat-menu" role="menu" hidden>
               <button type="button" role="menuitem" id="chat-new">Nouvelle conversation</button>
+              <label class="chat-menu-check" data-admin><input type="checkbox" id="chat-web"><span>Chercher sur internet<small>Tendances et nouveautés récentes, réponse sans modification du site (environ 10 à 30 centimes la question)</small></span></label>
               <label class="chat-menu-check"><input type="checkbox" id="chat-projects"><span>Joindre mes pages projet<small>ZERO lit aussi le texte de tes études et notes (un peu plus cher)</small></span></label>
               <span class="chat-menu-title">Raccourcis</span>
               <div id="chat-quick"></div>
@@ -4200,7 +4201,13 @@ var qrcode = function() {
         button.addEventListener("click", () => { setChatMenu(false); $("chat-input").value = text; $("chat-input").focus(); });
         return button;
       }));
-      $("chat-projects").addEventListener("change", () => { $("chat-flag").hidden = !$("chat-projects").checked; });
+      const showChatFlags = () => {
+        const flags = [...($("chat-web").checked ? ["Recherche internet"] : []), ...($("chat-projects").checked ? ["Pages projet jointes"] : [])];
+        $("chat-flag").textContent = flags.join(" · ");
+        $("chat-flag").hidden = !flags.length;
+      };
+      $("chat-projects").addEventListener("change", showChatFlags);
+      $("chat-web").addEventListener("change", showChatFlags);
       $("chat-new").addEventListener("click", () => { chat = []; chatId = null; setChatMenu(false); renderChat(); renderHistory(); $("chat-input").focus(); });
       // The field grows with the text (up to 40% of the screen) instead of a resize handle.
       const fitChatInput = () => { $("chat-input").style.height = "auto"; $("chat-input").style.height = $("chat-input").scrollHeight + "px"; };
@@ -4218,7 +4225,7 @@ var qrcode = function() {
         $("chat-send").disabled = true;
         renderChat();
         try {
-          const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chat.map(({ role, content }) => ({ role, content })), context: chatContext() }) });
+          const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chat.map(({ role, content }) => ({ role, content })), context: chatContext(), web: me.owner && $("chat-web").checked }) });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(CHAT_ERRORS[response.status] || (response.status === 401 ? "Code expiré : reconnecte-toi." : "L'assistant ne répond pas pour le moment."));
           const entry = { role: "assistant", content: data.reply || "(pas de réponse)" };
