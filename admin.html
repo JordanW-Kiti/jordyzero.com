@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CswE0mg/VCTbkqfApdxfGVrY+sgglC/+u4IuhlSj97s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GFah2TeuOTPT55vbGoudP387Q8Py9tNlsxYW8kL3hQA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -3309,6 +3309,7 @@ var qrcode = function() {
         } else if (canEdit("settings") || canEdit("texts")) await loadConfig();
         await Promise.all([loadPortfolio(), loadProjects()]);
         showView(location.hash.slice(1));
+        if (canSeeSocial()) loadFollowers();
         try { if (localStorage.getItem("jz-admin-assist") === "1") setAssist(true); } catch { /* storage blocked */ }
       }
 
@@ -3661,6 +3662,14 @@ var qrcode = function() {
           localStorage.setItem("jz-admin-last", JSON.stringify(now));
         } catch { sinceLast = null; }
       }
+      // Followers per network for the home card, read once per sign-in (each network on its own: one can be down).
+      let followers = null;
+      async function loadFollowers() {
+        const read = async (path, pick) => { try { const response = await api(path); return response.ok ? pick(await response.json()) : null; } catch { return null; } };
+        const [instagram, tiktok] = await Promise.all([read("/v1/social/instagram", data => data.profile?.followers_count), read("/v1/social/tiktok", data => data.user?.follower_count)]);
+        followers = { Instagram: instagram, TikTok: tiktok };
+        if (current.name === "home") renderHome();
+      }
       // Home: what changed lately, each card opening the page that has the detail.
       function renderHome() {
         $("hello-date").textContent = new Date().toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long" });
@@ -3680,6 +3689,8 @@ var qrcode = function() {
           [projects.length, (projects.length > 1 ? "projets en cours" : "projet en cours") + " · " + pages + " page" + (pages > 1 ? "s" : ""), "#project/" + (projects[0]?.id || "")],
         ];
         for (const [index, section] of [[2, "sales"], [1, "answers"], [0, "visits"]]) if (!can(section)) cards.splice(index, 1);
+        const counted = Object.entries(followers || {}).filter(([, n]) => typeof n === "number");
+        if (counted.length) cards.unshift([counted.reduce((sum, [, n]) => sum + n, 0).toLocaleString("fr-BE"), "abonnés au total · " + counted.map(([name, n]) => name + " " + n.toLocaleString("fr-BE")).join(" · "), "#instagram"]);
         const alerts = [];
         if (config?.maintenance?.enabled) alerts.push(["Maintenance activée", "Le site est caché derrière un message", "#settings/maintenance", "alert"]);
         if (isLive(config?.banner)) alerts.push(["Bandeau en ligne", config.banner.text.fr || config.banner.text.en, "#settings/banner", "live"]);
