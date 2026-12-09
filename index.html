@@ -1358,6 +1358,30 @@ details p {
   line-height: 1.7;
 }
 
+.news-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.news-button:hover,
+.news-button:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.news-button svg {
+  width: 16px;
+  height: 16px;
+}
+
 .email-row {
   display: flex;
   border-bottom: 1px solid var(--ink);
@@ -4292,20 +4316,16 @@ commissionForm?.addEventListener("submit", event => {
           <h2 id="newsletter-title" data-i18n="newsTitle">Les prochaines sorties.</h2>
           <p data-i18n="newsText">Recevez les nouveautés de la boutique par e-mail.</p>
         </div>
-        <form data-gumroad-follow action="https://shop.jordyzero.com/subscribe" method="get">
-          <label class="mono" for="email" data-i18n="emailLabel">Votre adresse e-mail</label>
-          <div class="email-row">
-            <input id="email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.com" data-placeholder="emailPlaceholder">
-            <button type="submit">
-              <span data-i18n="subscribe">Je m'inscris</span>
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+        <div>
+          <!-- Gumroad asks for the e-mail on its own page: a plain link, no field to fill twice. -->
+          <a class="news-button" href="https://shop.jordyzero.com/subscribe" target="_blank" rel="noopener">
+            <span data-i18n="subscribe">Je m'inscris</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
         <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.5"/>
       </svg>
-            </button>
-          </div>
-          <p data-gumroad-follow-message role="status" aria-live="polite"></p>
+          </a>
           <small data-i18n="emailNote">Vous pouvez vous désinscrire à tout moment.</small>
-        </form>
+        </div>
       </section>
     </main>
 
