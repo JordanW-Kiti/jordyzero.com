@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R2eUbWKa0pd05fsCPquKv7fJbwFR/15F/GNhsiKf7+U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-itXL46rPcyU3ATM6Nyx3UA5sBNHjHx8vx9yeznSB/HA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -515,6 +515,7 @@
       <label class="label" for="user">Nom d'utilisateur<input class="field" id="user" autocomplete="username" required maxlength="30" autocapitalize="none" spellcheck="false"></label>
       <label class="label" for="code">Code d'accès<input class="field" id="code" type="password" autocomplete="current-password" required minlength="8"></label>
       <label class="label" for="otp" id="otp-row" hidden>Code de l'application (6 chiffres)<input class="field" id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
+      <label class="switch"><span>Se souvenir de cet appareil (24 h)</span><input type="checkbox" id="trust"></label>
       <button class="button" type="submit">Ouvrir</button>
       <p class="error" id="login-error" role="alert"></p>
     </form>
@@ -3226,7 +3227,23 @@ var qrcode = function() {
       const icon = name => { const node = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", class: "icon", "aria-hidden": "true" }); node.append(svg("path", { d: ICONS[name] })); return node; };
       const stat = (name, value) => el("small", { className: "stat" }, [icon(name), String(value ?? 0)]);
       const isoDay = date => date.toISOString().slice(0, 10);
-      const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
+      // A trusted device ("Se souvenir de cet appareil") keeps the sign-in 24 hours in localStorage, with no idle sign-out;
+      // otherwise it lives in sessionStorage until the tab closes. trust: true starts the 24 hours, undefined keeps the current choice.
+      const TRUST_KEY = "jz-admin-trusted";
+      const store = {
+        trusted: () => { try { const saved = JSON.parse(localStorage.getItem(TRUST_KEY) || "null"); return saved?.until > Date.now() ? saved : null; } catch { return null; } },
+        get: () => { const saved = store.trusted(); if (saved) return saved.value; try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } },
+        set: (value, trust) => {
+          const kept = store.trusted();
+          try {
+            sessionStorage.removeItem("jz-admin-code");
+            localStorage.removeItem(TRUST_KEY);
+            if (!value) return;
+            if (trust || (trust === undefined && kept)) localStorage.setItem(TRUST_KEY, JSON.stringify({ value, until: trust ? Date.now() + 86400000 : kept.until }));
+            else sessionStorage.setItem("jz-admin-code", value);
+          } catch { return; }
+        },
+      };
       let me = { owner: true }, lastView = "";
       const EDIT_AREAS = [["settings", "Réglages du site"], ["texts", "Textes du shop"], ["portfolio", "Portfolio"], ["projects", "Projets"], ["social", "Réseaux sociaux"]];
       const canSeeSocial = () => canEdit("social") || (me.sections || []).includes("social");
@@ -3299,7 +3316,7 @@ var qrcode = function() {
         if (response.status === 429) { $("login-error").textContent = "Trop d'essais. Attendez une minute."; return; }
         if (!response.ok) { $("login-error").textContent = "Erreur du serveur (" + response.status + ")."; return; }
         me = await response.json();
-        store.set(code);
+        store.set(code, $("trust").checked || undefined);
         document.body.classList.toggle("viewer", !fullEdit());
         for (const [area] of EDIT_AREAS) document.body.classList.toggle("no-edit-" + area, !canEdit(area));
         document.body.classList.toggle("no-edit-save", !["settings", "texts", "portfolio"].some(area => canEdit(area)));
@@ -3647,7 +3664,7 @@ var qrcode = function() {
       // Logs out after 30 minutes without any activity (mouse, keyboard, touch, scroll).
       let lastActivity = Date.now();
       for (const type of ["pointerdown", "keydown", "wheel", "touchstart", "scroll"]) window.addEventListener(type, () => { lastActivity = Date.now(); }, { passive: true });
-      const checkIdle = () => { if (code && Date.now() - lastActivity > IDLE_LIMIT) { store.set(null); code = ""; location.hash = ""; location.reload(); } };
+      const checkIdle = () => { if (code && !store.trusted() && Date.now() - lastActivity > IDLE_LIMIT) { store.set(null); code = ""; location.hash = ""; location.reload(); } };
       setInterval(checkIdle, 30000);
       // Accounts check in each minute while their dashboard is open; the owner's access page updates the dots.
       setInterval(() => {
@@ -4980,7 +4997,7 @@ var qrcode = function() {
         if (user !== "jordan") { login("u:" + user + ":" + secret); return; }
         $("login-error").textContent = "";
         let response;
-        try { response = await fetch(API + "/v1/login", { method: "POST", cache: "no-store", body: JSON.stringify({ code: secret, otp: $("otp").value.trim() }) }); } catch { $("login-error").textContent = "Le serveur ne répond pas."; return; }
+        try { response = await fetch(API + "/v1/login", { method: "POST", cache: "no-store", body: JSON.stringify({ code: secret, otp: $("otp").value.trim(), trust: $("trust").checked }) }); } catch { $("login-error").textContent = "Le serveur ne répond pas."; return; }
         const result = await response.json().catch(() => ({}));
         if (result.error === "otp_required") { $("otp-row").hidden = false; $("otp").focus(); $("login-error").textContent = "Entre le code à 6 chiffres de ton application."; return; }
         if (result.error === "bad_otp") { $("otp").value = ""; $("otp").focus(); $("login-error").textContent = "Code de l'application incorrect ou expiré."; return; }
