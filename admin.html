@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ylAhuvoxr51MYAr82kAgXf7izD0l6oRio/8D9itmA0c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R2eUbWKa0pd05fsCPquKv7fJbwFR/15F/GNhsiKf7+U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -248,6 +248,9 @@
     .feed-post > iframe { aspect-ratio: 9 / 16; height: auto; }
     .feed-actions { display: flex; align-items: center; gap: 22px; font-size: 15px; }
     .feed-out { margin-left: auto; }
+    .icon { width: 1.15em; height: 1.15em; flex: none; }
+    .stat { display: inline-flex; align-items: center; gap: 6px; font-size: inherit; }
+    .ig-tile span { display: flex; gap: 14px; }
     .feed-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: none; }
     .feed-link:hover, .feed-link:focus-visible { text-decoration: underline; outline: none; }
     .feed-caption { margin: 0; white-space: pre-line; font-size: 15px; line-height: 1.65; }
@@ -3218,6 +3221,10 @@ var qrcode = function() {
       const $ = id => document.getElementById(id);
       const el = (tag, props = {}, children = []) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
       const svg = (tag, attributes) => { const node = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attributes)) node.setAttribute(k, v); return node; };
+      // Line icons in the menu's stroke style, used instead of emoji.
+      const ICONS = { heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z", comment: "M4 5h16v11H9l-5 4z", play: "M8 5l11 7-11 7z", out: "M7 17 17 7M9 7h8v8", check: "M5 12l5 5 9-10", cross: "M6 6l12 12M18 6 6 18" };
+      const icon = name => { const node = svg("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", class: "icon", "aria-hidden": "true" }); node.append(svg("path", { d: ICONS[name] })); return node; };
+      const stat = (name, value) => el("small", { className: "stat" }, [icon(name), String(value ?? 0)]);
       const isoDay = date => date.toISOString().slice(0, 10);
       const store = { get: () => { try { return sessionStorage.getItem("jz-admin-code"); } catch { return null; } }, set: value => { try { value ? sessionStorage.setItem("jz-admin-code", value) : sessionStorage.removeItem("jz-admin-code"); } catch { return; } } };
       let me = { owner: true }, lastView = "";
@@ -4190,7 +4197,7 @@ var qrcode = function() {
           const line = el("div", { className: "msg" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "ZERO" }), entry.content]);
           if (entry.result?.error) line.append(el("div", { className: "msg-done", style: "color: var(--bad)", textContent: entry.result.error }));
           else if (entry.result?.done.length) {
-            const done = el("div", { className: "msg-done", textContent: "✓ " + entry.result.done.join(" · ") });
+            const done = el("div", { className: "msg-done" }, [icon("check"), " " + entry.result.done.join(" · ")]);
             if (entry.result.undo && !entry.undone) {
               const undo = el("button", { type: "button", textContent: "Annuler" });
               undo.addEventListener("click", async () => { if (await entry.result.undo()) { entry.undone = true; renderChat(); saveChat(); } });
@@ -4349,7 +4356,7 @@ var qrcode = function() {
         renderRules(data.media || []);
         renderIgQueue();
         $("ig-media").replaceChildren(...(data.media || []).map((item, index) => {
-          const tile = el("button", { className: "ig-tile", type: "button", title: item.caption || "" }, [el("img", { src: item.thumbnail_url || item.media_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "♥ " + (item.like_count ?? 0) + "  💬 " + (item.comments_count ?? 0) })]);
+          const tile = el("button", { className: "ig-tile", type: "button", title: item.caption || "" }, [el("img", { src: item.thumbnail_url || item.media_url || "", alt: "", loading: "lazy" }), el("span", {}, [stat("heart", item.like_count), stat("comment", item.comments_count)])]);
           tile.addEventListener("click", () => openFeed(data.media, index, "instagram"));
           return tile;
         }));
@@ -4369,7 +4376,7 @@ var qrcode = function() {
           } else row.append(el("span"));
           return row;
         }) : [el("p", { className: "empty", textContent: "Aucune réponse automatique." })]));
-        $("rule-log").replaceChildren(...(data.log.length ? data.log.slice(0, 20).map(entry => el("div", { className: "rule-row" }, [el("span", { textContent: entry.ok ? "✓" : "✕" }), el("div", {}, [el("b", { textContent: "@" + entry.username + " · « " + entry.keyword + " »" }), el("p", { textContent: entry.ok ? entry.text : "Échec : " + entry.error })]), el("span", { className: "hint", textContent: new Date(entry.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })])) : [el("p", { className: "empty", textContent: "Rien envoyé pour le moment." })]));
+        $("rule-log").replaceChildren(...(data.log.length ? data.log.slice(0, 20).map(entry => el("div", { className: "rule-row" }, [el("span", { className: "stat", ariaLabel: entry.ok ? "envoyé" : "échec" }, [icon(entry.ok ? "check" : "cross")]), el("div", {}, [el("b", { textContent: "@" + entry.username + " · « " + entry.keyword + " »" }), el("p", { textContent: entry.ok ? entry.text : "Échec : " + entry.error })]), el("span", { className: "hint", textContent: new Date(entry.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) })])) : [el("p", { className: "empty", textContent: "Rien envoyé pour le moment." })]));
       }
       $("rule-form").addEventListener("submit", async event => {
         event.preventDefault();
@@ -4388,11 +4395,11 @@ var qrcode = function() {
           : el("img", { src: item.thumbnail_url || item.media_url || "", alt: "", loading: "lazy" });
         if (!ig) media.dataset.src = "https://www.tiktok.com/player/v1/" + encodeURIComponent(item.id);
         const count = (ig ? item.comments_count : item.comment_count) ?? 0;
-        const actions = el("div", { className: "feed-actions" }, [el("span", { textContent: (ig ? "" : "▶ " + (item.view_count ?? 0) + "    ") + "♥ " + (item.like_count ?? 0) })]);
-        if (ig) { const open = el("button", { className: "feed-link", type: "button", textContent: "💬 " + count, ariaLabel: count + " commentaires" }); open.addEventListener("click", () => openComments(item)); actions.append(open); }
-        else actions.append(el("span", { textContent: "💬 " + count }));
+        const actions = el("div", { className: "feed-actions" }, [...(ig ? [] : [stat("play", item.view_count)]), stat("heart", item.like_count)]);
+        if (ig) { const open = el("button", { className: "feed-link stat", type: "button", ariaLabel: count + " commentaires" }, [icon("comment"), String(count)]); open.addEventListener("click", () => openComments(item)); actions.append(open); }
+        else actions.append(stat("comment", count));
         const link = ig ? item.permalink : item.share_url;
-        if (link) actions.append(el("a", { className: "feed-link feed-out", href: link, target: "_blank", rel: "noopener", textContent: ig ? "Modifier ↗" : "TikTok ↗" }));
+        if (link) actions.append(el("a", { className: "feed-link feed-out", href: link, target: "_blank", rel: "noopener", className: "feed-link feed-out stat" }, [ig ? "Modifier" : "TikTok", icon("out")]));
         const when = ig ? item.timestamp : item.create_time && item.create_time * 1000;
         return el("article", { className: "feed-post" }, [media, actions,
           ...(item.caption || item.title ? [el("p", { className: "feed-caption", textContent: item.caption || item.title })] : []),
@@ -4475,7 +4482,7 @@ var qrcode = function() {
         $("tt-profile").replaceChildren(...(user.avatar_url ? [el("img", { src: user.avatar_url, alt: "" })] : []), el("div", {}, [el("b", { textContent: user.display_name || "TikTok" }), el("span", { className: "hint", textContent: "Compte connecté" })]));
         $("tt-figures").replaceChildren(...[["follower_count", "abonnés"], ["likes_count", "j'aime reçus"], ["video_count", "vidéos"], ["following_count", "abonnements"]].map(([key, label]) => el("div", { className: "card tile" }, [el("span", { className: "mono", textContent: label }), el("b", { textContent: user[key] ?? "–" })])));
         $("tt-media").replaceChildren(...((data.videos || []).length ? data.videos.map((item, index) => {
-            const tile = el("button", { className: "ig-tile", type: "button", title: item.title || "" }, [el("img", { src: item.cover_image_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "▶ " + (item.view_count ?? 0) + "  ♥ " + (item.like_count ?? 0) + "  💬 " + (item.comment_count ?? 0) })]);
+            const tile = el("button", { className: "ig-tile", type: "button", title: item.title || "" }, [el("img", { src: item.cover_image_url || "", alt: "", loading: "lazy" }), el("span", {}, [stat("play", item.view_count), stat("heart", item.like_count), stat("comment", item.comment_count)])]);
             tile.addEventListener("click", () => openFeed(data.videos, index, "tiktok"));
             return tile;
           })
@@ -4498,7 +4505,7 @@ var qrcode = function() {
       let queue = [], calMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1), editingPost = null;
       const POST_STATUS = { draft: "Brouillon", scheduled: "Programmé", processing: "En préparation", published: "Publié", failed: "Échec" };
       const mediaOf = post => (post.media?.length ? post.media : post.image ? [{ url: post.image, type: "image" }] : []);
-      const thumbOf = post => { const first = mediaOf(post)[0]; return first?.type === "image" ? el("img", { src: first.url, alt: "" }) : el("span", { className: "media-play", textContent: first ? "▶" : "" }); };
+      const thumbOf = post => { const first = mediaOf(post)[0]; return first?.type === "image" ? el("img", { src: first.url, alt: "" }) : el("span", { className: "media-play" }, first ? [icon("play")] : []); };
       const kindOf = media => (media.length > 1 ? "Carrousel de " + media.length : media[0]?.type === "video" ? "Reel" : media.length ? "Photo" : "");
       function renderPostMedia(readOnly) {
         const media = editingPost.media;
