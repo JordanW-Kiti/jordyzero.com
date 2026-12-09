@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YVFxdMGNy6dhC38ovMBA2T9ioTA18XI7lA75aJ/tI/I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Wvu9FyvnbyzM7Co96fdLrPm6plm/7hKx/NQrtf6J86I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -285,7 +285,7 @@
     .post-image img:not([src]), .post-image img[src=""] { display: none; }
     .post-fields { display: grid; gap: 10px; align-content: start; }
     .post-dialog .ask-actions { flex-wrap: wrap; }
-    .post-dialog .spacer { flex: 1; }
+    .post-dialog .spacer, .ig-dialog .spacer { flex: 1; }
     @media (max-width: 900px) {
       .post-body, .ig-post { grid-template-columns: minmax(0, 1fr); }
       .ig-dialog { overflow-y: auto; }
@@ -840,7 +840,7 @@
     <dialog class="ask-dialog ig-dialog" id="ig-dialog" aria-label="Publication et commentaires">
       <form method="dialog">
         <div class="ig-post" id="ig-post"></div>
-        <div class="ask-actions"><button class="button" value="close">Fermer</button></div>
+        <div class="ask-actions"><button class="button ghost" type="button" id="ig-prev" aria-label="Publication précédente">‹ Précédente</button><button class="button ghost" type="button" id="ig-next" aria-label="Publication suivante">Suivante ›</button><span class="spacer"></span><button class="button" value="close">Fermer</button></div>
       </form>
     </dialog>
     <dialog class="ask-dialog" id="ask-dialog" aria-labelledby="ask-text">
@@ -4330,9 +4330,9 @@ var qrcode = function() {
         $("rule-media").replaceChildren(el("option", { value: "", textContent: "Toutes" }), ...(data.media || []).slice(0, 10).map(item => el("option", { value: item.id, textContent: new Date(item.timestamp).toLocaleDateString("fr-BE", { day: "numeric", month: "short" }) + " · " + (item.caption || "sans légende").slice(0, 40) })));
         renderRules(data.media || []);
         renderIgQueue();
-        $("ig-media").replaceChildren(...(data.media || []).map(item => {
+        $("ig-media").replaceChildren(...(data.media || []).map((item, index) => {
           const tile = el("button", { className: "ig-tile", type: "button", title: item.caption || "" }, [el("img", { src: item.thumbnail_url || item.media_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "♥ " + (item.like_count ?? 0) + "  💬 " + (item.comments_count ?? 0) })]);
-          tile.addEventListener("click", () => openInstagramPost(item));
+          tile.addEventListener("click", () => browse(data.media, index, openInstagramPost));
           return tile;
         }));
       }
@@ -4371,7 +4371,7 @@ var qrcode = function() {
           ...(item.permalink ? [el("a", { className: "button ghost", href: item.permalink, target: "_blank", rel: "noopener", textContent: "Modifier dans Instagram" }), el("p", { className: "hint", textContent: "Instagram ne laisse pas les applications changer la légende : dans l'appli, touche « … » puis « Modifier »." })] : []),
           el("h3", { textContent: "Commentaires" }), list,
         ]));
-        $("ig-dialog").showModal();
+        if (!$("ig-dialog").open) $("ig-dialog").showModal();
         const load = async () => {
           const response = await api("/v1/social/instagram/comments?media=" + encodeURIComponent(item.id)).catch(() => null);
           const data = response ? await response.json().catch(() => ({})) : {};
@@ -4417,9 +4417,9 @@ var qrcode = function() {
         const user = data.user || {};
         $("tt-profile").replaceChildren(...(user.avatar_url ? [el("img", { src: user.avatar_url, alt: "" })] : []), el("div", {}, [el("b", { textContent: user.display_name || "TikTok" }), el("span", { className: "hint", textContent: "Compte connecté" })]));
         $("tt-figures").replaceChildren(...[["follower_count", "abonnés"], ["likes_count", "j'aime reçus"], ["video_count", "vidéos"], ["following_count", "abonnements"]].map(([key, label]) => el("div", { className: "card tile" }, [el("span", { className: "mono", textContent: label }), el("b", { textContent: user[key] ?? "–" })])));
-        $("tt-media").replaceChildren(...((data.videos || []).length ? data.videos.map(item => {
+        $("tt-media").replaceChildren(...((data.videos || []).length ? data.videos.map((item, index) => {
             const tile = el("button", { className: "ig-tile", type: "button", title: item.title || "" }, [el("img", { src: item.cover_image_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "▶ " + (item.view_count ?? 0) + "  ♥ " + (item.like_count ?? 0) + "  💬 " + (item.comment_count ?? 0) })]);
-            tile.addEventListener("click", () => openTikTokVideo(item));
+            tile.addEventListener("click", () => browse(data.videos, index, openTikTokVideo));
             return tile;
           })
           : [el("p", { className: "empty", textContent: data.videoError ? ttError(null, { error: data.videoError }) : "Pas encore de vidéo publique." })]));
@@ -4432,9 +4432,35 @@ var qrcode = function() {
           el("p", { className: "hint", textContent: "TikTok ne donne pas le texte des commentaires aux applications : lis-les et réponds dans l'appli TikTok." }),
           ...(item.share_url ? [el("a", { href: item.share_url, target: "_blank", rel: "noopener", textContent: "Ouvrir sur TikTok" })] : []),
         ]));
-        $("ig-dialog").showModal();
+        if (!$("ig-dialog").open) $("ig-dialog").showModal();
       }
       $("ig-dialog").addEventListener("close", () => $("ig-post").querySelector(".tt-player, video")?.remove());
+      // Moving between posts in the open window: arrow buttons, ← → keys on desktop, swipe left / right on mobile.
+      let viewer = { list: [], index: 0, open: null };
+      function browse(list, index, open) {
+        if (index < 0 || index >= list.length) return;
+        $("ig-post").querySelector(".tt-player, video")?.remove();
+        viewer = { list, index, open };
+        open(list[index]);
+        $("ig-prev").disabled = index === 0;
+        $("ig-next").disabled = index === list.length - 1;
+      }
+      const step = by => browse(viewer.list, viewer.index + by, viewer.open);
+      $("ig-prev").addEventListener("click", () => step(-1));
+      $("ig-next").addEventListener("click", () => step(1));
+      $("ig-dialog").addEventListener("keydown", event => {
+        if (event.target.closest("input, textarea") || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        step(event.key === "ArrowLeft" ? -1 : 1);
+      });
+      let touch = null;
+      $("ig-post").addEventListener("touchstart", event => { touch = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY } : null; }, { passive: true });
+      $("ig-post").addEventListener("touchend", event => {
+        if (!touch || event.target.closest("input, textarea")) return;
+        const dx = event.changedTouches[0].clientX - touch.x, dy = event.changedTouches[0].clientY - touch.y;
+        touch = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      });
       $("tt-connect").addEventListener("click", async () => {
         const response = await api("/v1/social/tiktok", { method: "POST" }).catch(() => null);
         const data = response ? await response.json().catch(() => ({})) : {};
