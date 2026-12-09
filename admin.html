@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MCvsUGJLeJpi9ZTGmdmQr4/KVFz9sNC1B10AaVps2zg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YVFxdMGNy6dhC38ovMBA2T9ioTA18XI7lA75aJ/tI/I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -714,6 +714,8 @@
         <div class="grid cols-4" id="ig-figures"></div>
         <h3 class="acc-title">Dernières publications</h3>
         <div class="ig-grid" id="ig-media"></div>
+        <h3 class="acc-title">Brouillons et programmés</h3>
+        <div id="ig-queue"></div>
         <h3 class="acc-title">Réponses automatiques</h3>
         <p class="hint">Quand quelqu'un écrit le mot-clé en commentaire (7 jours maximum après la publication), il reçoit une fois ce message en privé. Vérifié toutes les 5 minutes.</p>
         <form class="rules-form" id="rule-form" data-edit="social" autocomplete="off">
@@ -4327,6 +4329,7 @@ var qrcode = function() {
         $("ig-figures").replaceChildren(...IG_FIGURES.map(([key, label]) => el("div", { className: "card tile" }, [el("span", { className: "mono", textContent: label }), el("b", { textContent: data.figures?.[key] ?? "–" })])));
         $("rule-media").replaceChildren(el("option", { value: "", textContent: "Toutes" }), ...(data.media || []).slice(0, 10).map(item => el("option", { value: item.id, textContent: new Date(item.timestamp).toLocaleDateString("fr-BE", { day: "numeric", month: "short" }) + " · " + (item.caption || "sans légende").slice(0, 40) })));
         renderRules(data.media || []);
+        renderIgQueue();
         $("ig-media").replaceChildren(...(data.media || []).map(item => {
           const tile = el("button", { className: "ig-tile", type: "button", title: item.caption || "" }, [el("img", { src: item.thumbnail_url || item.media_url || "", alt: "", loading: "lazy" }), el("span", { textContent: "♥ " + (item.like_count ?? 0) + "  💬 " + (item.comments_count ?? 0) })]);
           tile.addEventListener("click", () => openInstagramPost(item));
@@ -4365,7 +4368,7 @@ var qrcode = function() {
         $("ig-post").replaceChildren(visual, el("div", { className: "ig-side" }, [
           el("p", { style: "white-space: pre-line; margin-top: 0", textContent: item.caption || "" }),
           el("p", { className: "hint", textContent: new Date(item.timestamp).toLocaleString("fr-BE") + " · ♥ " + (item.like_count ?? 0) + " · 💬 " + (item.comments_count ?? 0) }),
-          ...(item.permalink ? [el("a", { href: item.permalink, target: "_blank", rel: "noopener", textContent: "Ouvrir sur Instagram" })] : []),
+          ...(item.permalink ? [el("a", { className: "button ghost", href: item.permalink, target: "_blank", rel: "noopener", textContent: "Modifier dans Instagram" }), el("p", { className: "hint", textContent: "Instagram ne laisse pas les applications changer la légende : dans l'appli, touche « … » puis « Modifier »." })] : []),
           el("h3", { textContent: "Commentaires" }), list,
         ]));
         $("ig-dialog").showModal();
@@ -4466,6 +4469,18 @@ var qrcode = function() {
         const response = await api("/v1/social/queue").catch(() => null);
         queue = response?.ok ? (await response.json()).queue : [];
       }
+      function postRow(post) {
+        const line = el("div", { className: "post-row" }, [thumbOf(post), el("div", {}, [el("b", { textContent: post.at ? new Date(post.at).toLocaleString("fr-BE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Sans date" }), el("p", { textContent: post.caption || "(sans légende)" })]), el("span", { className: "pill" + (post.status === "failed" ? " bad" : ""), textContent: POST_STATUS[post.status] || post.status })]);
+        line.addEventListener("click", () => openPost(post));
+        return line;
+      }
+      // Instagram page: what is not published yet (drafts first, then the next dates), the same rows as the calendar.
+      async function renderIgQueue() {
+        await loadQueue();
+        const waiting = queue.filter(post => post.status !== "published" && (post.networks || ["instagram"]).includes("instagram"))
+          .sort((a, b) => (b.status === "draft") - (a.status === "draft") || (a.at || "").localeCompare(b.at || ""));
+        $("ig-queue").replaceChildren(...(waiting.length ? waiting.map(postRow) : [el("p", { className: "empty", textContent: "Rien en attente. Crée une publication depuis le calendrier." })]));
+      }
       async function renderCalendar() {
         await loadQueue();
         $("cal-month").textContent = calMonth.toLocaleDateString("fr-BE", { month: "long", year: "numeric" });
@@ -4482,11 +4497,7 @@ var qrcode = function() {
           cells.push(cell);
         }
         $("cal-grid").replaceChildren(...cells);
-        const row = post => {
-          const line = el("div", { className: "post-row" }, [thumbOf(post), el("div", {}, [el("b", { textContent: post.at ? new Date(post.at).toLocaleString("fr-BE", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "Sans date" }), el("p", { textContent: post.caption || "(sans légende)" })]), el("span", { className: "pill" + (post.status === "failed" ? " bad" : ""), textContent: POST_STATUS[post.status] || post.status })]);
-          line.addEventListener("click", () => openPost(post));
-          return line;
-        };
+        const row = postRow;
         const upcoming = queue.filter(post => ["scheduled", "processing", "failed"].includes(post.status)).sort((a, b) => (a.at || "").localeCompare(b.at || ""));
         $("cal-next-list").replaceChildren(...(upcoming.length ? upcoming.map(row) : [el("p", { className: "empty", textContent: "Rien de programmé." })]));
         const drafts = queue.filter(post => post.status === "draft");
