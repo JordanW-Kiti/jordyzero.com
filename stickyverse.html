@@ -81,7 +81,8 @@
   .sv-landing .sv-ad-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #111821; }
   .sv-landing .sv-ad-error { margin-top: 12px; color: var(--sv-muted); font-size: 12px; }
   .sv-landing .sv-ad-error a { text-decoration: underline; text-underline-offset: 3px; }
-  .sv-landing .sv-media { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--sv-line); border-radius: 22px; background: var(--sv-panel); box-shadow: 0 18px 55px #30290e20; }
+  .sv-landing .sv-media { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--sv-line); border-radius: 22px; background: linear-gradient(100deg, var(--sv-panel) 35%, var(--sv-bg) 50%, var(--sv-panel) 65%) 0 0 / 250% 100% var(--sv-panel); box-shadow: 0 18px 55px #30290e20; animation: sv-skeleton 1.6s linear infinite; }
+  @keyframes sv-skeleton { from { background-position: 100% 0; } to { background-position: 0 0; } }
   .sv-landing img.sv-shot { display: block; width: 100%; max-width: 100%; height: auto; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; object-fit: initial; }
   .sv-landing img.sv-shot-dark { display: none; }
   .sv-landing[data-theme="dark"] img.sv-shot-light { display: none; }
@@ -228,9 +229,9 @@
       <figure class="sv-hero-visual sv-enter">
 <div class="sv-media">
 
-<img data-sv-source="assets/images/landing-wall-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/9pm0odjkwz2wemrjqfng6irb7jtl" alt="Interface claire de Stickyverse avec des notes de projet reliées, une section et la barre d'outils principale" width="10720" height="4720">
+<img data-sv-source="assets/images/landing-wall-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/kmwsfggt9fm8g34trv5r180eze1l" alt="Interface claire de Stickyverse avec des notes de projet reliées, une section et la barre d'outils principale" width="10720" height="4720">
 
-<img data-sv-source="assets/images/landing-wall-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/cw4cfdonj0250um5gkhwngjoebhe" alt="Interface sombre de Stickyverse avec des notes de projet reliées, une section et la barre d'outils principale" width="10720" height="4720">
+<img data-sv-source="assets/images/landing-wall-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/9lw0qxgb9vjq24pv6ct32aigi119" alt="Interface sombre de Stickyverse avec des notes de projet reliées, une section et la barre d'outils principale" width="10720" height="4720">
 
 </div></figure>
 
@@ -273,9 +274,9 @@
       <figure>
 <div class="sv-media">
 
-<img data-sv-source="assets/images/landing-capture-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/vdy1z5xdqj4d0ihm4c7f0o41ua3z" alt="Note rapide Pro avancée en mode clair, avec texte, liste de contrôle et modèles prêts à l'emploi" width="7560" height="5168" loading="lazy">
+<img data-sv-source="assets/images/landing-capture-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/316lx448w1tiqgd57xdqtqsmdeu7" alt="Note rapide Pro avancée en mode clair, avec texte, liste de contrôle et modèles prêts à l'emploi" width="7560" height="5168" loading="lazy">
 
-<img data-sv-source="assets/images/landing-capture-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/x1fzgd7oco240lz4j2eetmcxtwfu" alt="Note rapide Pro avancée en mode sombre, avec texte, liste de contrôle et modèles prêts à l'emploi" width="7560" height="5168" loading="lazy">
+<img data-sv-source="assets/images/landing-capture-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/lqch086p486dcxypsse7c9rkw5lc" alt="Note rapide Pro avancée en mode sombre, avec texte, liste de contrôle et modèles prêts à l'emploi" width="7560" height="5168" loading="lazy">
 
 </div></figure>
 
@@ -326,9 +327,9 @@
       <figure>
 <div class="sv-media">
 
-<img data-sv-source="assets/images/landing-planning-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/45o7bcrip7dm832zy03cljo6hhs3" alt="Note Planning Pro en mode clair avec les dates du projet, l'avancement et cinq tâches" width="7424" height="6032" loading="lazy">
+<img data-sv-source="assets/images/landing-planning-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/wfc9duoul7pbpwlo9r6rbx6di80g" alt="Note Planning Pro en mode clair avec les dates du projet, l'avancement et cinq tâches" width="7008" height="6672" loading="lazy">
 
-<img data-sv-source="assets/images/landing-planning-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/c60yujmpqlomp787ktv3wg8m653m" alt="Note Planning Pro en mode sombre avec les dates du projet, l'avancement et cinq tâches" width="7424" height="6032" loading="lazy">
+<img data-sv-source="assets/images/landing-planning-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/hpeyqsir0e2rnv2pk3irrvsvq22g" alt="Note Planning Pro en mode sombre avec les dates du projet, l'avancement et cinq tâches" width="7008" height="6672" loading="lazy">
 
 </div></figure>
 
@@ -346,8 +347,8 @@
 </p>
 </div>
 <figure><div class="sv-media">
-<img data-sv-source="assets/images/landing-calendar-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/td0iup89r7bn1yxsm09yzh3jib2f" alt="Agenda Stickyverse Pro en mode clair avec les périodes de projet et les cartes de tâches" width="11328" height="7264" loading="lazy">
-<img data-sv-source="assets/images/landing-calendar-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/ua68fu1ptfzo4byyw0yjeczue7wv" alt="Agenda Stickyverse Pro en mode sombre avec les périodes de projet et les cartes de tâches" width="11328" height="7264" loading="lazy">
+<img data-sv-source="assets/images/landing-calendar-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/0l662nlw84cuo1szpkytc4n1dnh9" alt="Agenda Stickyverse Pro en mode clair avec les périodes de projet et les cartes de tâches" width="11144" height="5968" loading="lazy">
+<img data-sv-source="assets/images/landing-calendar-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/gpqlv54u7gqkeec968ak9f8vhicm" alt="Agenda Stickyverse Pro en mode sombre avec les périodes de projet et les cartes de tâches" width="11144" height="5968" loading="lazy">
 </div></figure>
 </section>
 
@@ -363,8 +364,8 @@
 </p>
 </div>
 <figure><div class="sv-media">
-<img data-sv-source="assets/images/landing-floating-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/flxa80lzwzsu9t4mxohamaznvjea" alt="Note flottante modifiable avec tâches à cocher, opacité et boutons séparés pour masquer et désépingler" width="3376" height="3856" loading="lazy">
-<img data-sv-source="assets/images/landing-floating-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/4q1fbwbga5stcsjbqwf0h4tz6row" alt="Note flottante ardoise avec texte enrichi, tâches enregistrées et réglage de l'opacité" width="3376" height="3856" loading="lazy">
+<img data-sv-source="assets/images/landing-floating-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/0uvtbuwm6quqbxve661wnibpvfgx" alt="Note flottante modifiable avec tâches à cocher, opacité et boutons séparés pour masquer et désépingler" width="3376" height="2136" loading="lazy">
+<img data-sv-source="assets/images/landing-floating-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/du3ccurfkoowe0ecrnrg5jg312t3" alt="Note flottante ardoise avec texte enrichi, tâches enregistrées et réglage de l'opacité" width="3376" height="2136" loading="lazy">
 </div></figure>
 </section>
 
@@ -381,9 +382,9 @@
       <figure>
 <div class="sv-media">
 
-<img data-sv-source="assets/images/landing-style-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/ppquunh41qbg75nw9st6rvl3pmex" alt="Panneau de personnalisation clair avec nuancier, papier classique, verre dépoli et aperçus Liquid Glass" width="11520" height="6400" loading="lazy">
+<img data-sv-source="assets/images/landing-style-light.webp" class="sv-shot sv-shot-light" src="https://public-files.gumroad.com/x9h3diq1zqkjn8l6hbv58j73240x" alt="Panneau de personnalisation clair avec nuancier, papier classique, verre dépoli et aperçus Liquid Glass" width="11520" height="9600" loading="lazy">
 
-<img data-sv-source="assets/images/landing-style-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/sv8xqklyfepcvq9y5666zhof0f0z" alt="Panneau de personnalisation sombre avec nuancier, papier classique, verre dépoli et aperçus Liquid Glass" width="11520" height="6400" loading="lazy">
+<img data-sv-source="assets/images/landing-style-dark.webp" class="sv-shot sv-shot-dark" src="https://public-files.gumroad.com/tcs40d8k78nst98c1lrx2gook6e3" alt="Panneau de personnalisation sombre avec nuancier, papier classique, verre dépoli et aperçus Liquid Glass" width="11520" height="9600" loading="lazy">
 
 </div><figcaption>Couleurs en Basic · Finitions premium en Pro</figcaption></figure>
 

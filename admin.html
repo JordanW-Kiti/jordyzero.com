@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-itXL46rPcyU3ATM6Nyx3UA5sBNHjHx8vx9yeznSB/HA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8VqZfMAGAbmhxMIeFzt6bZN0agn4FBMDxu6HpgTLQc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -168,6 +168,17 @@
     .chat-form textarea { width: 100%; min-height: 72px; max-height: 40vh; resize: none; overflow-y: auto; padding: 12px 14px 4px; border: 0; color: var(--ink); background: transparent; font: inherit; outline: none; }
     .chat-bar { display: flex; align-items: center; gap: 8px; padding: 6px 8px 8px; }
     .chat-flag { color: var(--muted); font-size: 12px; }
+    .chat-thumbs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 0; }
+    .chat-thumbs[hidden] { display: none; }
+    .chat-thumb { position: relative; width: 56px; height: 56px; border: 1px solid var(--line); }
+    .chat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .chat-thumb button { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--panel); cursor: pointer; }
+    .msg-images { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .msg-images img { width: 72px; height: 72px; object-fit: cover; border: 1px solid var(--line); }
+    .chat-pending { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--ink); background: var(--soft); font-size: 13px; }
+    .chat-pending[hidden] { display: none; }
+    .chat-pending ul { margin: 0; padding-left: 18px; }
+    .chat-pending-actions { display: flex; gap: 8px; justify-content: flex-end; }
     .chat-icon, .chat-send { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; color: var(--ink); background: transparent; cursor: pointer; }
     .chat-icon:hover, .chat-icon[aria-expanded="true"] { border-color: var(--line); background: var(--soft); }
     .chat-icon svg, .chat-send svg { width: 18px; height: 18px; }
@@ -801,10 +812,14 @@
       <div class="assist-head"><b>ZERO</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
       <div class="chat">
           <div class="chat-log" id="chat-log" aria-live="polite"></div>
+          <div class="chat-pending" id="chat-pending" role="status" hidden></div>
           <form class="chat-form" id="chat-form" autocomplete="off">
+            <div class="chat-thumbs" id="chat-thumbs" hidden></div>
             <textarea id="chat-input" rows="3" maxlength="12000" placeholder="Demande, corrige, traduis ou fais modifier…" aria-label="Ta question (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
             <div class="chat-bar">
               <button class="chat-icon" type="button" id="chat-more" aria-haspopup="menu" aria-expanded="false" aria-controls="chat-menu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button class="chat-icon" type="button" id="chat-attach" aria-label="Joindre une image (ou colle-la dans le champ)" title="Joindre une image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg></button>
+              <input type="file" id="chat-file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
               <span class="chat-flag" id="chat-flag" hidden></span>
               <button class="chat-send" type="submit" id="chat-send" aria-label="Envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
             </div>
@@ -3444,7 +3459,7 @@ var qrcode = function() {
       // language at a time. Blocks: image { slots: [slot] }, row { slots: up to 3 }, text { text }, keep { index } (a
       // built block left as it is). A slot is { url } once online, or { file, preview } until the save sends it.
       let draft = null;
-      const BLOCK_NAMES = { image: "Image", row: "Images côte à côte", text: "Texte" };
+      const BLOCK_NAMES = { image: "Image", row: "Images côte à côte", video: "Vidéo", text: "Texte" };
       const KEEP_NAMES = { image: "Image du site", gallery: "Galerie du site", "file-video": "Vidéo du site", video: "Vidéo Vimeo", marquee: "Bandeau défilant", text: "Texte du site", button: "Bouton du site", row: "Rangée du site" };
       const releasePreviews = () => { for (const block of draft?.blocks || []) for (const slot of block.slots || []) if (slot.preview) URL.revokeObjectURL(slot.preview); };
       function openDraft(key) {
@@ -3475,8 +3490,8 @@ var qrcode = function() {
           return node;
         };
         const mini = (label, title, action) => { const b = el("button", { className: "pf-mini", type: "button", textContent: label, title, ariaLabel: title }); b.addEventListener("click", action); return b; };
-        const picker = (label, className, multiple, onFiles) => {
-          const input = el("input", { type: "file", accept: "image/jpeg,image/png,image/webp", multiple });
+        const picker = (label, className, multiple, onFiles, accept = "image/jpeg,image/png,image/webp") => {
+          const input = el("input", { type: "file", accept, multiple });
           input.addEventListener("change", () => onFiles([...input.files]));
           return el("label", { className }, [input, el("span", { textContent: label })]);
         };
@@ -3501,6 +3516,12 @@ var qrcode = function() {
             else if (module.urls?.length) body = el("div", {}, [el("div", { className: "ed-row" }, module.urls.map(url => el("figure", { className: "ed-figure" }, [el("img", { src: url, alt: "", loading: "lazy" })]))),
               ...(module.text ? [el("p", { className: "hint", textContent: module.text })] : [])]);
             else body = el("div", { className: "ed-keep" }, [el("span", { textContent: module.text || KEEP_NAMES[module.type] || "Bloc du site" })]);
+          } else if (block.type === "video") {
+            // MP4 or MOV up to 25 MB (one value of the media store); sent as is, without watermark.
+            const pick = label => picker(label, block.slots.length ? "pf-mini ed-file" : "pf-pick", false, files => { if (files[0]) { block.slots = [fileSlot(files[0])]; rerender(); } }, "video/mp4,video/quicktime");
+            body = block.slots.length
+              ? el("figure", { className: "ed-figure" }, [el("video", { src: block.slots[0].preview || block.slots[0].url, controls: true, muted: true, playsInline: true, preload: "metadata", style: "width: 100%; max-height: 70vh; background: #000" }), el("div", { className: "ed-figure-tools" }, [pick("Remplacer la vidéo")])])
+              : pick("+ Choisir une vidéo (MP4, 25 Mo au plus)");
           } else {
             const max = block.type === "row" ? 3 : 1;
             const cells = block.slots.map((slot, slotIndex) => figure(slot.preview || slot.url, [
@@ -3515,7 +3536,7 @@ var qrcode = function() {
           }
           return el("section", { className: "ed-block" }, [tools, body]);
         });
-        const adds = el("div", { className: "pf-adds ed-adds" }, [["image", "+ Image"], ["row", "+ Images côte à côte"], ["text", "+ Texte"]].map(([type, label]) => {
+        const adds = el("div", { className: "pf-adds ed-adds" }, [["image", "+ Image"], ["row", "+ Images côte à côte"], ["video", "+ Vidéo"], ["text", "+ Texte"]].map(([type, label]) => {
           const b = el("button", { className: "button ghost", type: "button", textContent: label });
           b.addEventListener("click", () => { blocks.push(type === "text" ? { type, text: three() } : { type, slots: [] }); rerender(); });
           return b;
@@ -3553,15 +3574,18 @@ var qrcode = function() {
         const { item, project, blocks } = draft;
         const say = (text, kind = "") => { $("ed-status").textContent = text; $("ed-status").className = "status " + kind; };
         const texts = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, (draft.texts[field][lang] || "").trim()]))]));
-        if (!project && (!texts.title.fr || !blocks.some(block => block.slots?.length))) { say("Titre français et au moins une image requis.", "bad"); return; }
+        if (!project && (!texts.title.fr || !blocks.some(block => block.type !== "video" && block.slots?.length))) { say("Titre français et au moins une image requis.", "bad"); return; }
+        const tooBig = blocks.find(block => block.type === "video" && block.slots[0]?.file?.size > 25_000_000);
+        if (tooBig) { say("Vidéo trop lourde : 25 Mo au plus. Raccourcis-la ou exporte-la plus légère.", "bad"); return; }
         $("ed-save").disabled = true;
         const sent = new Map();
         try {
           const waiting = blocks.flatMap(block => block.slots || []).filter(slot => slot.file);
           for (const [index, slot] of waiting.entries()) {
-            say("Image " + (index + 1) + " / " + waiting.length + "…");
-            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": "image/webp" }, body: await prepareImage(slot.file, $("pf-watermark").checked) });
-            if (!response.ok) throw new Error(response.status === 413 ? "Image trop lourde après réduction." : "Envoi refusé (" + response.status + ").");
+            const isVideo = slot.file.type.startsWith("video/");
+            say("Fichier " + (index + 1) + " / " + waiting.length + "…");
+            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": isVideo ? slot.file.type : "image/webp" }, body: isVideo ? slot.file : await prepareImage(slot.file, $("pf-watermark").checked) });
+            if (!response.ok) throw new Error(response.status === 413 ? (isVideo ? "Vidéo trop lourde (25 Mo au plus)." : "Image trop lourde après réduction.") : response.status === 415 ? "Format refusé : MP4 ou MOV." : "Envoi refusé (" + response.status + ").");
             sent.set(slot, (await response.json()).url);
           }
           const urlOf = slot => sent.get(slot) || slot.url;
@@ -3569,7 +3593,7 @@ var qrcode = function() {
             if (block.type === "keep") return { type: "keep", index: block.index };
             if (block.type === "text") return LANGS.some(lang => block.text[lang].trim()) ? { type: "text", text: Object.fromEntries(LANGS.map(lang => [lang, block.text[lang].trim()])) } : null;
             if (!block.slots.length) return null;
-            return block.type === "image" ? { type: "image", url: urlOf(block.slots[0]) } : { type: "row", urls: block.slots.map(urlOf) };
+            return block.type === "image" || block.type === "video" ? { type: block.type, url: urlOf(block.slots[0]) } : { type: "row", urls: block.slots.map(urlOf) };
           }).filter(Boolean);
           const mediaOf = list => list.flatMap(block => block.urls || (block.url ? [block.url] : []));
           let next, before, key;
@@ -3584,7 +3608,7 @@ var qrcode = function() {
           } else {
             const slug = texts.title.fr.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
             key = item?.id || slug + "-" + Math.random().toString(36).slice(2, 7);
-            const entry = { id: key, hidden: item?.hidden || false, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images: [...new Set(mediaOf(content))], blocks: content };
+            const entry = { id: key, hidden: item?.hidden || false, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images: [...new Set(mediaOf([...content.filter(block => block.type !== "video"), ...content.filter(block => block.type === "video")]))], blocks: content };
             before = item ? item.images : [];
             next = { ...portfolio, added: item ? portfolio.added.map(old => (old.id === key ? entry : old)) : [...portfolio.added, entry] };
           }
@@ -4178,40 +4202,134 @@ var qrcode = function() {
           parts.push("Textes du site modifiables (clé [où] : français / anglais) :\n" + Object.entries(TEXT_LABELS).map(([key, label]) => key + " [" + label + "] : " + (config.texts?.[key]?.fr || TEXT_DEFAULTS[key]?.fr || "") + " / " + (config.texts?.[key]?.en || TEXT_DEFAULTS[key]?.en || "")).join("\n"));
         }
         if (canSeeSocial() && social) parts.push(socialContext());
-        if (projects.length) parts.push("Projets (identifiant : nom, pages) : " + projects.map(project => project.id + " : " + project.name + " (" + project.pages.map(page => page.title).join(", ") + ")").join(" ; "));
+        if (canEdit("settings") && config) parts.push("Réglages du site (JSON, changements en attente compris) :\n" + JSON.stringify(pending?.config || readSettings()));
+        if (canEdit("portfolio")) {
+          parts.push("Portfolio (JSON, changements en attente compris) :\n" + JSON.stringify(pending?.portfolio || portfolio));
+          parts.push("Créations du site portfolio (slug | titre | catégorie | couverture | blocs de la page, numérotés depuis 0) :\n" + PORTFOLIO_PROJECTS.map(project => [project.slug, french(project.title), french(project.category), project.cover,
+            project.modules.map((module, index) => index + ":" + module.type + (module.url ? " " + module.url : "") + (module.urls?.length ? " " + module.urls.join(" ") : "")).join(" ; ")].join(" | ")).join("\n"));
+        }
+        if (canEdit("social") && queue.length) parts.push("Médias des posts du calendrier (statut | légende | médias) :\n" + queue.slice(0, 40).map(post => [post.status, (post.caption || "").replace(/\s+/g, " ").slice(0, 60), (post.media || []).map(item => item.type + " " + item.url).join(" ")].join(" | ")).join("\n"));
+        if (pending?.labels.length) parts.push("Changements en attente (pas encore en ligne) : " + pending.labels.join(" ; "));
+        if (projects.length) parts.push("Projets (identifiant : nom, pages identifiant = titre) : " + (pending?.projects || projects).map(project => project.id + " : " + project.name + " (" + project.pages.map(page => page.id + " = " + page.title).join(", ") + ")").join(" ; "));
         if ($("chat-projects").checked) for (const project of projects) for (const page of project.pages) {
           const text = (new DOMParser().parseFromString(page.html, "text/html").body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 30000);
           parts.push("Page « " + page.title + " » du projet « " + project.name + " » :\n" + text);
         }
         return parts.join("\n\n");
       }
-      // Claude's changes, applied in one save; Undo puts the previous settings back (new notes stay, they can be deleted).
+      // ZERO's changes wait here as a draft (nothing changes online) until the person says "publie" or clicks Publier;
+      // then each part is saved through its usual route, which checks the rights again.
+      let pending = null;
+      // JSON merge patch (RFC 7396): null deletes a key, an array replaces the whole array.
+      const mergePatch = (target, patch) => {
+        if (!patch || typeof patch !== "object" || Array.isArray(patch)) return patch;
+        const out = target && typeof target === "object" && !Array.isArray(target) ? { ...target } : {};
+        for (const [key, value] of Object.entries(patch)) { if (value === null) delete out[key]; else out[key] = mergePatch(out[key], value); }
+        return out;
+      };
+      const SETTING_KINDS = ["banner", "banner_off", "maintenance", "maintenance_off", "text", "config"];
+      // Puts one action in the draft; returns what it changes, or "" when it cannot be used.
+      function stageAction(action) {
+        if (SETTING_KINDS.includes(action.kind)) {
+          if (!config) return "";
+          let next = pending.config || readSettings();
+          let label = "";
+          if (action.kind === "banner" && (action.fr || action.en)) { const item = pack(LIBS.banner, { text: { fr: action.fr.slice(0, 160), en: action.en.slice(0, 160) }, link: "" }); next.saved.banners.unshift(item); LIBS.banner.show(next, item); label = "Bandeau : " + (action.fr || action.en).slice(0, 60); }
+          else if (action.kind === "banner_off") { LIBS.banner.hide(next); label = "Bandeau caché"; }
+          else if (action.kind === "maintenance" && (action.fr || action.en)) { const item = pack(LIBS.maintenance, { text: { fr: action.fr.slice(0, 300), en: action.en.slice(0, 300) } }); next.saved.maintenance.unshift(item); LIBS.maintenance.show(next, item); label = "Maintenance activée"; }
+          else if (action.kind === "maintenance_off") { LIBS.maintenance.hide(next); label = "Maintenance désactivée"; }
+          else if (action.kind === "text" && TEXT_LABELS[action.key]) { next.texts[action.key] = { fr: action.fr.slice(0, 600), en: action.en.slice(0, 600) }; label = "Texte : " + TEXT_LABELS[action.key]; }
+          else if (action.kind === "config") { next = mergePatch(next, JSON.parse(action.patch)); label = "Réglages du site" + (action.key ? " : " + action.key : ""); }
+          if (label) pending.config = next;
+          return label;
+        }
+        if (action.kind === "portfolio") { pending.portfolio = mergePatch(pending.portfolio || structuredClone(portfolio), JSON.parse(action.patch)); return "Portfolio" + (action.key ? " : " + action.key : ""); }
+        if (action.kind === "note" || action.kind === "page") {
+          const list = pending.projects || structuredClone(projects);
+          const project = list.find(entry => entry.id === action.project);
+          if (!project || !action.key || !action.fr) return "";
+          const title = action.key.slice(0, 120), html = simplePage("note", title, action.fr);
+          if (action.kind === "page") {
+            if (!project.pages.some(page => page.id === action.id)) return "";
+            project.pages = project.pages.map(page => (page.id === action.id ? { ...page, title, html } : page));
+          } else {
+            let id = slugify(title, "page");
+            while (project.pages.some(page => page.id === id)) id = id.slice(0, 36) + "-" + Math.random().toString(36).slice(2, 4);
+            project.pages.push({ id, title, html });
+          }
+          pending.projects = list;
+          return (action.kind === "page" ? "Page modifiée : " : "Note ajoutée : ") + title.slice(0, 60);
+        }
+        if (action.kind === "post") {
+          const options = JSON.parse(action.patch || "{}");
+          const post = { caption: action.fr.slice(0, 2200), networks: Array.isArray(options.networks) ? options.networks : ["instagram"], media: Array.isArray(options.media) ? options.media : [], at: options.at || "", now: options.now === true };
+          if (!post.media.length) return "";
+          pending.posts.push(post);
+          return (post.now ? "Post à publier tout de suite : " : post.at ? "Post programmé : " : "Brouillon de post : ") + (post.caption.replace(/\s+/g, " ").slice(0, 50) || "sans légende");
+        }
+        return "";
+      }
+      async function publishPending() {
+        if (!pending) return { done: ["Rien en attente"] };
+        const done = [], failed = [], draft = pending;
+        if (draft.config) {
+          if (dirty) failed.push("site : enregistre ou annule d'abord tes réglages en cours");
+          else if (await saveLibrary(next => { for (const key of Object.keys(next)) delete next[key]; Object.assign(next, draft.config); }, "Publié par ZERO : en ligne d'ici 30 secondes.")) { done.push("Site publié"); draft.config = null; }
+          else failed.push("site");
+        }
+        if (draft.portfolio) { if (await savePortfolio(draft.portfolio, "Portfolio publié par ZERO.")) { done.push("Portfolio publié"); draft.portfolio = null; } else failed.push("portfolio"); }
+        if (draft.projects) { if (await saveProjects(draft.projects, "Projets enregistrés par ZERO.")) { done.push("Projets enregistrés"); draft.projects = null; } else failed.push("projets"); }
+        for (const post of [...draft.posts]) {
+          const response = await api("/v1/social/queue", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ caption: post.caption, media: post.media, networks: post.networks, at: post.at }) }).catch(() => null);
+          const saved = response?.ok ? (await response.json()).post : null;
+          if (!saved) { failed.push("post"); continue; }
+          draft.posts.splice(draft.posts.indexOf(post), 1);
+          if (!post.now) { done.push(saved.status === "scheduled" ? "Post programmé" : "Brouillon de post enregistré"); continue; }
+          const sent = await api("/v1/social/queue", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: saved.id }) }).catch(() => null);
+          const result = sent?.ok ? (await sent.json()).post : null;
+          done.push(result?.status === "published" ? "Post publié" : result?.status === "processing" ? "Vidéo en préparation, publiée dans quelques minutes" : "Post enregistré mais pas publié (voir le calendrier)");
+        }
+        if (canSeeSocial()) loadQueue();
+        pending = failed.length ? draft : null;
+        if (pending) pending.labels = ["À republier : " + failed.join(", ")];
+        renderPending();
+        return failed.length ? { done, error: "Pas publié : " + failed.join(", ") + "." } : { done };
+      }
       async function applyActions(actions) {
         if (!canEdit() || !actions?.length) return null;
-        if (dirty) return { done: [], error: "Rien changé : enregistre ou annule d'abord tes modifications en cours, puis redemande." };
-        const before = structuredClone(config), done = [];
-        const settings = actions.filter(action => action.kind !== "note");
-        if (settings.length) {
-          const ok = await saveLibrary(next => {
-            for (const action of settings) {
-              if (action.kind === "banner" && (action.fr || action.en)) { const item = pack(LIBS.banner, { text: { fr: action.fr.slice(0, 160), en: action.en.slice(0, 160) }, link: "" }); next.saved.banners.unshift(item); LIBS.banner.show(next, item); done.push("Bandeau mis en ligne"); }
-              else if (action.kind === "banner_off") { LIBS.banner.hide(next); done.push("Bandeau caché"); }
-              else if (action.kind === "maintenance" && (action.fr || action.en)) { const item = pack(LIBS.maintenance, { text: { fr: action.fr.slice(0, 300), en: action.en.slice(0, 300) } }); next.saved.maintenance.unshift(item); LIBS.maintenance.show(next, item); done.push("Maintenance activée"); }
-              else if (action.kind === "maintenance_off") { LIBS.maintenance.hide(next); done.push("Maintenance désactivée"); }
-              else if (action.kind === "text" && TEXT_LABELS[action.key]) { next.texts[action.key] = { fr: action.fr.slice(0, 600), en: action.en.slice(0, 600) }; done.push("Texte modifié : " + TEXT_LABELS[action.key]); }
-            }
-          }, "Modifié par l'assistant : en ligne d'ici 30 secondes.");
-          if (!ok) return { done: [], error: "La modification n'a pas pu être enregistrée." };
+        if (actions.some(action => action.kind === "publish")) return publishPending();
+        const done = [];
+        for (const action of actions) {
+          if (action.kind === "discard") { pending = null; done.push("Changements en attente jetés"); continue; }
+          pending = pending || { config: null, portfolio: null, projects: null, posts: [], labels: [] };
+          let label = "";
+          try { label = stageAction(action); } catch { label = ""; }
+          if (label) { pending.labels.push(label); done.push("En attente : " + label); }
         }
-        for (const action of actions.filter(action => action.kind === "note")) {
-          const project = projects.find(entry => entry.id === action.project);
-          if (project && action.key && action.fr) { await addPage(project, action.key.slice(0, 120), simplePage("note", action.key.slice(0, 120), action.fr)); done.push("Note ajoutée : " + action.key.slice(0, 60)); }
-        }
-        return { done, undo: settings.length ? () => saveLibrary(next => { Object.assign(next, structuredClone(before)); }, "Modification annulée.") : null };
+        if (pending && !pending.labels.length) pending = null;
+        renderPending();
+        return done.length ? { done } : null;
+      }
+      function renderPending() {
+        const box = $("chat-pending");
+        box.hidden = !pending;
+        if (!pending) return;
+        const publish = el("button", { className: "button", type: "button", textContent: "Publier" });
+        const drop = el("button", { className: "button ghost", type: "button", textContent: "Jeter" });
+        publish.addEventListener("click", async () => {
+          publish.disabled = true;
+          const result = await publishPending();
+          chat.push({ role: "assistant", content: result.error ? "Publication en partie." : "C'est publié.", result });
+          renderChat(); saveChat();
+        });
+        drop.addEventListener("click", () => { pending = null; renderPending(); status("Changements de ZERO jetés.", "ok"); });
+        box.replaceChildren(el("b", { textContent: "En attente, pas encore en ligne" }), el("ul", {}, pending.labels.map(label => el("li", { textContent: label }))),
+          el("p", { className: "hint", textContent: "Dis « publie » à ZERO, ou :" }), el("div", { className: "chat-pending-actions" }, [drop, publish]));
       }
       function renderChat() {
         $("chat-log").replaceChildren(...chat.map(entry => {
           const line = el("div", { className: "msg" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "ZERO" }), entry.content]);
+          if (entry.previews?.length) line.append(el("div", { className: "msg-images" }, entry.previews.map(src => el("img", { src, alt: "Image jointe" }))));
           if (entry.result?.error) line.append(el("div", { className: "msg-done", style: "color: var(--bad)", textContent: entry.result.error }));
           else if (entry.result?.done.length) {
             const done = el("div", { className: "msg-done" }, [icon("check"), " " + entry.result.done.join(" · ")]);
@@ -4225,7 +4343,7 @@ var qrcode = function() {
           return line;
         }));
         if (thinking) $("chat-log").append(el("div", { className: "msg thinking", textContent: "ZERO réfléchit" }));
-        if (!chat.length && !thinking) $("chat-log").append(el("p", { className: "empty", textContent: canEdit() ? "Pose une question sur tes chiffres, colle un texte à corriger ou à traduire, ou demande une modification (bandeau, textes du site, note de projet)." : "Pose une question, ou colle un texte à corriger ou à traduire." }));
+        if (!chat.length && !thinking) $("chat-log").append(el("p", { className: "empty", textContent: canEdit() ? "Pose une question, joins une image, ou demande une modification (site, portfolio, projets, posts). ZERO prépare, puis tu dis « publie »." : "Pose une question, ou colle un texte à corriger ou à traduire." }));
         $("chat-log").scrollTop = $("chat-log").scrollHeight;
       }
       const QUICK = [
@@ -4258,27 +4376,76 @@ var qrcode = function() {
       $("chat-input").addEventListener("input", fitChatInput);
       $("chat-form").addEventListener("submit", () => setTimeout(fitChatInput));
       $("chat-input").addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); $("chat-form").requestSubmit(); } });
+      let chatImages = [];
+      function renderChatThumbs() {
+        $("chat-thumbs").hidden = !chatImages.length;
+        $("chat-thumbs").replaceChildren(...chatImages.map((image, index) => {
+          const remove = el("button", { type: "button", textContent: "×", ariaLabel: "Retirer l'image" });
+          remove.addEventListener("click", () => { URL.revokeObjectURL(image.preview); chatImages.splice(index, 1); renderChatThumbs(); });
+          return el("span", { className: "chat-thumb" }, [el("img", { src: image.preview, alt: "" }), remove]);
+        }));
+      }
+      const addChatImages = files => { for (const file of files.filter(file => file.type.startsWith("image/")).slice(0, 4 - chatImages.length)) chatImages.push({ file, preview: URL.createObjectURL(file) }); renderChatThumbs(); };
+      $("chat-attach").addEventListener("click", () => $("chat-file").click());
+      $("chat-file").addEventListener("change", () => { addChatImages([...$("chat-file").files]); $("chat-file").value = ""; });
+      $("chat-input").addEventListener("paste", event => { const files = [...(event.clipboardData?.files || [])]; if (files.length) { event.preventDefault(); addChatImages(files); } });
+      // JPEG on white, 1568 px at most (the size Claude looks at), without EXIF data.
+      async function chatJpeg(file) {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, 1568 / Math.max(bitmap.width, bitmap.height));
+        const canvas = Object.assign(document.createElement("canvas"), { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#fff"; context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("encode"))), "image/jpeg", 0.86));
+      }
+      const base64 = blob => new Promise(resolve => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]); reader.readAsDataURL(blob); });
+      // An account that may change the portfolio or the posts sends the image to the media store: ZERO gets its address
+      // and can use it there. shortcut: an image never used stays in the store, clean MEDIA by hand if it ever fills up.
+      async function chatImageParts(images) {
+        const parts = [], urls = [];
+        for (const image of images) {
+          const blob = await chatJpeg(image.file);
+          const response = canEdit("portfolio") || canEdit("social") ? await api("/v1/media", { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob }).catch(() => null) : null;
+          const url = response?.ok ? (await response.json()).url : "";
+          if (url) urls.push(url);
+          parts.push(url ? { type: "image", source: { type: "url", url } } : { type: "image", source: { type: "base64", media_type: "image/jpeg", data: await base64(blob) } });
+        }
+        return { parts, urls };
+      }
       const CHAT_ERRORS = { 403: "Tu n'as pas accès à l'assistant.", 413: "Trop de texte d'un coup.", 429: "Trop de questions d'affilée : attends une minute.", 503: "L'assistant n'est pas encore relié (clé ANTHROPIC_API_KEY du serveur)." };
       $("chat-form").addEventListener("submit", async event => {
         event.preventDefault();
         const question = $("chat-input").value.trim();
-        if (!question || thinking) return;
-        chat.push({ role: "user", content: question });
+        if ((!question && !chatImages.length) || thinking) return;
+        const images = chatImages.splice(0);
+        renderChatThumbs();
+        const entry = { role: "user", content: question || "(image)", previews: images.map(image => image.preview) };
+        chat.push(entry);
         $("chat-input").value = "";
         thinking = true;
         $("chat-send").disabled = true;
         renderChat();
         try {
-          const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chat.map(({ role, content }) => ({ role, content })), context: chatContext(), web: me.owner && $("chat-web").checked }) });
+          if (images.length) {
+            const { parts, urls } = await chatImageParts(images);
+            entry.parts = parts;
+            if (urls.length) entry.content += urls.map(url => "\nImage jointe : " + url).join("");
+          }
+          // Only the latest question carries its images; earlier ones keep their text (and image addresses).
+          const messages = chat.map(({ role, content, parts }, index) => ({ role, content: index === chat.length - 1 && parts?.length ? [...parts, { type: "text", text: content }] : content }));
+          const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages, context: chatContext(), web: me.owner && $("chat-web").checked }) });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(CHAT_ERRORS[response.status] || (response.status === 401 ? "Code expiré : reconnecte-toi." : "L'assistant ne répond pas pour le moment."));
-          const entry = { role: "assistant", content: data.reply || "(pas de réponse)" };
-          chat.push(entry);
-          entry.result = await applyActions(data.actions);
+          const answer = { role: "assistant", content: data.reply || "(pas de réponse)" };
+          chat.push(answer);
+          answer.result = await applyActions(data.actions);
           saveChat();
         } catch (error) {
           chat.pop();
           $("chat-input").value = question;
+          chatImages = images;
+          renderChatThumbs();
           status(error.message, "bad");
         } finally {
           thinking = false;
