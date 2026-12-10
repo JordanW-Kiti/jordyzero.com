@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mchov1VHA8wHfy6eHtMM2YApq+UIfkv32AmgtOs3Gfw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IG9nowmMghnnHYomcoOd/tE+ICsVpUjPaBkhv6koZMY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -3468,7 +3468,7 @@ var qrcode = function() {
       // language at a time. Blocks: image { slots: [slot] }, row { slots: up to 3 }, text { text }, keep { index } (a
       // built block left as it is). A slot is { url } once online, or { file, preview } until the save sends it.
       let draft = null;
-      const BLOCK_NAMES = { image: "Image", row: "Images côte à côte", video: "Vidéo", text: "Texte" };
+      const BLOCK_NAMES = { image: "Image", row: "Images côte à côte", video: "Vidéo", text: "Texte", button: "Bouton" };
       const KEEP_NAMES = { image: "Image du site", gallery: "Galerie du site", "file-video": "Vidéo du site", video: "Vidéo Vimeo", marquee: "Bandeau défilant", text: "Texte du site", button: "Bouton du site", row: "Rangée du site" };
       const releasePreviews = () => { for (const block of draft?.blocks || []) for (const slot of block.slots || []) if (slot.preview) URL.revokeObjectURL(slot.preview); };
       function openDraft(key) {
@@ -3478,6 +3478,7 @@ var qrcode = function() {
         const edit = project ? portfolio.edits?.[project.slug] || {} : {};
         const texts = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, project ? (edit[field]?.[lang] || project[field][lang]) : (item?.[field]?.[lang] || "")]))]));
         const fromSaved = list => list.map(block => (block.type === "text" ? { type: "text", text: three(block.text) }
+          : block.type === "button" ? { type: "button", label: three(block.label), url: block.url || "" }
           : block.type === "keep" ? { type: "keep", index: block.index } : { type: block.type, slots: (block.urls || [block.url]).map(url => ({ url })) }));
         const blocks = item ? fromSaved(item.blocks?.length ? item.blocks : item.images.map(url => ({ type: "image", url })))
           : project ? (edit.blocks?.length ? fromSaved(edit.blocks) : project.modules.map((_, index) => ({ type: "keep", index })))
@@ -3518,6 +3519,12 @@ var qrcode = function() {
             mini("↑", "Monter le bloc", move(-1)), mini("↓", "Descendre le bloc", move(1)), mini("Retirer", "Retirer le bloc", () => { blocks.splice(index, 1); rerender(); })]);
           let body;
           if (block.type === "text") body = write("div", "pf-text", block.text, "Écris le texte ici…", true);
+          else if (block.type === "button") {
+            // Label per language (the language switch above), one address for all: https://… or mailto:…
+            const url = el("input", { className: "field", type: "url", value: block.url, placeholder: "https://… ou mailto:…", ariaLabel: "Adresse du bouton" });
+            url.addEventListener("input", () => { block.url = url.value.trim(); changed(); });
+            body = el("div", { className: "actions" }, [el("span", { className: "button" }, [write("span", "", block.label, "Texte du bouton")]), url]);
+          }
           else if (module) {
             if (module.type === "image") body = figure(module.url, [picker("Remplacer l'image", "pf-mini ed-file", false, files => { if (files[0]) { blocks[index] = { type: "image", slots: [fileSlot(files[0])] }; rerender(); } })]);
             else if (module.type === "file-video") body = el("figure", { className: "ed-figure" }, [el("img", { src: module.url, alt: "" }), el("span", { className: "pill", textContent: "Vidéo" })]);
@@ -3545,9 +3552,9 @@ var qrcode = function() {
           }
           return el("section", { className: "ed-block" }, [tools, body]);
         });
-        const adds = el("div", { className: "pf-adds ed-adds" }, [["image", "+ Image"], ["row", "+ Images côte à côte"], ["video", "+ Vidéo"], ["text", "+ Texte"]].map(([type, label]) => {
+        const adds = el("div", { className: "pf-adds ed-adds" }, [["image", "+ Image"], ["row", "+ Images côte à côte"], ["video", "+ Vidéo"], ["text", "+ Texte"], ["button", "+ Bouton"]].map(([type, label]) => {
           const b = el("button", { className: "button ghost", type: "button", textContent: label });
-          b.addEventListener("click", () => { blocks.push(type === "text" ? { type, text: three() } : { type, slots: [] }); rerender(); });
+          b.addEventListener("click", () => { blocks.push(type === "text" ? { type, text: three() } : type === "button" ? { type, label: three(), url: "" } : { type, slots: [] }); rerender(); });
           return b;
         }));
         $("ed-page").replaceChildren(
@@ -3607,6 +3614,12 @@ var qrcode = function() {
           const content = blocks.map(block => {
             if (block.type === "keep") return { type: "keep", index: block.index };
             if (block.type === "text") return LANGS.some(lang => block.text[lang].trim()) ? { type: "text", text: Object.fromEntries(LANGS.map(lang => [lang, block.text[lang].trim()])) } : null;
+            if (block.type === "button") {
+              if (!LANGS.some(lang => block.label[lang].trim()) && !block.url) return null;
+              if (!LANGS.some(lang => block.label[lang].trim())) throw new Error("Un bouton n'a pas de texte.");
+              if (!/^(https:\/\/|mailto:)\S+$/.test(block.url)) throw new Error("Adresse de bouton invalide : elle doit commencer par https:// ou mailto:");
+              return { type: "button", label: Object.fromEntries(LANGS.map(lang => [lang, block.label[lang].trim()])), url: block.url };
+            }
             if (!block.slots.length) return null;
             return block.type === "image" || block.type === "video" ? { type: block.type, url: urlOf(block.slots[0]) } : { type: "row", urls: block.slots.map(urlOf) };
           }).filter(Boolean);
