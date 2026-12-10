@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Kb9/lyUNr8OFl+g9j2/2umrXvRJrZ2C06gL0QMggI4k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mchov1VHA8wHfy6eHtMM2YApq+UIfkv32AmgtOs3Gfw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -174,6 +174,9 @@
     .chat-thumb { position: relative; width: 56px; height: 56px; border: 1px solid var(--line); }
     .chat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .chat-thumb button { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--panel); cursor: pointer; }
+    .msg-choices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .msg-choices button { min-height: 32px; padding: 6px 12px; border: 1px solid var(--line); color: var(--ink); background: var(--panel); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+    .msg-choices button:hover, .msg-choices button:focus-visible { border-color: var(--ink); outline: none; }
     .msg-images { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .msg-images img { width: 72px; height: 72px; object-fit: cover; border: 1px solid var(--line); }
     .chat-pending { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--ink); background: var(--soft); font-size: 13px; }
@@ -4349,8 +4352,14 @@ var qrcode = function() {
           el("p", { className: "hint", textContent: "Dis « publie » à ZERO, ou :" }), el("div", { className: "chat-pending-actions" }, [drop, publish]));
       }
       function renderChat() {
-        $("chat-log").replaceChildren(...chat.map(entry => {
+        $("chat-log").replaceChildren(...chat.map((entry, index) => {
           const line = el("div", { className: "msg" + (entry.role === "user" ? " me" : "") }, [el("span", { className: "who", textContent: entry.role === "user" ? (me.owner ? "Toi" : me.name) : "ZERO" }), entry.content]);
+          // ZERO's suggested answers, on its latest message only: one touch sends it.
+          if (entry.choices?.length && index === chat.length - 1 && !thinking) line.append(el("div", { className: "msg-choices" }, entry.choices.map(choice => {
+            const button = el("button", { type: "button", textContent: choice });
+            button.addEventListener("click", () => { $("chat-input").value = choice; $("chat-form").requestSubmit(); });
+            return button;
+          })));
           if (entry.previews?.length) line.append(el("div", { className: "msg-images" }, entry.previews.map(src => el("img", { src, alt: "Image jointe" }))));
           if (entry.result?.error) line.append(el("div", { className: "msg-done", style: "color: var(--bad)", textContent: entry.result.error }));
           else if (entry.result?.done.length) {
@@ -4463,7 +4472,7 @@ var qrcode = function() {
           const response = await api("/v1/assistant", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages, context: chatContext(), web: me.owner && $("chat-web").checked }) });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(CHAT_ERRORS[response.status] || (response.status === 401 ? "Code expiré : reconnecte-toi." : "L'assistant ne répond pas pour le moment."));
-          const answer = { role: "assistant", content: data.reply || "(pas de réponse)" };
+          const answer = { role: "assistant", content: data.reply || "(pas de réponse)", choices: Array.isArray(data.choices) ? data.choices : [] };
           chat.push(answer);
           answer.result = await applyActions(data.actions);
           saveChat();
