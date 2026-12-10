@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8f2q3CulVvKMN5gGrc5gTa1d6qikjOwkZ1y+oF9VX7k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vsVpFAABRfUWoc+/lTKM1nE5ksvYc0LjKxOJOjb3log='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -184,7 +184,7 @@
     .chat-icon svg, .chat-send svg { width: 18px; height: 18px; }
     .chat-send { margin-left: auto; color: var(--bg); background: var(--ink); }
     .chat-send:disabled { opacity: .35; cursor: default; }
-    .chat-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; max-height: 60vh; overflow-y: auto; padding: 6px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
+    .chat-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; max-height: min(60vh, calc(100dvh - 220px)); overflow-y: auto; padding: 6px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
     .chat-menu[hidden] { display: none; }
     .chat-menu button { padding: 9px 10px; border: 0; color: var(--ink); background: transparent; text-align: left; cursor: pointer; font: inherit; }
     .chat-menu button:hover, .chat-menu button:focus-visible { background: var(--soft); outline: none; }
@@ -817,7 +817,7 @@
           <div class="chat-pending" id="chat-pending" role="status" hidden></div>
           <form class="chat-form" id="chat-form" autocomplete="off">
             <div class="chat-thumbs" id="chat-thumbs" hidden></div>
-            <textarea id="chat-input" rows="3" maxlength="12000" placeholder="Demande, corrige, traduis ou fais modifier…" aria-label="Ta question (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
+            <textarea id="chat-input" rows="3" maxlength="40000" placeholder="Demande, corrige, traduis ou fais modifier…" aria-label="Ta question (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
             <div class="chat-bar">
               <button class="chat-icon" type="button" id="chat-more" aria-haspopup="menu" aria-expanded="false" aria-controls="chat-menu" aria-label="Plus d'options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               <button class="chat-icon" type="button" id="chat-attach" aria-label="Joindre une image (ou colle-la dans le champ)" title="Joindre une image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg></button>
@@ -3572,7 +3572,11 @@ var qrcode = function() {
           await logo.decode();
           context.drawImage(logo, left, top, size, size);
         }
-        return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("encode"))), "image/webp", 0.82));
+        const encode = type => new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("Image illisible : essaie en JPEG ou PNG."))), type, 0.82));
+        // A browser that cannot write WebP (Safari) gives a PNG instead, which the server refuses: JPEG then.
+        const webp = await encode("image/webp");
+        const head = new Uint8Array(await webp.slice(0, 12).arrayBuffer());
+        return String.fromCharCode(...head.subarray(0, 4)) === "RIFF" && String.fromCharCode(...head.subarray(8, 12)) === "WEBP" ? webp : encode("image/jpeg");
       }
       // Brouillon: saved but not shown on the portfolio (a built creation keeps its online version). Publier: shown.
       async function saveCreation(asDraft) {
@@ -3589,8 +3593,9 @@ var qrcode = function() {
           for (const [index, slot] of waiting.entries()) {
             const isVideo = slot.file.type.startsWith("video/");
             say("Fichier " + (index + 1) + " / " + waiting.length + "…");
-            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": isVideo ? slot.file.type : "image/webp" }, body: isVideo ? slot.file : await prepareImage(slot.file, $("pf-watermark").checked) });
-            if (!response.ok) throw new Error(response.status === 413 ? (isVideo ? "Vidéo trop lourde (25 Mo au plus)." : "Image trop lourde après réduction.") : response.status === 415 ? "Format refusé : MP4 ou MOV." : "Envoi refusé (" + response.status + ").");
+            const body = isVideo ? slot.file : await prepareImage(slot.file, $("pf-watermark").checked);
+            const response = await api("/v1/media", { method: "POST", headers: { "Content-Type": body.type || "application/octet-stream" }, body });
+            if (!response.ok) throw new Error(response.status === 413 ? (isVideo ? "Vidéo trop lourde (25 Mo au plus)." : "Image trop lourde après réduction.") : response.status === 415 ? (isVideo ? "Vidéo refusée : MP4 ou MOV seulement." : "Image refusée par le serveur (" + (body.type || "format inconnu") + ") : essaie en JPEG ou PNG.") : response.status === 401 ? "Code expiré : reconnecte-toi." : "Envoi refusé (" + response.status + ").");
             sent.set(slot, (await response.json()).url);
           }
           const urlOf = slot => sent.get(slot) || slot.url;
