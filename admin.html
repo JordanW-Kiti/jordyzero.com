@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vsVpFAABRfUWoc+/lTKM1nE5ksvYc0LjKxOJOjb3log='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Kb9/lyUNr8OFl+g9j2/2umrXvRJrZ2C06gL0QMggI4k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -154,6 +154,7 @@
     @media (max-width: 900px) { .assist-fab { right: 20px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; } }
     @media (prefers-reduced-motion: reduce) { .assist:not([hidden]), .assist-fab, .assist-fab svg { animation: none; transition: none; } }
     .assist-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .assist-new { margin-left: auto; margin-right: 8px; min-height: 32px; padding: 4px 10px; font-size: 12px; }
     .assist-close { width: 36px; height: 36px; border: 0; background: transparent; font-size: 24px; line-height: 1; cursor: pointer; }
     .assist-close:hover { color: var(--bg); background: var(--ink); }
     .assist-hint { padding: 10px 16px 0; }
@@ -184,7 +185,7 @@
     .chat-icon svg, .chat-send svg { width: 18px; height: 18px; }
     .chat-send { margin-left: auto; color: var(--bg); background: var(--ink); }
     .chat-send:disabled { opacity: .35; cursor: default; }
-    .chat-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; max-height: min(60vh, calc(100dvh - 220px)); overflow-y: auto; padding: 6px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
+    .chat-menu { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); display: grid; grid-template-columns: minmax(0, 1fr); max-height: min(60vh, calc(100dvh - 220px)); overflow-x: hidden; overflow-y: auto; padding: 6px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 12px 30px rgb(0 0 0 / .3); }
     .chat-menu[hidden] { display: none; }
     .chat-menu button { padding: 9px 10px; border: 0; color: var(--ink); background: transparent; text-align: left; cursor: pointer; font: inherit; }
     .chat-menu button:hover, .chat-menu button:focus-visible { background: var(--soft); outline: none; }
@@ -193,7 +194,8 @@
     .chat-menu-check small { display: block; color: var(--muted); font-size: 12px; }
     .chat-menu-title { padding: 10px 10px 4px; border-top: 1px solid var(--line); margin-top: 4px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     #chat-quick, #chat-history { display: grid; }
-    .chat-history-row { display: flex; align-items: center; }
+    #chat-history, #chat-quick { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+    .chat-history-row { display: flex; align-items: center; min-width: 0; }
     .chat-history-row > button:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .chat-history-row small { margin-left: 6px; color: var(--muted); font-size: 11px; }
     .chat-history-row > button:last-child { color: var(--muted); }
@@ -811,7 +813,7 @@
     <button class="side-open" type="button" id="side-open" aria-label="Ouvrir le menu" title="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 17 5-5-5-5M13 17l5-5-5-5"/></svg></button>
     <aside class="assist" id="assist" aria-label="Assistant ZERO" hidden>
       <div class="assist-grip" id="assist-grip" role="separator" aria-orientation="vertical" aria-label="Largeur de l'assistant (flèches gauche et droite)" tabindex="0"></div>
-      <div class="assist-head"><b>ZERO</b><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
+      <div class="assist-head"><b>ZERO</b><button class="button ghost assist-new" type="button" id="chat-new-top">Nouvelle conversation</button><button class="assist-close" type="button" id="assist-close" aria-label="Fermer l'assistant">×</button></div>
       <div class="chat">
           <div class="chat-log" id="chat-log" aria-live="polite"></div>
           <div class="chat-pending" id="chat-pending" role="status" hidden></div>
@@ -4373,7 +4375,7 @@ var qrcode = function() {
         ["Traduire en français", "Traduis ce texte en français naturel (vouvoiement pour les visiteurs) :\n\n"],
         ["Idée de bandeau", "Propose un bandeau d'annonce pour le site, en français et en anglais, et mets-le en ligne, à propos de : "],
       ];
-      const setChatMenu = open => { $("chat-menu").hidden = !open; $("chat-more").setAttribute("aria-expanded", String(open)); };
+      const setChatMenu = open => { $("chat-menu").hidden = !open; if (open) $("chat-menu").scrollTop = 0; $("chat-more").setAttribute("aria-expanded", String(open)); };
       $("chat-more").addEventListener("click", () => setChatMenu($("chat-menu").hidden));
       document.addEventListener("click", event => { if (!$("chat-menu").hidden && !event.target.closest("#chat-menu, #chat-more")) setChatMenu(false); });
       $("chat-menu").addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); setChatMenu(false); $("chat-more").focus(); } });
@@ -4390,6 +4392,7 @@ var qrcode = function() {
       };
       $("chat-projects").addEventListener("change", showChatFlags);
       $("chat-web").addEventListener("change", showChatFlags);
+      $("chat-new-top").addEventListener("click", () => $("chat-new").click());
       $("chat-new").addEventListener("click", () => { chat = []; chatId = null; setChatMenu(false); renderChat(); renderHistory(); $("chat-input").focus(); });
       // The field grows with the text (up to 40% of the screen) instead of a resize handle.
       const fitChatInput = () => { $("chat-input").style.height = "auto"; $("chat-input").style.height = $("chat-input").scrollHeight + "px"; };
