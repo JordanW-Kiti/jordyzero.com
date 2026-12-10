@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8VqZfMAGAbmhxMIeFzt6bZN0agn4FBMDxu6HpgTLQc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8f2q3CulVvKMN5gGrc5gTa1d6qikjOwkZ1y+oF9VX7k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -444,7 +444,7 @@
     .lib-form > h3, .lib-form > .lib-actions, .lib-form > label:has(select), .lib-form > label:has(textarea) { grid-column: 1 / -1; }
     .ed-bar { position: sticky; top: 74px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding: 10px 0; background: var(--bg); }
     .ed-bar .switch { gap: 8px; font-size: 12px; color: var(--muted); }
-    .ed-bar #ed-save { margin-left: auto; }
+    .ed-bar #ed-draft { margin-left: auto; }
     .pv { margin-top: 10px; padding: 48px clamp(16px, 5vw, 64px) 64px; border: 1px solid var(--line); color: #f2f0ea; background: #0b0b0b; }
     .ed-head { display: grid; gap: 14px; max-width: 900px; margin-bottom: 40px; }
     .ed-head .mono { color: #9d9a91; font-size: 12px; }
@@ -574,7 +574,8 @@
         <div class="save-zone">
           <span class="status" id="status" role="status"></span>
           <button class="button ghost" id="refresh" type="button">Actualiser</button>
-          <button class="button" id="save" type="button" disabled data-edit="save">Enregistrer</button>
+          <button class="button ghost" id="save-draft" type="button" disabled data-edit="save">Enregistrer en brouillon</button>
+          <button class="button" id="save" type="button" disabled data-edit="save">Publier</button>
         </div>
       </div>
 
@@ -688,7 +689,8 @@
           <div class="choice"><label><input type="radio" name="ed-lang" value="fr" checked>Français</label><label><input type="radio" name="ed-lang" value="en">Anglais</label><label><input type="radio" name="ed-lang" value="nl">Néerlandais</label></div>
           <label class="switch"><span>Logo sur les nouvelles images</span><input type="checkbox" id="pf-watermark" checked></label>
           <span class="status" id="ed-status" role="status"></span>
-          <button class="button" type="button" id="ed-save">Enregistrer</button>
+          <button class="button ghost" type="button" id="ed-draft">Enregistrer en brouillon</button>
+          <button class="button" type="button" id="ed-save">Publier</button>
         </div>
         <p class="hint">La page comme sur le portfolio. Clique sur un texte pour l'écrire ; survole un bloc ou une image pour la déplacer, la remplacer ou la retirer.</p>
         <article class="pv" id="ed-page"></article>
@@ -867,7 +869,7 @@
           <span class="spacer"></span>
           <button class="button ghost" value="cancel">Fermer</button>
           <button class="button ghost" type="button" id="post-now">Publier maintenant</button>
-          <button class="button" type="button" id="post-save">Enregistrer</button>
+          <button class="button" type="button" id="post-save">Enregistrer en brouillon</button>
         </div>
       </form>
     </dialog>
@@ -3303,6 +3305,7 @@ var qrcode = function() {
         $("view-title").textContent = SUBS[name]?.[sub] || VIEWS[name];
         applySub();
         $("save").hidden = ["creation", "home", "project", "access", "history", "instagram", "tiktok", "calendar"].includes(name);
+        $("save-draft").hidden = $("save").hidden;
         if (name !== "access") $("access-code").hidden = true;
         if (name === "access") renderAccess();
         $("refresh").hidden = name === "creation";
@@ -3372,6 +3375,7 @@ var qrcode = function() {
           rememberVisit();
         } else if (canEdit("settings") || canEdit("texts")) await loadConfig();
         await Promise.all([loadPortfolio(), loadProjects()]);
+        await loadSiteDraft();
         showView(location.hash.slice(1));
         if (canSeeSocial()) loadFollowers();
         try { if (localStorage.getItem("jz-admin-assist") === "1") setAssist(true); } catch { /* storage blocked */ }
@@ -3379,7 +3383,7 @@ var qrcode = function() {
 
       // Portfolio: hide / show / delete the built creations, and creations added here (images in the MEDIA store).
       async function loadPortfolio() {
-        const response = await fetch(API + "/v1/portfolio", { cache: "no-store" });
+        const response = canEdit("portfolio") ? await api("/v1/portfolio?all=1") : await fetch(API + "/v1/portfolio", { cache: "no-store" });
         if (response.ok) portfolio = await response.json();
         renderPortfolio();
         renderPfTexts();
@@ -3428,7 +3432,7 @@ var qrcode = function() {
           ...(description ? [el("p", { textContent: description })] : []),
         ]);
         const added = portfolio.added.slice().reverse().map(item => tile({
-          cover: item.images[0], title: french(item.title), category: french(item.category), description: french(item.description), state: item.hidden ? "Masquée" : "", actions: [
+          cover: item.images[0], title: french(item.title), category: french(item.category), description: french(item.description), state: item.draft ? "Brouillon" : item.hidden ? "Masquée" : "", actions: [
             button("Modifier", () => { location.hash = "#creation/" + item.id; }),
             button(item.hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, added: portfolio.added.map(entry => (entry.id === item.id ? { ...entry, hidden: !entry.hidden } : entry)) }, "Portfolio mis à jour."), true),
             button("Supprimer", async () => {
@@ -3439,7 +3443,7 @@ var qrcode = function() {
         const built = PORTFOLIO_PROJECTS.map(project => {
           const deleted = portfolio.deleted.includes(project.slug), hidden = portfolio.hidden.includes(project.slug);
           const title = builtText(project, "title");
-          return tile({ cover: project.cover, title, category: builtText(project, "category"), description: builtText(project, "description"), state: deleted ? "Supprimée" : hidden ? "Masquée" : "", actions: deleted
+          return tile({ cover: project.cover, title, category: builtText(project, "category"), description: builtText(project, "description"), state: deleted ? "Supprimée" : hidden ? "Masquée" : portfolio.edits?.[project.slug]?.draft ? "Brouillon" : "", actions: deleted
             ? [button("Restaurer", () => savePortfolio({ ...portfolio, deleted: toggle(portfolio.deleted, project.slug, false) }, "Création restaurée."))]
             : [button("Modifier", () => { location.hash = "#creation/" + project.slug; }),
                button(hidden ? "Réafficher" : "Masquer", () => savePortfolio({ ...portfolio, hidden: toggle(portfolio.hidden, project.slug, !hidden) }, "Portfolio mis à jour."), true),
@@ -3570,14 +3574,15 @@ var qrcode = function() {
         }
         return new Promise((resolve, reject) => canvas.toBlob(blob => (blob ? resolve(blob) : reject(new Error("encode"))), "image/webp", 0.82));
       }
-      $("ed-save").addEventListener("click", async () => {
+      // Brouillon: saved but not shown on the portfolio (a built creation keeps its online version). Publier: shown.
+      async function saveCreation(asDraft) {
         const { item, project, blocks } = draft;
         const say = (text, kind = "") => { $("ed-status").textContent = text; $("ed-status").className = "status " + kind; };
         const texts = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, (draft.texts[field][lang] || "").trim()]))]));
         if (!project && (!texts.title.fr || !blocks.some(block => block.type !== "video" && block.slots?.length))) { say("Titre français et au moins une image requis.", "bad"); return; }
         const tooBig = blocks.find(block => block.type === "video" && block.slots[0]?.file?.size > 25_000_000);
         if (tooBig) { say("Vidéo trop lourde : 25 Mo au plus. Raccourcis-la ou exporte-la plus légère.", "bad"); return; }
-        $("ed-save").disabled = true;
+        $("ed-save").disabled = true; $("ed-draft").disabled = true;
         const sent = new Map();
         try {
           const waiting = blocks.flatMap(block => block.slots || []).filter(slot => slot.file);
@@ -3602,29 +3607,32 @@ var qrcode = function() {
             const untouched = content.length === project.modules.length && content.every((block, index) => block.type === "keep" && block.index === index);
             const edit = Object.fromEntries(FIELDS.map(field => [field, Object.fromEntries(LANGS.map(lang => [lang, texts[field][lang] === project[field][lang] ? "" : texts[field][lang]]))]));
             edit.blocks = untouched ? [] : content;
+            edit.draft = asDraft;
             before = mediaOf(portfolio.edits?.[project.slug]?.blocks || []);
             key = project.slug;
             next = { ...portfolio, edits: { ...(portfolio.edits || {}), [key]: edit } };
           } else {
             const slug = texts.title.fr.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "creation";
             key = item?.id || slug + "-" + Math.random().toString(36).slice(2, 7);
-            const entry = { id: key, hidden: item?.hidden || false, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images: [...new Set(mediaOf([...content.filter(block => block.type !== "video"), ...content.filter(block => block.type === "video")]))], blocks: content };
+            const entry = { id: key, hidden: item?.hidden || false, draft: asDraft, date: item?.date || new Date().toISOString().slice(0, 10), ...texts, images: [...new Set(mediaOf([...content.filter(block => block.type !== "video"), ...content.filter(block => block.type === "video")]))], blocks: content };
             before = item ? item.images : [];
             next = { ...portfolio, added: item ? portfolio.added.map(old => (old.id === key ? entry : old)) : [...portfolio.added, entry] };
           }
-          if (!(await savePortfolio(next, "Création enregistrée."))) throw new Error("Échec de l'enregistrement.");
+          if (!(await savePortfolio(next, asDraft ? "Brouillon enregistré." : "Création publiée."))) throw new Error("Échec de l'enregistrement.");
           const kept = new Set(mediaOf(content));
           await dropMedia(before.filter(url => !kept.has(url)));
           draft.changed = false;
           history.replaceState(null, "", "#creation/" + key);
           openDraft(key);
-          say("Enregistré. En ligne d'ici 30 secondes.", "ok");
+          say(asDraft ? "Brouillon enregistré : pas visible sur le portfolio." : "Publié. En ligne d'ici 30 secondes.", "ok");
         } catch (error) {
           say(error.message || "Échec de l'envoi.", "bad");
           await dropMedia([...sent.values()]);
         }
-        $("ed-save").disabled = false;
-      });
+        $("ed-save").disabled = false; $("ed-draft").disabled = false;
+      }
+      $("ed-save").addEventListener("click", () => saveCreation(false));
+      $("ed-draft").addEventListener("click", () => saveCreation(true));
 
       // Pins: every card of Sources and Sales gets a pin button; pinned cards are copied into the overview (a snapshot,
       // refreshed after each load). The choice is kept in this browser only.
@@ -4209,6 +4217,13 @@ var qrcode = function() {
             project.modules.map((module, index) => index + ":" + module.type + (module.url ? " " + module.url : "") + (module.urls?.length ? " " + module.urls.join(" ") : "")).join(" ; ")].join(" | ")).join("\n"));
         }
         if (canEdit("social") && queue.length) parts.push("Médias des posts du calendrier (statut | légende | médias) :\n" + queue.slice(0, 40).map(post => [post.status, (post.caption || "").replace(/\s+/g, " ").slice(0, 60), (post.media || []).map(item => item.type + " " + item.url).join(" ")].join(" | ")).join("\n"));
+        if (draft && location.hash.startsWith("#creation")) {
+          const blocksText = draft.blocks.map((block, index) => index + ":" + (block.type === "keep" ? "bloc du site " + block.index + " (" + (draft.project?.modules[block.index]?.type || "") + ")"
+            : block.type === "text" ? "texte « " + (block.text.fr || block.text.en || block.text.nl).slice(0, 400) + " »"
+            : block.type + " " + (block.slots || []).map(slot => slot.file ? "[nouveau fichier pas encore envoyé" + (slot.file.type.startsWith("image/") ? ", joint à la question" : "") + "]" : slot.url).join(" "))).join("\n");
+          parts.push("Création ouverte dans l'éditeur (" + (draft.changed ? "modifications pas encore enregistrées" : "telle qu'enregistrée") + ", " + (draft.project ? "création du site " + draft.project.slug : draft.item ? "création ajoutée " + draft.item.id : "nouvelle création") + ") :\n"
+            + JSON.stringify(draft.texts) + "\nBlocs :\n" + blocksText);
+        }
         if (pending?.labels.length) parts.push("Changements en attente (pas encore en ligne) : " + pending.labels.join(" ; "));
         if (projects.length) parts.push("Projets (identifiant : nom, pages identifiant = titre) : " + (pending?.projects || projects).map(project => project.id + " : " + project.name + " (" + project.pages.map(page => page.id + " = " + page.title).join(", ") + ")").join(" ; "));
         if ($("chat-projects").checked) for (const project of projects) for (const page of project.pages) {
@@ -4427,8 +4442,11 @@ var qrcode = function() {
         $("chat-send").disabled = true;
         renderChat();
         try {
+          const editing = draft && location.hash.startsWith("#creation") ? draft.blocks.flatMap(block => block.slots || []).filter(slot => slot.file?.type.startsWith("image/")).slice(0, Math.max(0, 4 - images.length)) : [];
+          for (const slot of editing) entry.parts = [...(entry.parts || []), { type: "image", source: { type: "base64", media_type: "image/jpeg", data: await base64(await chatJpeg(slot.file)) } }];
           if (images.length) {
             const { parts, urls } = await chatImageParts(images);
+            parts.unshift(...(entry.parts || []));
             entry.parts = parts;
             if (urls.length) entry.content += urls.map(url => "\nImage jointe : " + url).join("");
           }
@@ -4765,6 +4783,7 @@ var qrcode = function() {
         $("post-count").textContent = editingPost.caption.length + " / 2200";
         $("post-at").value = editingPost.at ? localInput(editingPost.at) : "";
         $("post-at").disabled = readOnly;
+        postSaveLabel();
         const networks = editingPost.networks || ["instagram"];
         $("post-ig").checked = networks.includes("instagram");
         $("post-tt").checked = networks.includes("tiktok");
@@ -4820,6 +4839,9 @@ var qrcode = function() {
         status(post.status === "scheduled" ? "Programmé pour le " + new Date(post.at).toLocaleString("fr-BE", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + "." : "Brouillon enregistré.", "ok");
         renderCalendar();
       });
+      // Without a date the post stays a draft; with one it is scheduled.
+      const postSaveLabel = () => { $("post-save").textContent = $("post-at").value ? "Programmer" : "Enregistrer en brouillon"; };
+      $("post-at").addEventListener("input", postSaveLabel);
       $("post-now").addEventListener("click", async () => {
         if (postProblem()) { status(postProblem(), "bad"); return; }
         const where = chosenNetworks().map(name => (name === "tiktok" ? "TikTok" : "Instagram")).join(" et ");
@@ -4949,7 +4971,7 @@ var qrcode = function() {
         ])));
       }
 
-      const markDirty = () => { dirty = true; $("save").disabled = false; status("Modifications non enregistrées"); };
+      const markDirty = () => { dirty = true; $("save").disabled = false; $("save-draft").disabled = false; status("Modifications non enregistrées"); };
       const editsSettings = event => event.target.closest("#settings-form, #texts, #pf-texts") && !event.target.closest(".lib");
       document.addEventListener("input", event => { if (editsSettings(event)) markDirty(); });
       document.addEventListener("change", event => { if (editsSettings(event)) markDirty(); });
@@ -5048,13 +5070,37 @@ var qrcode = function() {
           if (canEdit("portfolio") && JSON.stringify(pfTexts) !== JSON.stringify(portfolio.texts || {}) && !(await savePortfolio({ ...portfolio, texts: pfTexts }, "Textes du portfolio enregistrés."))) throw new Error("portfolio");
           renderPfTexts();
           dirty = false;
+          $("save-draft").disabled = true;
+          if (hasDraft && (await api("/v1/site/draft", { method: "DELETE" }).catch(() => null))?.ok) hasDraft = false;
           if (config) { fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned(); }
           $("previews").replaceChildren();
-          status("Enregistré. Visible sur le site d'ici 30 secondes environ.", "ok");
+          status("Publié. Visible sur le site d'ici 30 secondes environ.", "ok");
         } catch (error) {
           $("save").disabled = false;
           status(error.message === "401" ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement. Réessaie.", "bad");
         }
+      });
+      // Draft of the settings and portfolio texts: saved on the server, shown in the forms, not on the sites until Publier.
+      let hasDraft = false;
+      async function loadSiteDraft() {
+        if (!canEdit("settings") && !canEdit("texts") && !canEdit("portfolio")) return;
+        const response = await api("/v1/site/draft").catch(() => null);
+        const draft = response?.ok ? (await response.json()).draft : null;
+        hasDraft = Boolean(draft);
+        if (!draft) return;
+        // The forms show the draft; config and portfolio keep what is online.
+        if (draft.config && config) { const live = config; config = { ...draft.config, saved: live.saved }; fillSettings(); renderTexts(); config = live; }
+        if (Object.keys(draft.pfTexts || {}).length) { const live = portfolio; portfolio = { ...portfolio, texts: draft.pfTexts }; renderPfTexts(); portfolio = live; }
+        dirty = true; $("save").disabled = false; $("save-draft").disabled = true;
+        status("Brouillon du " + new Date(draft.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " : pas encore en ligne. Publier pour le mettre en ligne.");
+      }
+      $("save-draft").addEventListener("click", async () => {
+        $("save-draft").disabled = true;
+        const body = { config: config && (canEdit("settings") || canEdit("texts")) ? readSettings() : null, pfTexts: canEdit("portfolio") ? readPfTexts() : {} };
+        const response = await api("/v1/site/draft", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
+        if (!response?.ok) { $("save-draft").disabled = false; status(response?.status === 401 ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement du brouillon.", "bad"); return; }
+        hasDraft = true;
+        status("Brouillon enregistré : rien n'a changé sur le site. Publier pour le mettre en ligne.", "ok");
       });
       $("refresh").addEventListener("click", async () => {
         if (dirty && !(await askConfirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?"))) return;
@@ -5067,7 +5113,8 @@ var qrcode = function() {
         await Promise.all([loadPortfolio(), loadProjects()]);
         $("previews").replaceChildren();
         if (location.hash === "#previews") renderPreviews();
-        dirty = false; $("save").disabled = true; status("À jour.", "ok");
+        dirty = false; $("save").disabled = true; $("save-draft").disabled = true; status("À jour.", "ok");
+        await loadSiteDraft();
       });
       $("logout").addEventListener("click", () => { store.set(null); location.hash = ""; location.reload(); });
       for (const [view, subs] of Object.entries(SUBS)) {
