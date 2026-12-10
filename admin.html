@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IG9nowmMghnnHYomcoOd/tE+ICsVpUjPaBkhv6koZMY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XoQTCfZ4ZdtwbGRzT1prp5yDqcXW5kC2vbPyo6Px6VE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -299,6 +299,8 @@
     .cal-post span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cal-post.failed { border-color: var(--bad); }
     .cal-post.published { opacity: .6; }
+    .cal-post.live { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
+    .cal-post .net { flex: none; padding: 0 3px; border: 1px solid var(--line); font-size: 9px; font-weight: 700; letter-spacing: .04em; }
     .post-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
     .post-row img { width: 56px; height: 56px; object-fit: cover; background: var(--soft); }
     .post-row p { margin: 2px 0 0; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4768,16 +4770,26 @@ var qrcode = function() {
       }
       async function renderCalendar() {
         await loadQueue();
+        if (!social && canSeeSocial()) await loadFollowers();
         $("cal-month").textContent = calMonth.toLocaleDateString("fr-BE", { month: "long", year: "numeric" });
         const first = new Date(calMonth), start = new Date(first);
         start.setDate(1 - ((first.getDay() + 6) % 7));
         const byDay = {};
-        for (const post of queue.filter(entry => entry.at)) (byDay[dayKey(new Date(post.at))] ||= []).push(post);
+        // What is already online (the latest 24 Instagram posts and 20 TikTok videos), next to the planned posts; a post
+        // published from here shows once, as the online one.
+        const igMedia = social?.instagram?.media || [], ttVideos = social?.tiktok?.videos || [];
+        const onlineIds = new Set([...igMedia, ...ttVideos].map(item => String(item.id)));
+        const live = [
+          ...igMedia.map((item, index) => ({ at: item.timestamp, net: "IG", name: "Instagram", thumb: item.thumbnail_url || item.media_url, text: item.caption, open: () => openFeed(igMedia, index, "instagram") })),
+          ...ttVideos.map((item, index) => ({ at: item.create_time ? new Date(item.create_time * 1000).toISOString() : "", net: "TT", name: "TikTok", thumb: item.cover_image_url, text: item.title, open: () => openFeed(ttVideos, index, "tiktok") })),
+        ].filter(item => item.at);
+        const planned = queue.filter(entry => entry.at && !(entry.status === "published" && [entry.publishedId, ...Object.values(entry.results || {}).map(result => result.id)].some(id => id && onlineIds.has(String(id)))));
+        for (const post of [...planned, ...live]) (byDay[dayKey(new Date(post.at))] ||= []).push(post);
         const cells = [];
         for (let index = 0; index < 42; index++) {
           const day = new Date(start); day.setDate(start.getDate() + index);
           const cell = el("div", { className: "cal-day" + (day.getMonth() !== calMonth.getMonth() ? " out" : "") + (dayKey(day) === dayKey(new Date()) ? " today" : "") }, [el("b", { textContent: String(day.getDate()) })]);
-          for (const post of (byDay[dayKey(day)] || []).sort((a, b) => a.at.localeCompare(b.at))) cell.append(postChip(post));
+          for (const post of (byDay[dayKey(day)] || []).sort((a, b) => new Date(a.at) - new Date(b.at))) cell.append(post.open ? liveChip(post) : postChip(post));
           if (canEdit("social") && day >= new Date(new Date().toDateString())) cell.addEventListener("dblclick", () => { const at = new Date(day); at.setHours(10, 0, 0, 0); openPost(null, at); });
           cells.push(cell);
         }
@@ -4787,6 +4799,14 @@ var qrcode = function() {
         $("cal-next-list").replaceChildren(...(upcoming.length ? upcoming.map(row) : [el("p", { className: "empty", textContent: "Rien de programmé." })]));
         const drafts = queue.filter(post => post.status === "draft");
         $("cal-drafts").replaceChildren(...(drafts.length ? drafts.map(row) : [el("p", { className: "empty", textContent: "Pas de brouillon. Une publication sans date reste ici." })]));
+      }
+      function liveChip(item) {
+        const time = new Date(item.at).toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" });
+        const chip = el("button", { className: "cal-post live", type: "button", title: "Publié sur " + item.name + " · " + (item.text || "") }, [
+          ...(item.thumb ? [el("img", { src: item.thumb, alt: "", loading: "lazy" })] : []), el("span", { className: "net", textContent: item.net }), el("span", { textContent: time + " " + (item.text || "") })]);
+        chip.setAttribute("aria-label", "Publié sur " + item.name + " à " + time + " : " + (item.text || "sans légende"));
+        chip.addEventListener("click", event => { event.stopPropagation(); item.open(); });
+        return chip;
       }
       function postChip(post) {
         const chip = el("button", { className: "cal-post " + post.status, type: "button", title: (POST_STATUS[post.status] || "") + " · " + (post.caption || "") }, [thumbOf(post), el("span", { textContent: new Date(post.at).toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" }) + " " + (post.caption || "") })]);
