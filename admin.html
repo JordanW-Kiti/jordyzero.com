@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3LvSlzjkVwd2Ejjzg9ILgZSPBOA7cSXWY/69qQbyz18='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dpyREMTqWG9yFoBBFrciqiqbUXEBhEn0cuKowXNLFv8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net https://*.tiktokcdn.com https://*.tiktokcdn-us.com https://*.tiktokcdn-eu.com; media-src 'self' https://public-files.gumroad.com blob: https://stickyverse-updates.willyjordan-kiti.workers.dev https://*.cdninstagram.com https://*.fbcdn.net; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src https://jordyzero.com https://portfolio.jordyzero.com https://www.tiktok.com; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
@@ -343,8 +343,12 @@
     .topbar h2 { margin: 0; font-size: 24px; font-weight: 900; letter-spacing: -.04em; }
     .save-zone { display: flex; align-items: center; gap: 12px; }
     /* Notifications: a toast at the bottom center, like the Stickyverse app. */
-    .status { position: fixed; z-index: 1000; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: min(520px, calc(100vw - 32px)); padding: 11px 16px; border: 1px solid #b9b6c2; border-radius: 12px; background: #fffdf6; color: #24302b; font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+    .status { position: fixed; z-index: 1000; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); max-width: min(520px, calc(100vw - 32px)); padding: 11px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
     .status.show { opacity: 1; transform: translate(-50%, 0); }
+    /* Important notice: stays until the problem is solved, with its own buttons. The short toasts go above it. */
+    .notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; pointer-events: auto; } .notice:not(.show) { visibility: hidden; pointer-events: none; }
+    .notice .button { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+    body.has-notice .status:not(.notice) { bottom: calc(86px + env(safe-area-inset-bottom)); }
     .status.ok { border-color: var(--ok); } .status.bad { border-color: var(--bad); color: var(--bad); }
 
     .grid { display: grid; gap: 12px; margin-top: 20px; }
@@ -582,6 +586,7 @@
         <h2 id="view-title">Vue d'ensemble</h2>
         <div class="save-zone">
           <span class="status" id="status" role="status"></span>
+          <div class="status notice" id="notice" role="status"></div>
           <button class="button ghost" id="refresh" type="button">Actualiser</button>
           <button class="button ghost" id="save-draft" type="button" disabled data-edit="save">Enregistrer en brouillon</button>
           <button class="button" id="save" type="button" disabled data-edit="save">Publier</button>
@@ -3282,6 +3287,12 @@ var qrcode = function() {
       const SECTION_LABELS = [["visits", "Visites du site"], ["answers", "Réponses aux pop-ups"], ["sales", "Ventes Gumroad"], ["previews", "Aperçus du site"]];
       let code = "", config = null, products = [], dirty = false, portfolio = { hidden: [], deleted: [], added: [] };
 
+      // Important notice (one at a time): notice("") removes it.
+      const notice = (text, actions = []) => {
+        $("notice").replaceChildren(...(text ? [el("span", { textContent: text }), ...actions.map(([label, run, ghost]) => { const button = el("button", { className: "button" + (ghost ? " ghost" : ""), type: "button", textContent: label }); button.addEventListener("click", run); return button; })] : []));
+        $("notice").classList.toggle("show", Boolean(text));
+        document.body.classList.toggle("has-notice", Boolean(text));
+      };
       let statusTimer;
       const status = (text, kind = "") => {
         $("status").textContent = text;
@@ -5143,6 +5154,7 @@ var qrcode = function() {
           dirty = false;
           $("save-draft").disabled = true;
           if (hasDraft && (await api("/v1/site/draft", { method: "DELETE" }).catch(() => null))?.ok) hasDraft = false;
+          if (!hasDraft) notice("");
           if (config) { fillSettings(); renderTexts(); renderOverviewSettings(); renderPinned(); }
           $("previews").replaceChildren();
           status("Publié. Visible sur le site d'ici 30 secondes environ.", "ok");
@@ -5163,7 +5175,25 @@ var qrcode = function() {
         if (draft.config && config) { const live = config; config = { ...draft.config, saved: live.saved }; fillSettings(); renderTexts(); config = live; }
         if (Object.keys(draft.pfTexts || {}).length) { const live = portfolio; portfolio = { ...portfolio, texts: draft.pfTexts }; renderPfTexts(); portfolio = live; }
         dirty = true; $("save").disabled = false; $("save-draft").disabled = true;
-        status("Brouillon du " + new Date(draft.at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " : pas encore en ligne. Publier pour le mettre en ligne.");
+        draftNotice(draft.at, draft.config ? "#settings" : "#pftexts");
+      }
+      function draftNotice(at, target) {
+        notice("Brouillon du " + new Date(at).toLocaleString("fr-BE", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + " : pas encore en ligne.", [
+          ["Voir la modification", () => { location.hash = target; }, true],
+          ["Retirer", discardSiteDraft, true],
+          ["Publier", () => $("save").click()]
+        ]);
+      }
+      async function discardSiteDraft() {
+        if (!(await askConfirm("Retirer le brouillon ? Les réglages et textes reviennent à ce qui est en ligne.", "Retirer"))) return;
+        const response = await api("/v1/site/draft", { method: "DELETE" }).catch(() => null);
+        if (!response?.ok) { status("Le brouillon n'a pas pu être retiré.", "bad"); return; }
+        hasDraft = false; dirty = false;
+        if (config) { fillSettings(); renderTexts(); }
+        renderPfTexts();
+        $("save").disabled = true; $("save-draft").disabled = true;
+        notice("");
+        status("Brouillon retiré.", "ok");
       }
       $("save-draft").addEventListener("click", async () => {
         $("save-draft").disabled = true;
@@ -5171,7 +5201,7 @@ var qrcode = function() {
         const response = await api("/v1/site/draft", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
         if (!response?.ok) { $("save-draft").disabled = false; status(response?.status === 401 ? "Code expiré : reconnecte-toi." : "Échec de l'enregistrement du brouillon.", "bad"); return; }
         hasDraft = true;
-        status("Brouillon enregistré : rien n'a changé sur le site. Publier pour le mettre en ligne.", "ok");
+        draftNotice(Date.now(), body.config ? "#settings" : "#pftexts");
       });
       $("refresh").addEventListener("click", async () => {
         if (dirty && !(await askConfirm("Des modifications ne sont pas enregistrées. Actualiser quand même ?"))) return;
