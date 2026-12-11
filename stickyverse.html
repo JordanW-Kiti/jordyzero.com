@@ -2,7 +2,7 @@
 <html lang="fr" data-page-lang="fr">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tl5PiCVz2gVDkniTJwA4QmPF762wp2H20iUu3q+PyCQ=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-8XfiVsj0OzsB+VC15lfIA9kOW3LgeXcyfv60OVc5EFI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tl5PiCVz2gVDkniTJwA4QmPF762wp2H20iUu3q+PyCQ=' 'sha256-jNxzZecQmp8rH6ArMnP/fdEmFB2OgmTE5T6U+vML0rU=' 'sha256-rulkOB/shpqTizeKZopdqaxLbpD1cdHTqvYKkZii77o=' 'sha256-0wxoMNwmoCtEMH57rPKs+rT5j/GlRLhzVGAYE/ntVA0=' 'sha256-8XfiVsj0OzsB+VC15lfIA9kOW3LgeXcyfv60OVc5EFI=' 'sha256-HM4gfdEfkqg2k8dfgOgxxh/Qc3SDBJbdurZQVboHhXQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://public-files.gumroad.com https://portfolio.jordyzero.com https://stickyverse-updates.willyjordan-kiti.workers.dev; media-src 'self' https://public-files.gumroad.com; font-src 'self' data:; connect-src 'self' https://stickyverse-updates.willyjordan-kiti.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://shop.jordyzero.com https://gumroad.com https://*.gumroad.com; upgrade-insecure-requests">
     <script>
       (function () {
         if (/[?&]lang=/.test(location.search) || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
@@ -405,7 +405,7 @@
 </h3>
 <p class="sv-fine">Basic est gratuit. Inclut l'installateur Windows (.exe) et l'installateur macOS (.dmg).
 </p>
-<div class="sv-price"><span data-gumroad-field="price" data-gumroad-option="Stickyverse ">Gratuit</span>
+<div class="sv-price"><span data-gumroad-field="price" data-gumroad-option="Stickyverse " data-cents="0">Gratuit</span>
 </div>
 <ul>
 <li>Notes, tâches, rappels et fichiers
@@ -428,7 +428,7 @@
 </h3>
 <p class="sv-fine">Clé de licence uniquement. Téléchargez l'application depuis l'option gratuite.
 </p>
-<div class="sv-price"><span data-gumroad-field="price" data-gumroad-option="Stickyverse PRO">10 € <small class="sv-vat">TVA comprise</small></span>
+<div class="sv-price"><span data-gumroad-field="price" data-gumroad-option="Stickyverse PRO" data-cents="826">10 € <small class="sv-vat">TVA comprise</small></span>
 </div>
 <p class="sv-fine">Achat unique
 </p>
@@ -959,5 +959,25 @@
   })();
 </script>
 
+    <script>
+    // Prices with the visitor's VAT, rounded up like the Gumroad checkout. Unknown country: the Belgian price stays.
+    (() => {
+      const VAT = { AT: 20, BE: 21, BG: 20, HR: 25, CY: 19, CZ: 21, DK: 25, EE: 24, FI: 25.5, FR: 20, DE: 19, GR: 24, HU: 27, IE: 23, IT: 22, LV: 21, LT: 21, LU: 17, MT: 18, NL: 21, PL: 23, PT: 23, RO: 21, SK: 23, SI: 22, ES: 21, SE: 25, GB: 20, NO: 25, CH: 8.1, AU: 10, NZ: 15 };
+      const LANG = "fr";
+      fetch("https://stickyverse-updates.willyjordan-kiti.workers.dev/v1/country").then(response => (response.ok ? response.json() : null)).catch(() => null).then(data => {
+        const country = data?.country;
+        if (!country || country === "BE") return;
+        const rate = VAT[country];
+        document.querySelectorAll("[data-cents]").forEach(span => {
+          const cents = Number(span.dataset.cents);
+          if (!cents) return;
+          const total = rate === undefined ? cents : cents + Math.ceil(cents * rate / 100);
+          const amount = new Intl.NumberFormat(LANG === "fr" ? "fr-BE" : "en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: total % 100 ? 2 : 0 }).format(total / 100);
+          const note = rate === undefined ? (LANG === "fr" ? "hors taxes" : "excl. tax") : (LANG === "fr" ? "TVA comprise" : "incl. VAT");
+          span.replaceChildren(amount + " ", Object.assign(document.createElement("small"), { className: "sv-vat", textContent: note }));
+        });
+      });
+    })();
+    </script>
   </body>
 </html>
